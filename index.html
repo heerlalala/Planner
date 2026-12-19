@@ -54,8 +54,15 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
 .phase{font-family:Georgia,serif;font-size:18px;margin:22px 0 8px;color:var(--accent)}
 details{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:4px 16px;margin:0 0 12px}
 summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
-.routine{display:flex;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}.routine:last-child{border:none}
-.routine time{flex:0 0 74px;font-weight:700;color:var(--accent);font-size:14px;padding-top:2px}
+.big-total{font-family:Georgia,serif;font-size:clamp(34px,8vw,48px);line-height:1.05;color:var(--accent)}
+.entry{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border-bottom:none}
+.entry-main{flex:1;min-width:0}
+.entry-amt{font-family:Georgia,serif;font-size:20px;color:var(--accent2);white-space:nowrap}
+.entry-date{flex:0 0 86px;color:var(--muted);font-size:13px;font-weight:700;padding-top:3px}
+.empty{color:var(--muted);padding:14px 0 4px}
+.form-msg{color:#B3402E;font-size:14px;min-height:20px;margin-top:8px}
+@media(max-width:520px){.entry-date{flex-basis:70px}.entry-amt{font-size:18px}}
 .energy{display:flex;gap:6px}.energy button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 0;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
 .energy button.on{background:var(--gold);border-color:var(--gold);color:#fff}
 .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
@@ -81,6 +88,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <button data-tab="month">Months</button>
 <button data-tab="career">Career Map</button>
 <button data-tab="money">Money</button>
+<button data-tab="khushiyaan">Khushiyaan</button>
 <button data-tab="abroad">Study Abroad</button>
 <button data-tab="backup">Backup</button>
 </nav>
@@ -92,6 +100,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <div class="stat"><b id="stRoute">–</b><span>route milestones done</span></div>
 <div class="stat"><b id="stHabits">–</b><span>habits ticked today</span></div>
 <div class="stat"><b id="stApps">–</b><span>applications logged in 2027</span></div>
+<div class="stat"><b id="stEarned">₹0</b><span>money earned till date</span></div>
 </div>
 
 <div class="card">
@@ -113,11 +122,6 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <label>Energy today (1–10)</label>
 <div class="energy" id="ckEnergy"></div>
 </div>
-
-<details>
-<summary>My daily routine template</summary>
-<div id="routine"></div>
-</details>
 </section>
 
 <!-- GOALS -->
@@ -188,6 +192,53 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <div id="expList"></div>
 </section>
 
+
+<!-- KHUSHIYAAN -->
+<section class="tab" id="tab-khushiyaan">
+<h2>Choti choti khushiyaan</h2>
+<p class="muted">The small wins and good days, kept where future-you can find them — money earned, a trip taken, a friend's wedding, exams cleared, an ordinary evening that felt like something.</p>
+
+<div class="card">
+<h3>Money earned till date</h3>
+<div class="big-total" id="earnedTotal">₹0</div>
+<p class="muted" id="earnedCount">Nothing logged yet — your first entry is coming.</p>
+<div class="row">
+<div><label for="earnDate">Date</label><input type="date" id="earnDate"></div>
+<div><label for="earnAmount">Amount earned (₹)</label><input type="number" id="earnAmount" min="1" step="any" inputmode="decimal" placeholder="e.g. 15000"></div>
+</div>
+<label for="earnSource">From where? <span class="muted">(optional)</span></label>
+<input type="text" id="earnSource" placeholder="e.g. First internship stipend">
+<p style="margin-top:14px"><button class="btn" id="addEarning">Add earning</button></p>
+<p class="form-msg" id="earnMsg" aria-live="polite"></p>
+<div id="earningList"></div>
+</div>
+
+<div class="card">
+<h3>Add a khushi</h3>
+<div class="row">
+<div><label for="joyDate">Date</label><input type="date" id="joyDate"></div>
+<div><label for="joyCategory">Kind of joy</label>
+<select id="joyCategory">
+<option>Trip</option>
+<option>Outing</option>
+<option>Friend's wedding</option>
+<option>Cleared exams</option>
+<option>Other</option>
+</select></div>
+</div>
+<label for="joyTitle">What happened?</label>
+<input type="text" id="joyTitle" placeholder="e.g. Weekend trip with friends">
+<label for="joyNote">A line to remember it by <span class="muted">(optional)</span></label>
+<textarea id="joyNote" placeholder="Who was there, how it felt, the detail you don't want to forget…"></textarea>
+<p style="margin-top:14px"><button class="btn" id="addJoy">Save this khushi</button></p>
+<p class="form-msg" id="joyMsg" aria-live="polite"></p>
+</div>
+
+<h2 style="margin-top:22px">Your timeline</h2>
+<p class="muted">Newest first. On a hard day, scroll this.</p>
+<div class="card"><div id="joyList"></div></div>
+</section>
+
 <!-- BACKUP -->
 <section class="tab" id="tab-backup">
 <h2>Your data, in your hands</h2>
@@ -224,7 +275,6 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
 
 var HABITS=[["Apply / follow up on internships","5× a week"],["Code for 1 hour","6× a week"],["Walk or workout","5× a week"],["Read for 20 minutes","5× a week"],["Journal for 5 minutes","daily"],["Tidy my desk & plan tomorrow","daily"]];
-var ROUTINE=[["7:30 am","Wake, light, move","Water, sunlight, a short walk or stretch. Phone after, not before."],["9:00 am","Top 3 + applications block","Write today's top 3, then applications/follow-ups while energy is fresh."],["11:00 am","Build block","Code, portfolio, or project work — one finished slice."],["1:00 pm","Lunch & real rest","Eat properly, step away from screens."],["3:00 pm","Learn block","Study, course, or reading for the path I'm testing."],["5:30 pm","Walk or workout","Movement is non-negotiable, intensity is flexible."],["7:00 pm","People & creative time","Family, friends, poetry, making things for joy."],["9:30 pm","Check-in & plan tomorrow","Tick habits, write done/learned/grateful, set tomorrow's top 3."],["10:30 pm","Wind down","Screens dim, sleep protects everything else."]];
 
 function seed(){return {
  goals:[
@@ -270,7 +320,7 @@ function seed(){return {
   {id:uid(),name:"House fund",target:3000000,saved:0,label:"By 2032 · deposit goal"},
   {id:uid(),name:"Convertible fund",target:2500000,saved:0,label:"After house is on track"}
  ],
- moneyDone:{}, abroadDone:{}, experiments:{}, careerTrack:{}, savedAt:null
+ moneyDone:{}, abroadDone:{}, experiments:{}, careerTrack:{}, earnings:[], joys:[], savedAt:null
 }}
 
 var MONTHS=[["2027-01","January","Internship applications in full swing"],["2027-02","February","Turn 21 🎂 · first money · interviews"],["2027-03","March","Deepen skills while interning / applying"],["2027-04","April","Build and ship something public"],["2027-05","May","Grow at work, protect health"],["2027-06","June","Wrap up the internship semester well"],["2027-07","July","3rd year at NMIMS begins"],["2027-08","August","Settle into college rhythm"],["2027-09","September","Learn deeply, join things that matter"],["2027-10","October","Projects + people"],["2027-11","November","Finish the semester strong"],["2027-12","December","Reflect, rest, plan 2028"]];
@@ -309,6 +359,8 @@ var KNOW=[["One theme a month","January: how money works. February: how the inte
 var state;
 try{ state = JSON.parse(localStorage.getItem(KEY)) || seed(); }catch(e){ state = seed(); }
 if(!state.goals) state = seed();
+if(!Array.isArray(state.earnings)) state.earnings=[];
+if(!Array.isArray(state.joys)) state.joys=[];
 
 var saveTimer=null;
 function save(){
@@ -373,9 +425,6 @@ document.getElementById("ckEnergy").addEventListener("click",function(e){
   var b=e.target.closest("button[data-energy]"); if(!b) return;
   day().energy=+b.dataset.energy; save(); renderDay();
 });
-document.getElementById("routine").innerHTML=ROUTINE.map(function(r){
-  return '<div class="routine"><time>'+esc(r[0])+'</time><span><strong>'+esc(r[1])+'</strong><br><span class="muted">'+esc(r[2])+'</span></span></div>';
-}).join("");
 
 /* goals */
 var AREA_PILL={"Money":"y","Career":"a","Learning":"b","Creative Work":"p","Health & Energy":"g","Relationships":"p","Mindset":"b"};
@@ -521,6 +570,67 @@ document.getElementById("expList").addEventListener("click",function(e){
 });
 function exp(title){ if(!state.experiments[title]) state.experiments[title]={energy:0,reflection:"",status:"Not started"}; return state.experiments[title]; }
 
+
+/* khushiyaan: money earned + small joys */
+var JOY_PILL={"Trip":"b","Outing":"g","Friend's wedding":"p","Cleared exams":"y","Other":"a"};
+function prettyDate(iso){
+  if(!iso) return "";
+  var d=new Date(iso+"T00:00:00");
+  if(isNaN(d)) return iso;
+  return d.toLocaleDateString([], {day:"numeric",month:"short",year:"numeric"});
+}
+function byNewest(a,b){ return (b.date||"").localeCompare(a.date||"") || (b.created||0)-(a.created||0); }
+function earnedTotal(){ return state.earnings.reduce(function(a,e){return a+(+e.amount||0)},0); }
+function renderKhushiyaan(){
+  var total=earnedTotal();
+  document.getElementById("earnedTotal").textContent=inr(total);
+  document.getElementById("earnedCount").textContent=state.earnings.length
+    ? state.earnings.length+(state.earnings.length===1?" earning":" earnings")+" logged so far. Every rupee here, you earned."
+    : "Nothing logged yet — your first entry is coming.";
+  if(!document.getElementById("earnDate").value) document.getElementById("earnDate").value=todayStr();
+  if(!document.getElementById("joyDate").value) document.getElementById("joyDate").value=todayStr();
+  var earnings=state.earnings.slice().sort(byNewest);
+  document.getElementById("earningList").innerHTML=earnings.length?earnings.map(function(e){
+    return '<div class="entry"><div class="entry-date">'+esc(prettyDate(e.date))+'</div>'
+      +'<div class="entry-main"><strong>'+esc(e.source||"Money earned")+'</strong></div>'
+      +'<div class="entry-amt">'+inr(e.amount)+'</div>'
+      +'<button class="del" data-delearning="'+esc(e.id)+'" aria-label="Delete this earning">×</button></div>';
+  }).join(""):'<p class="empty">When money comes in — stipend, freelance, anything — add it here and watch the total grow.</p>';
+  var joys=state.joys.slice().sort(byNewest);
+  document.getElementById("joyList").innerHTML=joys.length?joys.map(function(j){
+    return '<div class="entry"><div class="entry-date">'+esc(prettyDate(j.date))+'</div>'
+      +'<div class="entry-main"><span class="pill '+(JOY_PILL[j.category]||"a")+'">'+esc(j.category||"Other")+'</span>'
+      +'<div style="margin-top:5px"><strong>'+esc(j.title)+'</strong></div>'
+      +(j.note?'<div class="muted">'+esc(j.note)+'</div>':"")
+      +'</div><button class="del" data-deljoy="'+esc(j.id)+'" aria-label="Delete this khushi">×</button></div>';
+  }).join(""):'<p class="empty">No khushiyaan saved yet. The next good day — big or choti si — goes here.</p>';
+}
+document.getElementById("addEarning").addEventListener("click",function(){
+  var amount=parseFloat(document.getElementById("earnAmount").value);
+  var msg=document.getElementById("earnMsg");
+  if(!amount||amount<=0){ msg.textContent="Enter the amount you earned first."; document.getElementById("earnAmount").focus(); return; }
+  msg.textContent="";
+  state.earnings.push({id:uid(),date:document.getElementById("earnDate").value||todayStr(),amount:amount,source:document.getElementById("earnSource").value.trim(),created:Date.now()});
+  document.getElementById("earnAmount").value="";
+  document.getElementById("earnSource").value="";
+  save(); renderKhushiyaan();
+});
+document.getElementById("addJoy").addEventListener("click",function(){
+  var title=document.getElementById("joyTitle").value.trim();
+  var msg=document.getElementById("joyMsg");
+  if(!title){ msg.textContent="Give this khushi a line — what happened?"; document.getElementById("joyTitle").focus(); return; }
+  msg.textContent="";
+  state.joys.push({id:uid(),date:document.getElementById("joyDate").value||todayStr(),category:document.getElementById("joyCategory").value,title:title,note:document.getElementById("joyNote").value.trim(),created:Date.now()});
+  document.getElementById("joyTitle").value="";
+  document.getElementById("joyNote").value="";
+  save(); renderKhushiyaan();
+});
+document.getElementById("tab-khushiyaan").addEventListener("click",function(e){
+  var de=e.target.dataset.delearning, dj=e.target.dataset.deljoy;
+  if(de){ state.earnings=state.earnings.filter(function(x){return x.id!==de}); save(); renderKhushiyaan(); }
+  if(dj){ state.joys=state.joys.filter(function(x){return x.id!==dj}); save(); renderKhushiyaan(); }
+});
+
 /* stats */
 function renderStats(){
   var avg=state.goals.length?Math.round(state.goals.reduce(function(a,g){return a+g.progress},0)/state.goals.length):0;
@@ -530,6 +640,7 @@ function renderStats(){
   document.getElementById("stHabits").textContent=(d?Object.values(d.habits).filter(Boolean).length:0)+"/"+HABITS.length;
   var apps=Object.values(state.months).reduce(function(a,m){return a+(+m.apps||0)},0);
   document.getElementById("stApps").textContent=apps;
+  document.getElementById("stEarned").textContent=inr(earnedTotal());
 }
 
 /* backup */
@@ -550,7 +661,10 @@ importFile.addEventListener("change",function(){
     try{
       var data=JSON.parse(r.result);
       if(!data || !Array.isArray(data.goals) || !Array.isArray(data.milestones)) throw new Error("bad file");
-      state=data; save(); renderAll();
+      state=data;
+      if(!Array.isArray(state.earnings)) state.earnings=[];
+      if(!Array.isArray(state.joys)) state.joys=[];
+      save(); renderAll();
       document.getElementById("importMsg").textContent="✓ Backup imported. Welcome back, Heer.";
     }catch(err){
       document.getElementById("importMsg").textContent="That file doesn't look like a planner backup — nothing was changed.";
@@ -565,7 +679,7 @@ document.getElementById("resetBtn").addEventListener("click",function(){
   state=seed(); resetArmed=false; this.textContent="Reset planner"; save(); renderAll();
 });
 
-function renderAll(){ renderDay(); renderGoals(); renderRoute(); renderMonths(); renderCareer(); renderMoney(); renderAbroad(); renderStats();
+function renderAll(){ renderDay(); renderGoals(); renderRoute(); renderMonths(); renderCareer(); renderMoney(); renderAbroad(); renderKhushiyaan(); renderStats();
   if(state.savedAt) document.getElementById("lastSaved").textContent="Last saved: "+new Date(state.savedAt).toLocaleString();
 }
 renderAll();
