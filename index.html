@@ -178,6 +178,46 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin
 .floor rect.on{fill:var(--soft);stroke-width:2.6}
 .floor text{fill:var(--ink);font-size:14px;font-weight:600;pointer-events:none;font-family:"Libre Franklin",sans-serif}
 .floor .sub{font-size:11.5px;fill:var(--muted);font-weight:500}
+/* blocks: closed shows where you stand, tap opens in place */
+.block{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;overflow:hidden}
+.block.featured{border-color:color-mix(in srgb,var(--ring) 45%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--ring) 6%,var(--card)),var(--card) 120px)}
+.block-head{display:flex;align-items:center;gap:16px;width:100%;background:none;border:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:16px 18px;min-height:64px}
+.block-head:hover{background:color-mix(in srgb,var(--ring,var(--ink)) 5%,transparent)}
+.block-head-text{flex:1;min-width:0}
+.block-title{display:block;font-size:19px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.block-summary{display:block;color:var(--muted);font-size:14px;margin-top:3px;line-height:1.4}
+.chev{flex:0 0 auto;font-size:26px;line-height:1;color:var(--muted);transition:transform .3s ease}
+.block.open .chev{transform:rotate(90deg)}
+.block-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s ease,visibility 0s .35s}
+.block.open .block-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .35s ease}
+.block-inner{overflow:hidden;min-height:0;padding:0 18px}
+.block.open .block-inner{padding-bottom:6px}
+.ring{flex:0 0 auto;transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:var(--soft);stroke-width:6}
+.ring-prog{fill:none;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.ring-pct{fill:var(--ink);font-size:15px;font-weight:800;font-family:"Libre Franklin",sans-serif;transform:rotate(90deg);transform-origin:32px 32px}
+.ring.small .ring-pct{font-size:11.5px;transform-origin:24px 24px}
+.ring.small .ring-track,.ring.small .ring-prog{stroke-width:5}
+/* goal blocks */
+.goals .block{margin:0}
+.goals .block-head{padding:14px 16px;gap:13px;align-items:flex-start}
+.goals .block-title{font-size:16.5px}
+.goals .block-inner{padding:0 16px}
+.goals .block.open .block-inner{padding-bottom:14px}
+.goal-pills{display:block;margin-top:6px}
+.standing{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:17px;margin:2px 0 4px}
+.standing b{font-style:normal;font-family:"Libre Franklin",sans-serif;font-size:14px}
+/* winding year path */
+.year-path{width:100%;height:auto;display:block;margin:4px 0 2px}
+.year-path .track{fill:none;stroke:var(--line);stroke-width:2.5;stroke-dasharray:1 7;stroke-linecap:round}
+.year-path .travelled{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;transition:stroke-dashoffset .45s ease}
+.year-path circle.node{fill:var(--card);stroke:var(--muted);stroke-width:2;cursor:pointer}
+.year-path circle.node:hover{stroke:var(--ink)}
+.year-path circle.node.on{fill:var(--gold);stroke:var(--gold)}
+.year-path text{fill:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:12.5px;pointer-events:none}
+.year-path text.on{fill:var(--ink);font-weight:700}
+@media(max-width:560px){.block-head{gap:12px;padding:14px}.block-title{font-size:17.5px}}
+@media(prefers-reduced-motion:reduce){.block-body,.chev,.ring-prog,.year-path .travelled{transition:none}}
 </style>
 </head>
 <body>
@@ -192,8 +232,6 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin
 <button data-tab="plan" aria-selected="false">Plan</button>
 <button data-tab="chart" aria-selected="false">Chart</button>
 <button data-tab="career" aria-selected="false">Career</button>
-<button data-tab="money" aria-selected="false">Money</button>
-<button data-tab="life" aria-selected="false">Life</button>
 </nav>
 </div>
 </header>
@@ -252,16 +290,196 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin
 
 <!-- PLAN -->
 <section class="tab" id="tab-plan">
-<div class="sec-head"><div><h2>The plan</h2><p class="muted" style="margin:0">Sequence, not pressure. Graduate at 23, house at 26 — there is time, in the right order.</p></div></div>
+<div class="sec-head"><div><h2>The plan</h2><p class="muted" style="margin:0">Sequence, not pressure. Graduate at 23, house at 26 — there is time, in the right order. Everything lives here now: tap a block to see where you stand.</p></div></div>
 
 <div class="card strong">
 <div class="row"><h3 style="flex:1;font-size:18px" id="yearTitle">2027</h3><span class="mono" id="yearDasha"></span></div>
+<svg class="year-path" id="yearPath" viewBox="0 0 640 128" role="group" aria-label="Winding path from 2027 to 2032. Tap a year on the path."></svg>
 <input type="range" id="yearRange" min="2027" max="2032" step="1" value="2027" aria-label="Scrub through the years 2027 to 2032">
 <div class="year-marks" id="yearMarks"></div>
 <div id="yearDetail" aria-live="polite" style="margin-top:8px"></div>
 </div>
 
-<div class="phase">The big list — slide as life moves</div>
+<div class="phase">Money &amp; life, inside the plan</div>
+<p class="muted">No separate corners, no pressure. Closed, a block shows where you stand. Tap to open it, add what's real, tap again to close — the percentage updates itself.</p>
+
+<article class="block featured" id="block-money" style="--ring:#B07D10">
+<button class="block-head" data-blocktoggle aria-expanded="false" aria-controls="block-money-body">
+<svg class="ring" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-track" cx="32" cy="32" r="26"></circle><circle class="ring-prog" id="moneyRingProg" cx="32" cy="32" r="26" style="stroke:#B07D10" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle><text class="ring-pct" id="moneyRingPct" x="32" y="37" text-anchor="middle">0%</text></svg>
+<span class="block-head-text"><span class="block-title">My first money</span>
+<span class="block-summary" id="moneyBlockSummary">₹0 earned yet · 0% — the first rupee starts it</span></span>
+<span class="chev" aria-hidden="true">›</span>
+</button>
+<div class="block-body" id="block-money-body"><div class="block-inner">
+<p class="muted" style="margin-top:2px">Where you stand: every earning you add here moves the ring. The target is your first ₹25,000 — by your 21st birthday, 10 Feb 2027. After that, the ladder below takes over.</p>
+<details><summary>The long view — top 1–2%, when you want it</summary>
+<p class="muted" style="margin:8px 0 14px">Top 10% is the floor, not the dream — the life you want sits at top 1–2%: roughly ₹15–25L/year, 40% saved and invested once earning, five years of not stopping. Comfortable ≈ ₹60–80k/month in Mumbai; very comfortable ≈ ₹1–1.5L/month. Planning targets, not guarantees.</p>
+</details>
+
+<div class="card strong">
+<h3>Money earned till date</h3>
+<div class="big-total" id="earnedTotal">₹0</div>
+<p class="muted" id="earnedCount"></p>
+<div class="row">
+<div><label for="earnDate">Date</label><input type="date" id="earnDate"></div>
+<div><label for="earnAmount">Amount earned (₹)</label><input type="number" id="earnAmount" min="1" step="any" inputmode="decimal" placeholder="e.g. 15000"></div>
+</div>
+<label for="earnSource">From where? <span class="muted">(optional)</span></label>
+<input type="text" id="earnSource" placeholder="e.g. First internship stipend">
+<p style="margin-top:14px"><button class="btn" id="addEarning">Add earning</button></p>
+<p class="form-msg" id="earnMsg" aria-live="polite"></p>
+<div id="earningList"></div>
+</div>
+
+<div class="phase">The ladder</div>
+<div class="card"><div id="moneyList"></div></div>
+
+<div class="phase">Funds — type what you've saved</div>
+<div class="card"><div id="fundList"></div></div>
+
+<div class="phase">The gap, compounded</div>
+<div class="card">
+<p class="muted">What investing a fixed share every month can become. Illustrative only — markets don't move in straight lines. Drag:</p>
+<label for="calcMonthly">Invested every month · <strong id="calcMonthlyLabel"></strong></label>
+<input type="range" id="calcMonthly" min="5000" max="100000" step="5000" value="40000">
+<label for="calcYears">For how long · <strong id="calcYearsLabel"></strong></label>
+<input type="range" id="calcYears" min="1" max="20" step="1" value="10">
+<label for="calcReturn">Assumed yearly growth · <strong id="calcReturnLabel"></strong></label>
+<input type="range" id="calcReturn" min="0" max="15" step="1" value="11">
+<div class="stackbar" aria-hidden="true"><i class="in" id="calcInBar"></i><i class="growth" id="calcGrowthBar"></i></div>
+<p class="small">Light = money you put in · Dark = growth on top</p>
+<div class="calc-out">
+<div><span class="mono">You put in</span><b id="calcIn">–</b></div>
+<div><span class="mono">It could become</span><b id="calcOut">–</b></div>
+</div>
+</div>
+
+<details><summary>How people actually get there — your five levers</summary>
+<div class="lever"><div class="lever-num">01</div><div><h3>A scarce, paid skill</h3><p>Software, product, cybersecurity. Proof beats certificates: one complete product, deployed, real users.</p></div></div>
+<div class="lever"><div class="lever-num">02</div><div><h3>Own equity, not just salary</h3><p>A business or product of your own, funded by salary — the second engine.</p></div></div>
+<div class="lever"><div class="lever-num">03</div><div><h3>Invest the gap</h3><p>Earn ₹1L, live on ₹60k, invest ₹40k. Start with the first stipend, however small the share.</p></div></div>
+<div class="lever"><div class="lever-num">04</div><div><h3>Location leverage</h3><p>Mumbai, remote or global pay — costs kept lower than income wherever you can.</p></div></div>
+<div class="lever"><div class="lever-num">05</div><div><h3>Don't reset</h3><p>No lifestyle inflation, no status debt, no pay-to-place shortcuts. Boring consistency is the unfair advantage.</p></div></div>
+<p class="line" style="margin:14px 0">You don't need to be the smartest person in the room, Heer. You need five years of not stopping.</p>
+</details>
+</div></div>
+</article>
+
+<article class="block featured" id="block-life" style="--ring:#C05B3C">
+<button class="block-head" data-blocktoggle aria-expanded="false" aria-controls="block-life-body">
+<svg class="ring" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-track" cx="32" cy="32" r="26"></circle><circle class="ring-prog" id="lifeRingProg" cx="32" cy="32" r="26" style="stroke:#C05B3C" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle><text class="ring-pct" id="lifeRingPct" x="32" y="37" text-anchor="middle">0%</text></svg>
+<span class="block-head-text"><span class="block-title">Life — little joys &amp; my home</span>
+<span class="block-summary" id="lifeBlockSummary">The parts the money is for</span></span>
+<span class="chev" aria-hidden="true">›</span>
+</button>
+<div class="block-body" id="block-life-body"><div class="block-inner">
+
+<div class="phase">Little joys, kept close</div>
+<div class="card">
+<h3>Add a moment</h3>
+<div class="row">
+<div><label for="joyDate">Date</label><input type="date" id="joyDate"></div>
+<div><label for="joyCategory">Kind of joy</label>
+<select id="joyCategory">
+<option>Trip</option>
+<option>Outing</option>
+<option>Friend's wedding</option>
+<option>Cleared exams</option>
+<option>Other</option>
+</select></div>
+</div>
+<label for="joyTitle">What happened?</label>
+<input type="text" id="joyTitle" placeholder="e.g. Weekend trip with friends">
+<label for="joyNote">A line to remember it by <span class="muted">(optional)</span></label>
+<textarea id="joyNote" placeholder="Who was there, how it felt, the detail you don't want to forget…"></textarea>
+<p style="margin-top:14px"><button class="btn" id="addJoy">Save this moment</button></p>
+<p class="form-msg" id="joyMsg" aria-live="polite"></p>
+<div id="joyList"></div>
+</div>
+
+<div class="phase">Design my own home</div>
+<p class="muted" style="max-width:62ch">Not just a house by 2032 — a home designed by you, room by room. Collect the dream now while it's free. <em>Budh–Shukra, the comfort-and-beauty chapter, runs 2031–34 — your design years sit inside it.</em></p>
+<div class="card">
+<div class="row"><h3 style="flex:1;font-size:18px">A first floor plan</h3><span class="mono">Tap a room</span></div>
+<svg class="floor" id="floorPlan" viewBox="0 0 640 360" role="group" aria-label="Simple floor plan diagram. Select a room to see your saved ideas for it.">
+<rect data-room="Workspace" x="10" y="10" width="200" height="160"></rect>
+<rect data-room="Reading corner" x="210" y="10" width="170" height="160"></rect>
+<rect data-room="Balcony" x="380" y="10" width="250" height="110"></rect>
+<rect data-room="Living room" x="380" y="120" width="250" height="150"></rect>
+<rect data-room="Kitchen" x="10" y="170" width="200" height="180"></rect>
+<rect data-room="Bedroom" x="210" y="170" width="170" height="180"></rect>
+<rect data-room="Guest / family room" x="380" y="270" width="250" height="80"></rect>
+<text x="28" y="44">Workspace</text><text class="sub" x="28" y="64">where I build · sunlight first</text>
+<text x="228" y="44">Poetry corner</text><text class="sub" x="228" y="64">reading · journaling · quiet</text>
+<text x="398" y="44">Balcony</text><text class="sub" x="398" y="64">chai · plants · morning light</text>
+<text x="398" y="154">Living room</text><text class="sub" x="398" y="174">people around the table</text>
+<text x="28" y="204">Kitchen</text><text class="sub" x="28" y="224">cooking for people I love</text>
+<text x="228" y="204">Bedroom</text><text class="sub" x="228" y="224">rest that actually restores</text>
+<text x="398" y="304">Guest / family room</text><text class="sub" x="398" y="324">room for people to stay</text>
+</svg>
+<div id="floorDetail" aria-live="polite" style="margin-top:12px"></div>
+</div>
+
+<details><summary>The feeling first</summary>
+<p class="muted" style="margin-top:8px">Before floor plans: how should mornings feel here? Who's around the table? What does coming home do to you?</p>
+<label for="homeVision">My home feels like…</label>
+<textarea id="homeVision" data-homefield="vision" placeholder="Sunlight in the morning, a quiet corner for poetry, people I love around the table…"></textarea>
+<div class="row">
+<div><label for="homeWhere">Where</label><input type="text" id="homeWhere" data-homefield="where" placeholder="Mumbai — or wherever life takes me"></div>
+<div><label for="homeKind">Kind of home</label><input type="text" id="homeKind" data-homefield="kind" placeholder="Apartment, house, something with a terrace…"></div>
+</div>
+<div class="row" style="margin-bottom:14px">
+<div><label for="homeStyle">Style I'm drawn to</label><input type="text" id="homeStyle" data-homefield="style" placeholder="Warm minimal, old-Bombay charm, colour everywhere…"></div>
+<div><label for="homePalette">Colours &amp; materials</label><input type="text" id="homePalette" data-homefield="palette" placeholder="Wood, cane, terracotta, lots of green…"></div>
+</div>
+</details>
+
+<div class="card">
+<h3>Must-haves</h3>
+<p class="muted">Tick the ones that are truly yours, delete the rest, add your own.</p>
+<div id="homeMustList"></div>
+<div class="row" style="margin-top:12px">
+<input type="text" id="newMust" placeholder="e.g. A balcony big enough for morning chai" aria-label="New must-have">
+<button class="btn shrink" id="addMust">Add</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Idea board</h3>
+<p class="muted">Every idea saved now is a decision future-you won't have to rush.</p>
+<div class="row">
+<div><label for="ideaRoom">Space</label>
+<select id="ideaRoom">
+<option>Whole home</option>
+<option>Living room</option>
+<option>Kitchen</option>
+<option>Bedroom</option>
+<option>Workspace</option>
+<option>Reading corner</option>
+<option>Balcony</option>
+<option>Bathroom</option>
+<option>Guest / family room</option>
+<option>Storage</option>
+<option>Entrance</option>
+</select></div>
+<div><label for="ideaTitle">Idea</label><input type="text" id="ideaTitle" placeholder="e.g. Reading nook by the window"></div>
+</div>
+<label for="ideaNote">Why I love it <span class="muted">(optional)</span></label>
+<textarea id="ideaNote" placeholder="The light, the feeling, where you saw it…"></textarea>
+<p style="margin-top:14px"><button class="btn" id="addHomeIdea">Save idea</button></p>
+<p class="form-msg" id="homeIdeaMsg" aria-live="polite"></p>
+<div id="homeIdeaList"></div>
+</div>
+
+<details><summary>From dream to doorstep</summary>
+<div id="homeStepList"></div>
+<p class="muted" style="margin:10px 0 14px">The money side lives in the House fund on the Money block — <span id="homeFundLine"></span></p>
+</details>
+
+</div></div>
+</article>
+
+<div class="phase">The big list — tap a block, slide as life moves</div>
 <div class="goals" id="goalList"></div>
 <details style="margin-top:12px"><summary>Add a goal</summary>
 <label for="newGoalTitle">Goal</label><input type="text" id="newGoalTitle" placeholder="e.g. Run a 5k">
@@ -280,6 +498,19 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin
 <div class="month-pills" id="monthPills"></div>
 <div class="card" id="monthEditor"></div>
 <p class="small" id="monthTotals"></p>
+<div class="phase">Your data</div>
+<details><summary>Backup, export &amp; reset</summary>
+<p style="margin-top:0">Everything you type saves automatically in this browser on this device. It does <strong>not</strong> sync between devices — export a backup now and then, import it wherever you open the planner next. On iPhone: Safari → <strong>Share</strong> → <strong>Add to Home Screen</strong> for one-tap mornings.</p>
+<p class="muted" id="lastSaved"></p>
+<div class="row">
+<button class="btn" id="exportBtn">Export backup (JSON)</button>
+<button class="btn ghost" id="importBtn">Import backup</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+</div>
+<p class="small" id="importMsg" style="margin-top:10px"></p>
+<p style="margin:16px 0 0"><button class="btn danger" id="resetBtn">Reset planner</button></p>
+<p class="small">Reset clears everything you've entered and restores the original plan. Export first if you're not sure.</p>
+</details>
 </section>
 
 <!-- CHART -->
@@ -403,181 +634,6 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin
 <div id="expList"></div>
 </section>
 
-<!-- MONEY -->
-<section class="tab" id="tab-money">
-<h2>Money</h2>
-<p class="muted" style="max-width:62ch">Top 10% is the floor, not the dream — the life you want sits at top 1–2%: roughly ₹15–25L/year, 40% saved and invested once earning, five years of not stopping. Comfortable ≈ ₹60–80k/month in Mumbai; very comfortable ≈ ₹1–1.5L/month. Planning targets, not guarantees.</p>
-
-<div class="card strong">
-<h3>Money earned till date</h3>
-<div class="big-total" id="earnedTotal">₹0</div>
-<p class="muted" id="earnedCount"></p>
-<div class="row">
-<div><label for="earnDate">Date</label><input type="date" id="earnDate"></div>
-<div><label for="earnAmount">Amount earned (₹)</label><input type="number" id="earnAmount" min="1" step="any" inputmode="decimal" placeholder="e.g. 15000"></div>
-</div>
-<label for="earnSource">From where? <span class="muted">(optional)</span></label>
-<input type="text" id="earnSource" placeholder="e.g. First internship stipend">
-<p style="margin-top:14px"><button class="btn" id="addEarning">Add earning</button></p>
-<p class="form-msg" id="earnMsg" aria-live="polite"></p>
-<div id="earningList"></div>
-</div>
-
-<div class="phase">The ladder</div>
-<div class="card"><div id="moneyList"></div></div>
-
-<div class="phase">Funds — type what you've saved</div>
-<div class="card"><div id="fundList"></div></div>
-
-<div class="phase">The gap, compounded</div>
-<div class="card">
-<p class="muted">What investing a fixed share every month can become. Illustrative only — markets don't move in straight lines. Drag:</p>
-<label for="calcMonthly">Invested every month · <strong id="calcMonthlyLabel"></strong></label>
-<input type="range" id="calcMonthly" min="5000" max="100000" step="5000" value="40000">
-<label for="calcYears">For how long · <strong id="calcYearsLabel"></strong></label>
-<input type="range" id="calcYears" min="1" max="20" step="1" value="10">
-<label for="calcReturn">Assumed yearly growth · <strong id="calcReturnLabel"></strong></label>
-<input type="range" id="calcReturn" min="0" max="15" step="1" value="11">
-<div class="stackbar" aria-hidden="true"><i class="in" id="calcInBar"></i><i class="growth" id="calcGrowthBar"></i></div>
-<p class="small">Light = money you put in · Dark = growth on top</p>
-<div class="calc-out">
-<div><span class="mono">You put in</span><b id="calcIn">–</b></div>
-<div><span class="mono">It could become</span><b id="calcOut">–</b></div>
-</div>
-</div>
-
-<details><summary>How people actually get there — your five levers</summary>
-<div class="lever"><div class="lever-num">01</div><div><h3>A scarce, paid skill</h3><p>Software, product, cybersecurity. Proof beats certificates: one complete product, deployed, real users.</p></div></div>
-<div class="lever"><div class="lever-num">02</div><div><h3>Own equity, not just salary</h3><p>A business or product of your own, funded by salary — the second engine.</p></div></div>
-<div class="lever"><div class="lever-num">03</div><div><h3>Invest the gap</h3><p>Earn ₹1L, live on ₹60k, invest ₹40k. Start with the first stipend, however small the share.</p></div></div>
-<div class="lever"><div class="lever-num">04</div><div><h3>Location leverage</h3><p>Mumbai, remote or global pay — costs kept lower than income wherever you can.</p></div></div>
-<div class="lever"><div class="lever-num">05</div><div><h3>Don't reset</h3><p>No lifestyle inflation, no status debt, no pay-to-place shortcuts. Boring consistency is the unfair advantage.</p></div></div>
-<p class="line" style="margin:14px 0">You don't need to be the smartest person in the room, Heer. You need five years of not stopping.</p>
-</details>
-</section>
-
-<!-- LIFE -->
-<section class="tab" id="tab-life">
-<h2>Life</h2>
-<p class="muted">The parts the money is for.</p>
-
-<div class="phase">Little joys, kept close</div>
-<div class="card">
-<h3>Add a moment</h3>
-<div class="row">
-<div><label for="joyDate">Date</label><input type="date" id="joyDate"></div>
-<div><label for="joyCategory">Kind of joy</label>
-<select id="joyCategory">
-<option>Trip</option>
-<option>Outing</option>
-<option>Friend's wedding</option>
-<option>Cleared exams</option>
-<option>Other</option>
-</select></div>
-</div>
-<label for="joyTitle">What happened?</label>
-<input type="text" id="joyTitle" placeholder="e.g. Weekend trip with friends">
-<label for="joyNote">A line to remember it by <span class="muted">(optional)</span></label>
-<textarea id="joyNote" placeholder="Who was there, how it felt, the detail you don't want to forget…"></textarea>
-<p style="margin-top:14px"><button class="btn" id="addJoy">Save this moment</button></p>
-<p class="form-msg" id="joyMsg" aria-live="polite"></p>
-<div id="joyList"></div>
-</div>
-
-<div class="phase">Design my own home</div>
-<p class="muted" style="max-width:62ch">Not just a house by 2032 — a home designed by you, room by room. Collect the dream now while it's free. <em>Budh–Shukra, the comfort-and-beauty chapter, runs 2031–34 — your design years sit inside it.</em></p>
-<div class="card">
-<div class="row"><h3 style="flex:1;font-size:18px">A first floor plan</h3><span class="mono">Tap a room</span></div>
-<svg class="floor" id="floorPlan" viewBox="0 0 640 360" role="group" aria-label="Simple floor plan diagram. Select a room to see your saved ideas for it.">
-<rect data-room="Workspace" x="10" y="10" width="200" height="160"></rect>
-<rect data-room="Reading corner" x="210" y="10" width="170" height="160"></rect>
-<rect data-room="Balcony" x="380" y="10" width="250" height="110"></rect>
-<rect data-room="Living room" x="380" y="120" width="250" height="150"></rect>
-<rect data-room="Kitchen" x="10" y="170" width="200" height="180"></rect>
-<rect data-room="Bedroom" x="210" y="170" width="170" height="180"></rect>
-<rect data-room="Guest / family room" x="380" y="270" width="250" height="80"></rect>
-<text x="28" y="44">Workspace</text><text class="sub" x="28" y="64">where I build · sunlight first</text>
-<text x="228" y="44">Poetry corner</text><text class="sub" x="228" y="64">reading · journaling · quiet</text>
-<text x="398" y="44">Balcony</text><text class="sub" x="398" y="64">chai · plants · morning light</text>
-<text x="398" y="154">Living room</text><text class="sub" x="398" y="174">people around the table</text>
-<text x="28" y="204">Kitchen</text><text class="sub" x="28" y="224">cooking for people I love</text>
-<text x="228" y="204">Bedroom</text><text class="sub" x="228" y="224">rest that actually restores</text>
-<text x="398" y="304">Guest / family room</text><text class="sub" x="398" y="324">room for people to stay</text>
-</svg>
-<div id="floorDetail" aria-live="polite" style="margin-top:12px"></div>
-</div>
-
-<details><summary>The feeling first</summary>
-<p class="muted" style="margin-top:8px">Before floor plans: how should mornings feel here? Who's around the table? What does coming home do to you?</p>
-<label for="homeVision">My home feels like…</label>
-<textarea id="homeVision" data-homefield="vision" placeholder="Sunlight in the morning, a quiet corner for poetry, people I love around the table…"></textarea>
-<div class="row">
-<div><label for="homeWhere">Where</label><input type="text" id="homeWhere" data-homefield="where" placeholder="Mumbai — or wherever life takes me"></div>
-<div><label for="homeKind">Kind of home</label><input type="text" id="homeKind" data-homefield="kind" placeholder="Apartment, house, something with a terrace…"></div>
-</div>
-<div class="row" style="margin-bottom:14px">
-<div><label for="homeStyle">Style I'm drawn to</label><input type="text" id="homeStyle" data-homefield="style" placeholder="Warm minimal, old-Bombay charm, colour everywhere…"></div>
-<div><label for="homePalette">Colours &amp; materials</label><input type="text" id="homePalette" data-homefield="palette" placeholder="Wood, cane, terracotta, lots of green…"></div>
-</div>
-</details>
-
-<div class="card">
-<h3>Must-haves</h3>
-<p class="muted">Tick the ones that are truly yours, delete the rest, add your own.</p>
-<div id="homeMustList"></div>
-<div class="row" style="margin-top:12px">
-<input type="text" id="newMust" placeholder="e.g. A balcony big enough for morning chai" aria-label="New must-have">
-<button class="btn shrink" id="addMust">Add</button>
-</div>
-</div>
-
-<div class="card">
-<h3>Idea board</h3>
-<p class="muted">Every idea saved now is a decision future-you won't have to rush.</p>
-<div class="row">
-<div><label for="ideaRoom">Space</label>
-<select id="ideaRoom">
-<option>Whole home</option>
-<option>Living room</option>
-<option>Kitchen</option>
-<option>Bedroom</option>
-<option>Workspace</option>
-<option>Reading corner</option>
-<option>Balcony</option>
-<option>Bathroom</option>
-<option>Guest / family room</option>
-<option>Storage</option>
-<option>Entrance</option>
-</select></div>
-<div><label for="ideaTitle">Idea</label><input type="text" id="ideaTitle" placeholder="e.g. Reading nook by the window"></div>
-</div>
-<label for="ideaNote">Why I love it <span class="muted">(optional)</span></label>
-<textarea id="ideaNote" placeholder="The light, the feeling, where you saw it…"></textarea>
-<p style="margin-top:14px"><button class="btn" id="addHomeIdea">Save idea</button></p>
-<p class="form-msg" id="homeIdeaMsg" aria-live="polite"></p>
-<div id="homeIdeaList"></div>
-</div>
-
-<details><summary>From dream to doorstep</summary>
-<div id="homeStepList"></div>
-<p class="muted" style="margin:10px 0 14px">The money side lives in the House fund on the Money tab — <span id="homeFundLine"></span></p>
-</details>
-
-<div class="phase">Your data</div>
-<div class="card">
-<p style="margin-top:0">Everything you type saves automatically in this browser on this device. It does <strong>not</strong> sync between devices — export a backup now and then, import it wherever you open the planner next. On iPhone: Safari → <strong>Share</strong> → <strong>Add to Home Screen</strong> for one-tap mornings.</p>
-<p class="muted" id="lastSaved"></p>
-<div class="row">
-<button class="btn" id="exportBtn">Export backup (JSON)</button>
-<button class="btn ghost" id="importBtn">Import backup</button>
-<input type="file" id="importFile" accept=".json,application/json" hidden>
-</div>
-<p class="small" id="importMsg" style="margin-top:10px"></p>
-<p style="margin:16px 0 0"><button class="btn danger" id="resetBtn">Reset planner</button></p>
-<p class="small">Reset clears everything you've entered and restores the original plan. Export first if you're not sure.</p>
-</div>
-</section>
-
 <footer>
 <span>Heer's planner · built Dec 2026</span>
 <span>people + stories + building</span>
@@ -622,7 +678,7 @@ function seed(){return {
   {id:uid(),title:"Travel the world",area:"Mindset",target:"One funded trip at a time",progress:0,notes:"Start near, save a travel fund, widen the map year by year. Learn how people actually live, not just sights."},
   {id:uid(),title:"Build a very comfortable life",area:"Money",target:"Step by step to 2032",progress:0,notes:"Financial comfort means choices: emergency fund, no money panic, room to breathe and travel."},
   {id:uid(),title:"Buy my own house",area:"Money",target:"By 2032",progress:0,notes:"The long game: grow income, save a share every month, let the house fund build quietly."},
-  {id:uid(),title:"Design my own home",area:"Home",target:"Design by 2031 · move in 2032",progress:0,notes:"Not just buy it — design it, room by room: my workspace, a poetry corner, a balcony for chai. Collect ideas in the Life section from now; it costs nothing to dream precisely."},
+  {id:uid(),title:"Design my own home",area:"Home",target:"Design by 2031 · move in 2032",progress:0,notes:"Not just buy it — design it, room by room: my workspace, a poetry corner, a balcony for chai. Collect ideas in the Life block from now; it costs nothing to dream precisely."},
   {id:uid(),title:"Own a convertible",area:"Money",target:"Once the house fund is on track",progress:0,notes:"A joy goal, sequenced after comfort — a reward, not a stretch."}
  ],
  milestones:[
@@ -640,7 +696,7 @@ function seed(){return {
   ["2029–32 · Grow & build","Grow my own business / startup","From security, build the thing that's mine. Salary is the funding.","2029+"],
   ["2029–32 · Grow & build","House fund on autopilot","A fixed share of income saved monthly toward the house.","2029–32"],
   ["2032 · House & beyond","My own house","Keys in hand by 2032 — the plan, not a lottery ticket.","2032"],
-  ["2032 · House & beyond","Design my own home, room by room","Workspace and poetry corner first, then the rest — designed by me, not just bought. Ideas collected since 2027 in the Life section.","2031–32"],
+  ["2032 · House & beyond","Design my own home, room by room","Workspace and poetry corner first, then the rest — designed by me, not just bought. Ideas collected since 2027 in the Life block.","2031–32"],
   ["2032 · House & beyond","The convertible","After the house fund is secure: the joy purchase, guilt-free.","2032+"]
  ].map(function(m){return{id:uid(),phase:m[0],title:m[1],detail:m[2],target:m[3],done:false}}),
  days:{}, months:{},
@@ -699,12 +755,12 @@ function ensureHome(){
   if(!state.homeGoalAdded){
     if(!state.goals.some(function(g){return g.title==="Design my own home"})){
       var gi=state.goals.findIndex(function(g){return g.title==="Buy my own house"});
-      var goal={id:uid(),title:"Design my own home",area:"Home",target:"Design by 2031 · move in 2032",progress:0,notes:"Not just buy it — design it, room by room: my workspace, a poetry corner, a balcony for chai. Collect ideas in the Life section from now; it costs nothing to dream precisely."};
+      var goal={id:uid(),title:"Design my own home",area:"Home",target:"Design by 2031 · move in 2032",progress:0,notes:"Not just buy it — design it, room by room: my workspace, a poetry corner, a balcony for chai. Collect ideas in the Life block from now; it costs nothing to dream precisely."};
       if(gi>=0) state.goals.splice(gi+1,0,goal); else state.goals.push(goal);
     }
     if(!state.milestones.some(function(m){return m.title==="Design my own home, room by room"})){
       var mi=state.milestones.findIndex(function(m){return m.title==="My own house"});
-      var mile={id:uid(),phase:"2032 · House & beyond",title:"Design my own home, room by room",detail:"Workspace and poetry corner first, then the rest — designed by me, not just bought. Ideas collected since 2027 in the Life section.",target:"2031–32",done:false};
+      var mile={id:uid(),phase:"2032 · House & beyond",title:"Design my own home, room by room",detail:"Workspace and poetry corner first, then the rest — designed by me, not just bought. Ideas collected since 2027 in the Life block.",target:"2031–32",done:false};
       if(mi>=0) state.milestones.splice(mi+1,0,mile); else state.milestones.push(mile);
     }
     state.homeGoalAdded=true;
@@ -850,6 +906,22 @@ var YEARS={
  2031:{title:"2031 · Design the home",dasha:"Budh – Ketu → Shukra",body:"House fund on autopilot, floor plan becoming real. Shukra's chapter begins in September — comfort and beauty move to the front."},
  2032:{title:"2032 · House & beyond",dasha:"Budh – Shukra",body:"Keys in hand, home designed room by room by you, then the convertible — guilt-free, in that order. Top 1–2%, earned."}
 };
+var YEAR_PTS=[[52,88],[158,42],[266,82],[374,38],[482,78],[588,34]];
+var YEAR_D="M52,88 C104,88 106,42 158,42 C210,42 214,82 266,82 C318,82 322,38 374,38 C426,38 430,78 482,78 C534,78 536,34 588,34";
+(function buildYearPath(){
+  var years=Object.keys(YEARS);
+  var html='<path class="track" d="'+YEAR_D+'"></path><path class="travelled" id="yearTravelled" d="'+YEAR_D+'"></path>';
+  years.forEach(function(y,i){
+    html+='<circle class="node" data-yearnode="'+y+'" cx="'+YEAR_PTS[i][0]+'" cy="'+YEAR_PTS[i][1]+'" r="9"><title>'+y+'</title></circle>'
+      +'<text data-yearlabel="'+y+'" x="'+YEAR_PTS[i][0]+'" y="'+(YEAR_PTS[i][1]+(i%2? -18:26))+'" text-anchor="middle">'+y+'</text>';
+  });
+  document.getElementById("yearPath").innerHTML=html;
+  var t=document.getElementById("yearTravelled"), len=t.getTotalLength();
+  t.style.strokeDasharray=len; t.style.strokeDashoffset=len;
+  document.getElementById("yearPath").addEventListener("click",function(e){
+    var n=e.target.closest("circle[data-yearnode]"); if(n) renderYear(+n.dataset.yearnode);
+  });
+})();
 function renderYear(y){
   var d=YEARS[y]; if(!d) return;
   document.getElementById("yearTitle").textContent=d.title;
@@ -857,31 +929,72 @@ function renderYear(y){
   document.getElementById("yearDetail").innerHTML='<p class="muted" style="margin:0;max-width:62ch">'+esc(d.body)+'</p>';
   document.getElementById("yearRange").value=y;
   document.querySelectorAll("#yearMarks button").forEach(function(b){b.classList.toggle("on",+b.dataset.year===+y)});
+  document.querySelectorAll("[data-yearnode]").forEach(function(n){n.classList.toggle("on",+n.dataset.yearnode===+y)});
+  document.querySelectorAll("[data-yearlabel]").forEach(function(n){n.classList.toggle("on",+n.dataset.yearlabel===+y)});
+  var t=document.getElementById("yearTravelled");
+  if(t){ var len=t.getTotalLength(); t.style.strokeDashoffset=len*(1-(y-2027)/5); }
 }
 document.getElementById("yearMarks").innerHTML=Object.keys(YEARS).map(function(y){
   return '<button data-year="'+y+'">'+y+'</button>';
 }).join("");
+
+/* blocks open and close in place — scroll position never moves */
+document.addEventListener("click",function(e){
+  var head=e.target.closest("[data-blocktoggle]"); if(!head) return;
+  var block=head.closest(".block"); if(!block) return;
+  var open=block.classList.toggle("open");
+  head.setAttribute("aria-expanded",open?"true":"false");
+});
 document.getElementById("yearRange").addEventListener("input",function(){ renderYear(+this.value); });
 document.getElementById("yearMarks").addEventListener("click",function(e){
   var b=e.target.closest("button[data-year]"); if(b) renderYear(+b.dataset.year);
 });
 
+var AREA_COLORS={"Money":"#B07D10","Career":"#4A4E9E","Learning":"#1F7A6D","Creative Work":"#8A4B7A","Health & Energy":"#3E7C3A","Relationships":"#B04A5E","Mindset":"#5E6B7A","Home":"#C05B3C","Life":"#5E6B7A"};
+function standingText(p){
+  if(p>=100) return "Done. Actually done — let that land.";
+  if(p>=75) return "Nearly there — the last stretch, "+(100-p)+"% to go.";
+  if(p>=50) return "Past halfway. "+(100-p)+"% to go, and the proof is behind you.";
+  if(p>=25) return "Underway, for real. "+(100-p)+"% ahead — in sequence, not all at once.";
+  if(p>0) return "Just getting going — "+p+"% is a beginning, and beginnings count.";
+  return "Not started yet. 100% ahead, and that's allowed — its season will come.";
+}
+function goalRing(g){
+  var c=AREA_COLORS[g.area]||"#5E6B7A", circ=125.66;
+  return '<svg class="ring small" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">'
+    +'<circle class="ring-track" cx="24" cy="24" r="20"></circle>'
+    +'<circle class="ring-prog" data-goalring="'+g.id+'" cx="24" cy="24" r="20" style="stroke:'+c+'" stroke-dasharray="'+circ+'" stroke-dashoffset="'+(circ*(1-Math.min(100,g.progress)/100))+'"></circle>'
+    +'<text class="ring-pct" data-goalpct="'+g.id+'" x="24" y="28" text-anchor="middle">'+g.progress+'%</text></svg>';
+}
 function renderGoals(){
+  var open={};
+  document.querySelectorAll("#goalList .block.open").forEach(function(b){open[b.dataset.goalblock]=true});
   document.getElementById("goalList").innerHTML=state.goals.map(function(g){
-    return '<div class="card"><div class="row"><h3 style="flex:1">'+esc(g.title)+'</h3><button class="del shrink" data-delgoal="'+g.id+'" aria-label="Delete goal">×</button></div>'
-      +'<span class="pill">'+esc(g.area)+'</span> <span class="pill">'+esc(g.target)+'</span>'
-      +(g.notes?'<p class="note">'+esc(g.notes)+'</p>':"")
-      +'<div class="bar"><i style="width:'+g.progress+'%"></i></div>'
-      +'<div class="row"><input type="range" min="0" max="100" step="5" value="'+g.progress+'" data-goalprog="'+g.id+'" aria-label="Progress for '+esc(g.title)+'"><strong class="shrink" style="width:48px;text-align:right">'+g.progress+'%</strong></div></div>';
+    var c=AREA_COLORS[g.area]||"#5E6B7A";
+    return '<article class="block'+(open[g.id]?" open":"")+'" data-goalblock="'+g.id+'" style="--ring:'+c+'">'
+      +'<button class="block-head" data-blocktoggle aria-expanded="'+(open[g.id]?"true":"false")+'">'
+      +goalRing(g)
+      +'<span class="block-head-text"><span class="block-title">'+esc(g.title)+'</span>'
+      +'<span class="goal-pills"><span class="pill">'+esc(g.area)+'</span> <span class="pill">'+esc(g.target)+'</span></span></span>'
+      +'<span class="chev" aria-hidden="true">›</span></button>'
+      +'<div class="block-body"><div class="block-inner">'
+      +'<p class="standing" data-goalstanding="'+g.id+'">'+esc(standingText(g.progress))+'</p>'
+      +(g.notes?'<p class="muted">'+esc(g.notes)+'</p>':"")
+      +'<label>Where I stand</label>'
+      +'<div class="row"><input type="range" min="0" max="100" step="5" value="'+g.progress+'" data-goalprog="'+g.id+'" aria-label="Progress for '+esc(g.title)+'"><strong class="shrink" data-goalbigpct="'+g.id+'" style="width:48px;text-align:right">'+g.progress+'%</strong></div>'
+      +'<p style="margin:8px 0 0"><button class="del" data-delgoal="'+g.id+'" style="padding-left:0">Remove this goal ×</button></p>'
+      +'</div></div></article>';
   }).join("");
 }
 document.getElementById("goalList").addEventListener("input",function(e){
   var id=e.target.dataset.goalprog; if(!id) return;
   var g=state.goals.find(function(x){return x.id===id}); if(!g) return;
   g.progress=+e.target.value; saveSoon();
-  var card=e.target.closest(".card");
-  card.querySelector(".bar i").style.width=g.progress+"%";
-  card.querySelector("strong.shrink").textContent=g.progress+"%";
+  var block=e.target.closest(".block");
+  block.querySelector("[data-goalring]").style.strokeDashoffset=125.66*(1-Math.min(100,g.progress)/100);
+  block.querySelector("[data-goalpct]").textContent=g.progress+"%";
+  block.querySelector("[data-goalbigpct]").textContent=g.progress+"%";
+  block.querySelector("[data-goalstanding]").textContent=standingText(g.progress);
 });
 document.getElementById("goalList").addEventListener("click",function(e){
   var id=e.target.dataset.delgoal; if(!id) return;
@@ -1119,11 +1232,11 @@ document.getElementById("addEarning").addEventListener("click",function(){
   state.earnings.push({id:uid(),date:document.getElementById("earnDate").value||todayStr(),amount:amount,source:document.getElementById("earnSource").value.trim(),created:Date.now()});
   document.getElementById("earnAmount").value="";
   document.getElementById("earnSource").value="";
-  save(); renderEarnings();
+  save(); renderEarnings(); syncMoneyGoal();
 });
 document.getElementById("earningList").addEventListener("click",function(e){
   var id=e.target.dataset.delearning; if(!id) return;
-  state.earnings=state.earnings.filter(function(x){return x.id!==id}); save(); renderEarnings();
+  state.earnings=state.earnings.filter(function(x){return x.id!==id}); save(); renderEarnings(); syncMoneyGoal();
 });
 function renderMoney(){
   document.getElementById("moneyList").innerHTML=MONEY.map(function(m){
@@ -1252,14 +1365,14 @@ function renderHome(){
   }).join("");
   renderHomeFundLine();
 }
-document.getElementById("tab-life").addEventListener("input",function(e){
+document.getElementById("block-life").addEventListener("input",function(e){
   if(e.target.dataset.homefield){ state.home[e.target.dataset.homefield]=e.target.value; saveSoon(); }
 });
-document.getElementById("tab-life").addEventListener("change",function(e){
+document.getElementById("block-life").addEventListener("change",function(e){
   var t=e.target;
   if(t.dataset.must){
     var m=state.home.mustHaves.find(function(x){return x.id===t.dataset.must});
-    if(m){ m.done=t.checked; t.closest(".check").classList.toggle("done",t.checked); save(); }
+    if(m){ m.done=t.checked; t.closest(".check").classList.toggle("done",t.checked); save(); syncHomeGoal(); }
   }
   if(t.dataset.homestep){
     state.home.stepsDone[t.dataset.homestep]=t.checked;
@@ -1271,7 +1384,7 @@ function addMust(){
   var input=document.getElementById("newMust"), title=input.value.trim();
   if(!title){ input.focus(); return; }
   state.home.mustHaves.push({id:uid(),title:title,done:true});
-  input.value=""; save(); renderHome();
+  input.value=""; save(); renderHome(); syncHomeGoal();
 }
 document.getElementById("addMust").addEventListener("click",addMust);
 document.getElementById("newMust").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); addMust(); } });
@@ -1286,11 +1399,53 @@ document.getElementById("addHomeIdea").addEventListener("click",function(){
   document.getElementById("ideaNote").value="";
   save(); renderHome(); renderFloor(room);
 });
-document.getElementById("tab-life").addEventListener("click",function(e){
+document.getElementById("block-life").addEventListener("click",function(e){
   var dm=e.target.dataset.delmust, di=e.target.dataset.delidea;
-  if(dm){ state.home.mustHaves=state.home.mustHaves.filter(function(x){return x.id!==dm}); save(); renderHome(); }
+  if(dm){ state.home.mustHaves=state.home.mustHaves.filter(function(x){return x.id!==dm}); save(); renderHome(); syncHomeGoal(); }
   if(di){ state.home.ideas=state.home.ideas.filter(function(x){return x.id!==di}); save(); renderHome(); renderFloor(selectedRoom); }
 });
+
+/* ---- closed-block percentages: where you stand, at a glance ---- */
+function firstMoneyTarget(){
+  var f=(state.funds||[]).find(function(x){return x.name==="First earnings"});
+  return f&&f.target?f.target:25000;
+}
+function setRing(progId,pctId,pct){
+  var prog=document.getElementById(progId), label=document.getElementById(pctId);
+  if(!prog||!label) return;
+  prog.style.strokeDashoffset=163.36*(1-Math.min(100,Math.max(0,pct))/100);
+  label.textContent=Math.round(pct)+"%";
+}
+function renderBlockSummaries(){
+  var earned=earnedTotal(), target=firstMoneyTarget();
+  var mpct=target?earned/target*100:0;
+  setRing("moneyRingProg","moneyRingPct",mpct);
+  var ms=document.getElementById("moneyBlockSummary");
+  if(ms) ms.textContent=earned>0
+    ? inr(earned)+" earned · "+Math.round(mpct)+"% of your first "+inr(target)+(mpct>=100?" — first money, done. The ladder is next.":" · "+inr(Math.max(0,target-earned))+" to go")
+    : "₹0 earned yet · 0% of your first "+inr(target)+" — the first rupee starts it. Tap to add money when it lands.";
+  var must=(state.home&&state.home.mustHaves)||[];
+  var done=must.filter(function(m){return m.done}).length;
+  var lpct=must.length?done/must.length*100:0;
+  setRing("lifeRingProg","lifeRingPct",lpct);
+  var ls=document.getElementById("lifeBlockSummary");
+  if(ls) ls.textContent=(state.joys.length?state.joys.length+(state.joys.length===1?" little joy":" little joys")+" kept":"No little joys kept yet")
+    +" · home "+Math.round(lpct)+"% shaped ("+done+" of "+must.length+" must-haves are yours)";
+}
+/* adding money moves the "Earn my first money" goal too — one truth */
+function syncMoneyGoal(){
+  var g=state.goals.find(function(x){return x.title==="Earn my first money"});
+  if(!g) return;
+  g.progress=Math.min(100,Math.round(earnedTotal()/firstMoneyTarget()*100));
+  renderGoals();
+}
+function syncHomeGoal(){
+  var g=state.goals.find(function(x){return x.title==="Design my own home"});
+  if(!g) return;
+  var must=(state.home&&state.home.mustHaves)||[];
+  g.progress=must.length?Math.round(must.filter(function(m){return m.done}).length/must.length*100):0;
+  renderGoals();
+}
 
 /* ---- stats + backup ---- */
 function renderStats(){
@@ -1300,6 +1455,7 @@ function renderStats(){
   document.getElementById("stApps").textContent=apps;
   document.getElementById("stEarned").textContent=inr(earnedTotal());
   document.getElementById("stPush").textContent=pushDoneCount();
+  renderBlockSummaries();
 }
 document.getElementById("exportBtn").addEventListener("click",function(){
   var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
