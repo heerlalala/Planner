@@ -6,91 +6,234 @@
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="2027 Planner">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C47A5A'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Georgia'%3E27%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2316161A'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='50' cy='24' r='7' fill='white'/%3E%3C/svg%3E">
 <title>My 2027 Planner — Heer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FAF7F2;--card:#fff;--ink:#2B2620;--muted:#7A7268;--line:#E7DFD3;--accent:#C47A5A;--accent2:#7A9B76;--blue:#6B8CAE;--gold:#D9A441;--purple:#9B7EB8;--soft:#F3EDE3;--radius:16px}
-@media(prefers-color-scheme:dark){:root{--bg:#171410;--card:#221E19;--ink:#F2EBE0;--muted:#A79B8C;--line:#38312A;--soft:#2A251F}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:6px 0 4px;font-weight:600}
-h2{font-family:Georgia,serif;font-size:24px;margin:0 0 6px;font-weight:600}
-h3{font-size:16px;margin:0 0 4px}
-p{margin:0 0 10px}.muted{color:var(--muted);font-size:14px}.small{font-size:13px;color:var(--muted)}
-.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
-.line{font-family:Georgia,serif;font-style:italic;font-size:18px;color:var(--muted);margin:8px 0 4px}
-#saved{font-size:13px;color:var(--accent2);font-weight:600;min-height:20px}
-nav{position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer;min-height:40px}
-nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-section.tab{display:none;padding-top:22px}section.tab.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
-.stat b{font-size:26px;display:block;line-height:1.1}.stat span{color:var(--muted);font-size:13px}
+:root{--bg:#FAFAF9;--card:#FFFFFF;--ink:#16161A;--muted:#6E6E73;--line:#E3E3DE;--soft:#F1F1EC;--accent:#2E3061;--accent-ink:#FFFFFF;--gold:#8A5E0B;--green:#1E6B57;--red:#A63A2A;--radius:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#111114;--card:#17171B;--ink:#F2F2EF;--muted:#A3A3AB;--line:#2B2B31;--soft:#1E1E24;--accent:#B9BCF2;--accent-ink:#16161A;--gold:#D9A94A;--green:#5FC2A5;--red:#E08A7A}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:960px;margin:0 auto;padding:20px 20px 72px}
+h1{font-size:clamp(42px,9vw,72px);line-height:.98;letter-spacing:-.03em;font-weight:800;margin:14px 0 12px}
+h1 em{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.01em}
+h2{font-size:clamp(26px,5vw,34px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+h3{font-size:16px;margin:0 0 4px;font-weight:700}
+p{margin:0 0 10px}
+a{color:var(--accent)}
+.muted{color:var(--muted);font-size:14.5px}
+.small{font-size:13px;color:var(--muted)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.line{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:20px;line-height:1.35}
+#saved{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);min-height:18px}
+/* header */
+.topbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:28px 0 8px}
+.hero-sub{font-size:17px;color:var(--muted);max-width:46ch}
+.facts{margin-top:22px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.facts b{font-weight:600;text-align:right}
+.facts span{color:var(--muted)}
+/* orbit diagram */
+.orbit-wrap{perspective:900px}
+.orbit{position:relative;aspect-ratio:1;max-width:440px;margin:0 auto;transform-style:preserve-3d;transition:transform .25s ease}
+.ring{position:absolute;border:1px solid var(--line);border-radius:50%;inset:4%}
+.ring.r2{inset:19%;border-style:dashed}
+.ring.r3{inset:34%}
+.orbit-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateZ(28px);text-align:center;width:38%}
+.orbit-center b{display:block;font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(19px,4vw,25px);line-height:1.1}
+.orbit-center span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.planet{position:absolute;transform:translate(-50%,-50%) translateZ(36px);background:none;border:none;font:inherit;cursor:pointer;color:var(--ink);padding:6px;text-align:center;min-width:64px}
+.planet i{display:block;width:13px;height:13px;border-radius:50%;background:var(--ink);margin:0 auto 4px;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+.planet span{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;background:var(--bg);padding:1px 4px}
+.planet small{display:block;font-size:11px;color:var(--muted);background:var(--bg)}
+.planet.now i{background:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent)}
+.planet.next i{background:var(--bg);box-shadow:0 0 0 1.5px var(--gold)}
+.planet.on span{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.orbit-detail{border-top:1px solid var(--ink);margin-top:14px;padding-top:12px;min-height:86px}
+.orbit-detail h3{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;font-size:21px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;margin-top:26px;padding:10px 0;display:flex;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav button{border:1px solid transparent;background:none;color:var(--muted);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+nav button:hover{color:var(--ink);border-color:var(--line)}
+nav button.on{background:var(--ink);color:var(--bg)}
+section.tab{display:none;padding-top:30px}
+section.tab.on{display:block;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section.tab.on{animation:none}html{scroll-behavior:auto}.orbit{transition:none}}
+/* cards, stats */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 14px}
+.card.strong{border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:22px 0}
+.stat{padding:16px 12px 14px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat b{display:block;font-size:clamp(22px,4vw,30px);letter-spacing:-.02em;line-height:1.05;font-weight:800}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:10px}.grid{grid-template-columns:repeat(3,1fr)}.stat:nth-child(4){border-left:none;padding-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+3){border-top:none}}
+/* system map */
+.diagram-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.system{position:relative;height:400px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
+.system svg{position:absolute;inset:0;width:100%;height:100%}
+.system svg line{stroke:var(--line);stroke-width:1.5}
+.system svg line.on{stroke:var(--ink);stroke-width:2}
+.node{position:absolute;transform:translate(-50%,-50%);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap;min-height:42px}
+.node small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.node:hover{border-color:var(--ink)}
+.node.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.node.on small{color:var(--bg);opacity:.75}
+.node.center{background:var(--soft);border-color:var(--ink);cursor:default;font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;font-size:19px;padding:14px 22px}
+.system-detail{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border:1px solid var(--line);border-top:none;border-radius:0 0 var(--radius) var(--radius);padding:16px 20px;background:var(--card);margin-bottom:14px}
+.system{border-radius:var(--radius) var(--radius) 0 0}
+@media(max-width:560px){.system{height:440px}.node{padding:7px 11px;font-size:13px}.node small{display:none}.system-detail{flex-direction:column}}
+/* forms */
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-input[type=text],input[type=number],input[type=date],textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;min-height:44px}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;min-height:46px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 textarea{min-height:64px;resize:vertical}
-input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
+input[type=range]{width:100%;accent-color:var(--ink);min-height:36px}
 .row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.row .shrink{flex:0 0 auto}
 .check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
 .check:last-child{border-bottom:none}
-.check input{width:22px;height:22px;accent-color:var(--accent2);flex:0 0 auto;margin-top:2px}
+.check input{width:21px;height:21px;accent-color:var(--ink);flex:0 0 auto;margin-top:2px}
 .check .t{font-weight:600}.check .d{color:var(--muted);font-size:14px}
 .done .t{text-decoration:line-through;color:var(--muted)}
-.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:var(--muted)}
-.pill.a{background:#F3DFD3;color:#8A4B2E}.pill.g{background:#DCE8D8;color:#3F5D3A}.pill.b{background:#E4EDF5;color:#3D5A78}.pill.y{background:#F7ECD2;color:#7A5A14}.pill.p{background:#EFE3F2;color:#5F4470}
-@media(prefers-color-scheme:dark){.pill.a,.pill.g,.pill.b,.pill.y,.pill.p{background:var(--soft);color:var(--ink)}}
-.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
-.btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:46px}
-.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.btn.danger{background:transparent;color:#B3402E;border:1px solid #B3402E}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;color:var(--muted)}
+.pill.a{border-color:var(--ink);color:var(--ink)}
+.bar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:9px 0}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .3s}
+.btn{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:46px}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:none;color:var(--red);border-color:var(--red)}
 .btn:active{transform:scale(.98)}
 .top3{display:flex;gap:10px;align-items:center;margin:8px 0}
-.top3 input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent2);flex:0 0 auto}
-.top3 .num{font-family:Georgia,serif;font-size:20px;color:var(--accent);width:22px;text-align:center;flex:0 0 auto}
-.phase{font-family:Georgia,serif;font-size:18px;margin:22px 0 8px;color:var(--accent)}
-details{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:4px 16px;margin:0 0 12px}
-summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
-.big-total{font-family:Georgia,serif;font-size:clamp(34px,8vw,48px);line-height:1.05;color:var(--accent)}
+.top3 input[type=checkbox]{width:23px;height:23px;accent-color:var(--ink);flex:0 0 auto}
+.top3 .num{font-family:"IBM Plex Mono",monospace;color:var(--muted);width:20px;text-align:center;flex:0 0 auto}
+.phase{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;margin:28px 0 10px;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:4px 18px;margin:0 0 12px}
+summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px}
+.big-total{font-size:clamp(40px,9vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .entry{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
 .entry:last-child{border-bottom:none}
 .entry-main{flex:1;min-width:0}
-.entry-amt{font-family:Georgia,serif;font-size:20px;color:var(--accent2);white-space:nowrap}
-.entry-date{flex:0 0 86px;color:var(--muted);font-size:13px;font-weight:700;padding-top:3px}
+.entry-amt{font-size:20px;font-weight:800;white-space:nowrap}
+.entry-date{flex:0 0 86px;color:var(--muted);font-size:13px;font-weight:600;padding-top:3px}
 .empty{color:var(--muted);padding:14px 0 4px}
-.form-msg{color:#B3402E;font-size:14px;min-height:20px;margin-top:8px}
-@media(max-width:520px){.entry-date{flex-basis:70px}.entry-amt{font-size:18px}}
-.energy{display:flex;gap:6px}.energy button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 0;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
-.energy button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.form-msg{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+@media(max-width:520px){.entry-date{flex-basis:70px}.entry-amt{font-size:17px}.row{flex-wrap:wrap}}
+.energy{display:flex;gap:6px}.energy button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:10px 0;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.energy button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .months .card{margin:0}.months label{margin-top:8px}
-.del{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:6px 10px;min-height:40px}
-.lever{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.del{background:none;border:none;color:var(--muted);font-size:21px;cursor:pointer;padding:6px 10px;min-height:40px}
+.lever{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
 .lever:last-child{border-bottom:none}
-.lever-num{font-family:Georgia,serif;font-size:28px;line-height:1;color:var(--accent);flex:0 0 34px;text-align:center}
-.lever h3{margin-bottom:2px}.lever p{margin:0;color:var(--muted);font-size:15px}
-.rhythm{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.lever-num{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--muted);flex:0 0 30px;padding-top:3px}
+.lever p{margin:0;color:var(--muted);font-size:15px}
+.rhythm{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .rhythm:last-child{border-bottom:none}
-.rhythm b{flex:0 0 96px}.rhythm span{color:var(--muted);font-size:15px}
-@media(max-width:520px){.rhythm b{flex-basis:82px}}
-footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
-@media(max-width:520px){.row{flex-wrap:wrap}.grid{grid-template-columns:1fr 1fr}}
+.rhythm b{flex:0 0 110px}.rhythm span{color:var(--muted);font-size:15px}
+@media(max-width:520px){.rhythm b{flex-basis:86px}}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:40px;padding-top:16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* dasha timeline */
+.dasha-row{display:flex;gap:4px;margin:8px 0 4px}
+.dasha-seg{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 14px;font:inherit;text-align:left;cursor:pointer;min-height:64px;min-width:0}
+.dasha-seg b{display:block;font-size:15px}
+.dasha-seg span{display:block;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.dasha-seg{padding:10px}.dasha-seg b{font-size:13.5px}.dasha-seg span{font-size:11px;line-height:1.35}}
+.dasha-seg.now{border-color:var(--ink);background:var(--soft)}
+.dasha-seg.next{border-color:var(--gold)}
+.dasha-seg.on{outline:2px solid var(--ink);outline-offset:1px}
+.count-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);margin:20px 0}
+.count-grid div{padding:16px 14px 6px 0}
+.count-grid b{display:block;font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.count-grid span{font-size:13px;color:var(--muted)}
+.focus-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.focus-cols{grid-template-columns:1fr}.count-grid{grid-template-columns:1fr 1fr}}
+.focus-cols ul{margin:8px 0 0;padding-left:18px}
+.focus-cols li{margin:6px 0}
+.focus-cols li span{color:var(--muted)}
+/* birth chart */
+.chart-grid{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:28px;align-items:start}
+@media(max-width:720px){.chart-grid{grid-template-columns:1fr}}
+.kundli{width:100%;height:auto;display:block}
+.kundli polygon{fill:var(--card);stroke:var(--ink);stroke-width:1.2;cursor:pointer}
+.kundli polygon:hover{fill:var(--soft)}
+.kundli polygon.on{fill:var(--soft);stroke-width:2.4}
+.kundli text{fill:var(--ink);font-family:"IBM Plex Mono",monospace;pointer-events:none}
+.kundli .sign{font-size:12px;fill:var(--muted)}
+.kundli .graha{font-size:13.5px;font-weight:500}
+.planet-btns{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.planet-btns button{border:1px solid var(--line);background:none;color:var(--muted);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.planet-btns button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* year scrubber + calc + ladder + floorplan */
+.year-marks{display:flex;justify-content:space-between;gap:4px;margin-top:2px}
+.year-marks button{background:none;border:none;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);cursor:pointer;padding:6px 4px;min-height:36px}
+.year-marks button.on{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.calc-out b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.stackbar{display:flex;height:14px;border-radius:99px;overflow:hidden;border:1px solid var(--line);margin:12px 0 6px}
+.stackbar i{display:block;height:100%}
+.stackbar .in{background:var(--soft)}
+.stackbar .growth{background:var(--ink)}
+.ladder{display:flex;align-items:flex-end;gap:8px;height:170px;margin:16px 0 8px}
+.ladder div{flex:1;background:var(--soft);border:1px solid var(--line);border-bottom:2px solid var(--ink);border-radius:8px 8px 0 0;padding:10px;min-width:0}
+.ladder b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ladder span{font-size:12px;color:var(--muted);display:block;line-height:1.3}
+@media(max-width:620px){.ladder{height:auto;flex-direction:column;align-items:stretch}.ladder div{height:auto!important}}
+.floor{width:100%;height:auto;display:block}
+.floor rect{fill:var(--card);stroke:var(--ink);stroke-width:1.2;cursor:pointer}
+.floor rect:hover{fill:var(--soft)}
+.floor rect.on{fill:var(--soft);stroke-width:2.4}
+.floor text{fill:var(--ink);font-size:14px;font-weight:600;pointer-events:none;font-family:"Libre Franklin",sans-serif}
+.floor .sub{font-size:11.5px;fill:var(--muted);font-weight:500}
+.trackbar{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.trackbar:last-child{border-bottom:none}
+.trackbar b{flex:0 0 130px;font-size:14px}
+.trackbar .bar{flex:1;margin:0}
+.trackbar span{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);flex:0 0 28px;text-align:right}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div class="eyebrow" id="todayLabel"></div>
-<h1>My 2027 Planner</h1>
-<p class="line">Good-money job in 2029 → my own business after. One primary track, one explore track, one day at a time.</p>
-<div id="saved" aria-live="polite"></div>
+<div class="topbar">
+<span class="mono">Heer Shah — 2027 Planner</span>
+<span class="mono" id="todayLabel"></span>
+</div>
+<div class="hero">
+<div>
+<h1>Sequence,<br><em>not pressure.</em></h1>
+<p class="hero-sub">Good-money job in 2029, my own business after, a home I design by 2032. One primary track, one explore track, one day at a time.</p>
+<div class="facts">
+<div><span>Turning</span><b>21 · 10 Feb 2027</b></div>
+<div><span>Now, by my chart</span><b>Shani Mahadasha · Guru Antardasha</b></div>
+<div><span>The change</span><b>Budh Mahadasha · 20 Apr 2028</b></div>
+<div><span>Free full-time until</span><b>July 2027 · 3rd year begins</b></div>
+</div>
+<div id="saved" aria-live="polite" style="margin-top:12px"></div>
+</div>
+<div class="orbit-wrap">
+<div class="orbit" id="orbit" aria-label="Interactive diagram of the planets in Heer's chart. Select a planet to read what it asks for.">
+<div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
+<div class="orbit-center"><span>Virgo lagna</span><b>people, stories,<br>building</b><span>Moon in Cancer</span></div>
+<button class="planet now" data-planet="shani" style="left:50%;top:4%"><i></i><span>Shani</span><small>now · till 2028</small></button>
+<button class="planet now" data-planet="guru" style="left:88%;top:30%"><i></i><span>Guru</span><small>antar · now</small></button>
+<button class="planet next" data-planet="budh" style="left:82%;top:82%"><i></i><span>Budh</span><small>from Apr 2028</small></button>
+<button class="planet" data-planet="rahu" style="left:18%;top:82%"><i></i><span>Rahu</span><small>7th house</small></button>
+<button class="planet" data-planet="ketu" style="left:12%;top:30%"><i></i><span>Ketu</span><small>1st house</small></button>
+<button class="planet" data-planet="chandra" style="left:50%;top:96%"><i></i><span>Chandra</span><small>Punarvasu</small></button>
+</div>
+<div class="orbit-detail" id="orbitDetail" aria-live="polite"></div>
+</div>
+</div>
 </header>
 
-<nav id="tabs">
+<nav id="tabs" aria-label="Planner sections">
 <button data-tab="today" class="on">Today</button>
+<button data-tab="chart">Chart</button>
 <button data-tab="top">Top 10%</button>
 <button data-tab="goals">Goals</button>
 <button data-tab="route">Route</button>
@@ -105,6 +248,31 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 
 <!-- TODAY -->
 <section class="tab on" id="tab-today">
+<p class="line" id="dailyLine" style="margin:0 0 18px"></p>
+
+<div class="diagram-head">
+<h2>What I'm doing</h2>
+<span class="mono">Tap a node</span>
+</div>
+<div class="system" id="systemMap">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<line data-line="earn" x1="50" y1="50" x2="50" y2="13"></line>
+<line data-line="build" x1="50" y1="50" x2="83" y2="30"></line>
+<line data-line="learn" x1="50" y1="50" x2="83" y2="72"></line>
+<line data-line="write" x1="50" y1="50" x2="50" y2="89"></line>
+<line data-line="home" x1="50" y1="50" x2="17" y2="72"></line>
+<line data-line="people" x1="50" y1="50" x2="17" y2="30"></line>
+</svg>
+<span class="node center" style="left:50%;top:50%">Heer</span>
+<button class="node" data-node="earn" style="left:50%;top:13%">Earn<small>internships · Jan–Jun</small></button>
+<button class="node" data-node="build" style="left:83%;top:30%">Build<small>one product, completely</small></button>
+<button class="node" data-node="learn" style="left:83%;top:72%">Learn<small>React · DSA · certificates</small></button>
+<button class="node" data-node="write" style="left:50%;top:89%">Write<small>poetry stays</small></button>
+<button class="node" data-node="home" style="left:17%;top:72%">Home<small>design it · 2032</small></button>
+<button class="node" data-node="people" style="left:17%;top:30%">People<small>family · friends · stories</small></button>
+</div>
+<div class="system-detail" id="systemDetail" aria-live="polite"></div>
+
 <div class="grid">
 <div class="stat"><b id="stGoals">–</b><span>average goal progress</span></div>
 <div class="stat"><b id="stRoute">–</b><span>route milestones done</span></div>
@@ -114,7 +282,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <div class="stat"><b id="stPush">0</b><span>daily pushes fully done</span></div>
 </div>
 
-<div class="card" style="border-color:var(--accent)">
+<div class="card strong">
 <div class="row"><h2 style="flex:1">The daily push</h2><span class="pill a">~9:30am</span></div>
 <p class="muted">News, knowledge, intelligence — a little every day, compounding. Tick each part as you do it. <span id="pushStatus"></span></p>
 <div id="dailyPush"></div>
@@ -143,12 +311,124 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 </div>
 </section>
 
+<!-- CHART -->
+<section class="tab" id="tab-chart">
+<h2>Your chart, your timing</h2>
+<p class="muted" style="max-width:62ch">From your kundli: <strong>Virgo rising</strong>, Ketu in the 1st house, Rahu in Pisces in the 7th, Moon in Cancer in Punarvasu nakshatra. Read this as a lens for timing — what each period traditionally asks for — not as fate. The plan stays yours; the chart just says which gear you're in.</p>
+
+<div class="count-grid">
+<div><b id="daysToBudh">–</b><span>days until Budh Mahadasha begins · 20 Apr 2028</span></div>
+<div><b id="guruPct">–</b><span>of Guru Antardasha complete · 8 Oct 2025 → 20 Apr 2028</span></div>
+<div><b id="shaniPct">–</b><span>of Shani Mahadasha complete · 21 Apr 2009 → 20 Apr 2028</span></div>
+</div>
+<div class="bar" aria-hidden="true"><i id="guruBar" style="width:0%"></i></div>
+<p class="small">Guru Antardasha progress, today.</p>
+
+<div class="phase">The Mahadasha change</div>
+<p class="mono" style="margin-bottom:4px">Mahadasha</p>
+<div class="dasha-row">
+<button class="dasha-seg now" data-dasha="shani" style="flex:19"><b>Shani · 19 years</b><span>21 Apr 2009 → 20 Apr 2028 · discipline, foundations</span></button>
+<button class="dasha-seg next" data-dasha="budh" style="flex:17"><b>Budh · 17 years</b><span>20 Apr 2028 → Apr 2045 · intellect, commerce, voice</span></button>
+</div>
+<p class="mono" style="margin:14px 0 4px">Antardasha — inside it</p>
+<div class="dasha-row">
+<button class="dasha-seg now" data-dasha="guru" style="flex:2.53"><b>Guru · now</b><span>Oct 2025 → Apr 2028</span></button>
+<button class="dasha-seg" data-dasha="budhbudh" style="flex:2.41"><b>Budh–Budh</b><span>2028 → Sep 2030</span></button>
+<button class="dasha-seg" data-dasha="budhketu" style="flex:0.99"><b>Ketu</b><span>2030–31</span></button>
+<button class="dasha-seg" data-dasha="budhshukra" style="flex:2.83"><b>Shukra</b><span>2031 → Jul 2034</span></button>
+</div>
+<div class="card" id="dashaDetail" aria-live="polite" style="margin-top:12px"></div>
+
+<div class="phase">What to focus on, by planet</div>
+<div class="focus-cols">
+<div class="card strong" style="margin:0">
+<p class="mono">Now · Shani + Guru</p>
+<h3 style="font-size:19px;margin-top:4px">Build the foundation, expand the mind</h3>
+<ul>
+<li><strong>Shani asks for structure.</strong> <span>Routine, patience, finishing what you start. Internship applications with rhythm, one product completed, grades rebuilt from July 2027. No shortcuts — Shani rewards the boring reps.</span></li>
+<li><strong>Guru asks for learning.</strong> <span>Mentors, teachers, certificates, reading, the exchange window, masters preparation. This is the expansion half of the period — feed it deliberately.</span></li>
+<li><strong>Together:</strong> <span>discipline + expansion. Earn, build, learn — in that order, every week until Apr 2028. That is literally your 2027 plan.</span></li>
+<li><strong>Watch:</strong> <span>Shani can feel slow and heavy; Guru can over-expand into too many options. One primary track is the antidote to both.</span></li>
+</ul>
+</div>
+<div class="card" style="margin:0">
+<p class="mono">From 20 Apr 2028 · Budh</p>
+<h3 style="font-size:19px;margin-top:4px">Think, speak, trade, write</h3>
+<ul>
+<li><strong>Budh is intellect and commerce.</strong> <span>Communication, analysis, business, writing, networks, technology. Your degree's final stretch, graduation in 2029 and the good-money job all land in Budh–Budh — the purest form of the period.</span></li>
+<li><strong>Your voice becomes an asset.</strong> <span>Poetry, technical writing, pitching your own product — Budh periods traditionally favour people who can explain, sell and negotiate.</span></li>
+<li><strong>Then the sequence helps you:</strong> <span>Budh–Ketu (2030–31) to cut and refine, Budh–Shukra (2031–34) for comfort, beauty and home — your house-by-2032 goal sits inside it.</span></li>
+<li><strong>Prepare now:</strong> <span>Budh rewards skills already built. Everything Shani–Guru makes you practise, Budh lets you monetise.</span></li>
+</ul>
+</div>
+</div>
+
+<div class="phase">The birth chart — tap a house</div>
+<div class="chart-grid">
+<svg class="kundli" id="kundli" viewBox="0 0 400 400" role="group" aria-label="North Indian birth chart diagram. Virgo ascendant, Ketu in the first house, Rahu in the seventh, Moon in the eleventh.">
+<polygon data-house="1" points="200,0 300,100 200,200 100,100"></polygon>
+<polygon data-house="2" points="0,0 200,0 100,100"></polygon>
+<polygon data-house="3" points="0,0 100,100 0,200"></polygon>
+<polygon data-house="4" points="0,200 100,100 200,200 100,300"></polygon>
+<polygon data-house="5" points="0,200 100,300 0,400"></polygon>
+<polygon data-house="6" points="0,400 100,300 200,400"></polygon>
+<polygon data-house="7" points="200,400 100,300 200,200 300,300"></polygon>
+<polygon data-house="8" points="200,400 300,300 400,400"></polygon>
+<polygon data-house="9" points="400,400 300,300 400,200"></polygon>
+<polygon data-house="10" points="400,200 300,300 200,200 300,100"></polygon>
+<polygon data-house="11" points="400,200 300,100 400,0"></polygon>
+<polygon data-house="12" points="200,0 400,0 300,100"></polygon>
+<text class="sign" x="200" y="52" text-anchor="middle">6 · Virgo</text>
+<text class="graha" x="200" y="92" text-anchor="middle">Ketu · Lagna</text>
+<text class="sign" x="100" y="42" text-anchor="middle">7 · Libra</text>
+<text class="sign" x="38" y="104" text-anchor="middle">8</text>
+<text class="sign" x="100" y="204" text-anchor="middle">9 · Sagittarius</text>
+<text class="sign" x="38" y="304" text-anchor="middle">10</text>
+<text class="sign" x="100" y="368" text-anchor="middle">11 · Aquarius</text>
+<text class="sign" x="200" y="356" text-anchor="middle">12 · Pisces</text>
+<text class="graha" x="200" y="318" text-anchor="middle">Rahu</text>
+<text class="sign" x="300" y="368" text-anchor="middle">1 · Aries</text>
+<text class="sign" x="362" y="304" text-anchor="middle">2</text>
+<text class="sign" x="300" y="204" text-anchor="middle">3 · Gemini</text>
+<text class="sign" x="362" y="104" text-anchor="middle">4 · Cancer</text>
+<text class="graha" x="348" y="142" text-anchor="middle">Chandra</text>
+<text class="sign" x="300" y="42" text-anchor="middle">5 · Leo</text>
+</svg>
+<div>
+<div class="card" id="chartDetail" aria-live="polite" style="margin:0"></div>
+<p class="small" style="margin-top:10px">Only the placements confirmed from your kundli pages are marked — Lagna/Ketu, Rahu and Chandra. The other houses show their signs; tap any house for what it governs.</p>
+</div>
+</div>
+
+<div class="phase">Each planet, translated</div>
+<div class="planet-btns" id="planetBtns">
+<button data-planet="shani" class="on">Shani · Saturn</button>
+<button data-planet="guru">Guru · Jupiter</button>
+<button data-planet="budh">Budh · Mercury</button>
+<button data-planet="ketu">Ketu</button>
+<button data-planet="rahu">Rahu</button>
+<button data-planet="chandra">Chandra · Moon</button>
+</div>
+<div class="card" id="planetDetail" aria-live="polite"></div>
+
+<div class="phase">Budh Mahadasha, in chapters</div>
+<div class="card">
+<p class="muted">Approximate Antardasha dates, calculated from the 20 Apr 2028 change in your chart — mapped against your own route.</p>
+<div class="rhythm"><b>2028–30</b><span><strong>Budh–Budh.</strong> Final degree stretch, graduation 2029, the good-money job. Intellect at full strength — interviews, analysis, writing.</span></div>
+<div class="rhythm"><b>2030–31</b><span><strong>Budh–Ketu.</strong> Cut what doesn't serve. Refine the product, simplify, go deeper rather than wider.</span></div>
+<div class="rhythm"><b>2031–34</b><span><strong>Budh–Shukra.</strong> Comfort, beauty, home. Design by 2031, move in 2032 — Shukra is the planet of the home you actually want to live in.</span></div>
+<div class="rhythm"><b>2034–36</b><span><strong>Budh–Surya, then Chandra.</strong> Visibility and recognition, then people and public connection.</span></div>
+<div class="rhythm"><b>2036–40</b><span><strong>Budh–Mangal, then Rahu.</strong> Drive, ambition, bigger swings — your own thing scaling.</span></div>
+<div class="rhythm"><b>2040–45</b><span><strong>Budh–Guru, then Shani.</strong> Wisdom and teaching, then consolidation — before Ketu Mahadasha in 2045.</span></div>
+</div>
+<p class="line">Shani builds it. Guru widens it. Budh sells it.</p>
+</section>
+
 <!-- TOP 10% -->
 <section class="tab" id="tab-top">
 <h2>Top 10% — and beyond</h2>
-<p class="muted">Top 10% is the floor, not the dream. The life you want — very comfortable in Mumbai, a house by 2032, a convertible, travel — sits higher. This is the plan for getting there: income, assets, and not leaking money, compounded over years.</p>
-
-<div class="grid">
+<p class="muted" style="max-width:62ch">Top 10% is the floor, not the dream. The life you want — very comfortable in Mumbai, a house by 2032, a convertible, travel — sits higher. This is the plan for getting there: income, assets, and not leaking money, compounded over years.</p>
+<div class="grid" style="grid-template-columns:repeat(4,1fr)">
 <div class="stat"><b>₹3–4L/yr</b><span>roughly top 10% household income in India</span></div>
 <div class="stat"><b>₹15–25L/yr</b><span>top 1–2% — your real target</span></div>
 <div class="stat"><b>40%</b><span>of income saved &amp; invested, once earning</span></div>
@@ -158,19 +438,36 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 
 <div class="card">
 <h3>How people actually get there — your five levers</h3>
-<div class="lever"><div class="lever-num">1</div><div><h3>A scarce, paid skill</h3><p>Software, product, cybersecurity. Skill is the engine; everything else is a multiplier. Proof beats certificates: one complete product, deployed, with real users.</p></div></div>
-<div class="lever"><div class="lever-num">2</div><div><h3>Own equity, not just salary</h3><p>A business, a product, or a senior role with ownership. Salary alone rarely builds a house by 26 — your own thing, funded by salary, is the second engine.</p></div></div>
-<div class="lever"><div class="lever-num">3</div><div><h3>Invest the gap</h3><p>Earn ₹1L, live on ₹60k, invest ₹40k a month. That gap is the whole game — ₹40k a month is ₹48 lakh put away over 10 years, before any growth. Start with the first stipend, however small the share.</p></div></div>
-<div class="lever"><div class="lever-num">4</div><div><h3>Location leverage</h3><p>Mumbai, remote, or global pay — with costs kept lower than income wherever you can. Earn where the money is, spend where life is good.</p></div></div>
-<div class="lever"><div class="lever-num">5</div><div><h3>Don't reset</h3><p>No breaks without a plan, no lifestyle inflation with every raise, no debt for status, no pay-to-place shortcuts. Boring consistency is the unfair advantage.</p></div></div>
+<div class="lever"><div class="lever-num">01</div><div><h3>A scarce, paid skill</h3><p>Software, product, cybersecurity. Skill is the engine; everything else is a multiplier. Proof beats certificates: one complete product, deployed, with real users.</p></div></div>
+<div class="lever"><div class="lever-num">02</div><div><h3>Own equity, not just salary</h3><p>A business, a product, or a senior role with ownership. Salary alone rarely builds a house by 26 — your own thing, funded by salary, is the second engine.</p></div></div>
+<div class="lever"><div class="lever-num">03</div><div><h3>Invest the gap</h3><p>Earn ₹1L, live on ₹60k, invest ₹40k a month. That gap is the whole game. Start with the first stipend, however small the share.</p></div></div>
+<div class="lever"><div class="lever-num">04</div><div><h3>Location leverage</h3><p>Mumbai, remote, or global pay — with costs kept lower than income wherever you can. Earn where the money is, spend where life is good.</p></div></div>
+<div class="lever"><div class="lever-num">05</div><div><h3>Don't reset</h3><p>No breaks without a plan, no lifestyle inflation with every raise, no debt for status, no pay-to-place shortcuts. Boring consistency is the unfair advantage.</p></div></div>
+</div>
+
+<div class="card strong">
+<div class="diagram-head"><h3 style="font-size:19px">The gap, compounded</h3><span class="mono">Drag the sliders</span></div>
+<p class="muted">What investing a fixed share every month can become. Illustrative growth only — markets don't move in straight lines.</p>
+<label for="calcMonthly">Invested every month · <strong id="calcMonthlyLabel"></strong></label>
+<input type="range" id="calcMonthly" min="5000" max="100000" step="5000" value="40000">
+<label for="calcYears">For how long · <strong id="calcYearsLabel"></strong></label>
+<input type="range" id="calcYears" min="1" max="20" step="1" value="10">
+<label for="calcReturn">Assumed yearly growth · <strong id="calcReturnLabel"></strong></label>
+<input type="range" id="calcReturn" min="0" max="15" step="1" value="11">
+<div class="stackbar" aria-hidden="true"><i class="in" id="calcInBar"></i><i class="growth" id="calcGrowthBar"></i></div>
+<p class="small">Light = money you put in · Dark = growth on top</p>
+<div class="calc-out">
+<div><span class="mono">You put in</span><b id="calcIn">–</b></div>
+<div><span class="mono">It could become</span><b id="calcOut">–</b></div>
+</div>
 </div>
 
 <div class="phase">Your route to the top</div>
 <div class="card">
-<div class="rhythm"><b>2027</b><span>Internship income from Jan–Jun, React/Next.js + DSA proof, free certificates, one product built completely. First money by your 21st birthday, 10 Feb.</span></div>
-<div class="rhythm"><b>2027–28</b><span>3rd year grades lock-in, cybersecurity foundations, exchange window, the Summer 2028 global internship cycle, masters vs UPSC decision prep.</span></div>
-<div class="rhythm"><b>2029</b><span>Graduate at 23 into a ₹80k–1.2L/month job. Save and invest 40%. Start building your own thing with salary as funding.</span></div>
-<div class="rhythm"><b>2030–32</b><span>Job income + product income + investments compounding → house by 2032, designed room by room by you, then the convertible, guilt-free. Top 1–2%, earned.</span></div>
+<div class="rhythm"><b>2027</b><span>Internship income from Jan–Jun, React/Next.js + DSA proof, free certificates, one product built completely. First money by your 21st birthday, 10 Feb. <em>Shani–Guru: discipline + expansion.</em></span></div>
+<div class="rhythm"><b>2027–28</b><span>3rd year grades lock-in, cybersecurity foundations, exchange window, the Summer 2028 global internship cycle, masters vs UPSC decision prep. <em>Budh begins 20 Apr 2028.</em></span></div>
+<div class="rhythm"><b>2029</b><span>Graduate at 23 into a ₹80k–1.2L/month job. Save and invest 40%. Start building your own thing with salary as funding. <em>Budh–Budh.</em></span></div>
+<div class="rhythm"><b>2030–32</b><span>Job income + product income + investments compounding → house by 2032, designed room by room by you, then the convertible, guilt-free. <em>Budh–Shukra from 2031.</em></span></div>
 </div>
 
 <div class="phase">The daily push — news, knowledge, intelligence</div>
@@ -194,7 +491,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <div class="rhythm"><b>Sunday</b><span>Light review. Poetry stays. Rest counts as completing the plan.</span></div>
 </div>
 
-<div class="card" style="border-color:var(--accent)">
+<div class="card strong">
 <h3>The non-negotiables</h3>
 <p>Apply with rhythm, not panic · Ship proof, not just plans · Save a share before spending · Learn one new thing daily · Protect sleep and people · No resetting.</p>
 <p class="line" style="margin-bottom:0">You don't need to be the smartest person in the room, Heer. You need five years of not stopping.</p>
@@ -220,7 +517,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <!-- ROUTE -->
 <section class="tab" id="tab-route">
 <h2>The route, 2027 → 2032</h2>
-<p class="muted">Sequenced, not rushed. Graduate at 23, house at 26 — there is time, in the right order.</p>
+<p class="muted">Sequenced, not rushed. Graduate at 23, house at 26 — there is time, in the right order. Drag through the years; the dasha underneath changes once, in April 2028.</p>
+<div class="card strong">
+<div class="diagram-head"><h3 style="font-size:19px" id="yearTitle">2027</h3><span class="mono" id="yearDasha"></span></div>
+<input type="range" id="yearRange" min="2027" max="2032" step="1" value="2027" aria-label="Scrub through the years 2027 to 2032">
+<div class="year-marks" id="yearMarks"></div>
+<div id="yearDetail" aria-live="polite" style="margin-top:10px"></div>
+</div>
 <div id="routeList"></div>
 </section>
 
@@ -234,12 +537,17 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <!-- CAREER -->
 <section class="tab" id="tab-career">
 <h2>Career Map</h2>
-<p class="muted">11 fields, honestly mapped. One primary track + one explore track at a time — that's how "too many things" stops messing with your head. Pay ranges are rough India entry-level planning ranges; verify against live postings.</p>
-<div class="card" style="border-color:var(--accent)">
+<p class="muted" style="max-width:62ch">11 fields, honestly mapped. One primary track + one explore track at a time — that's how "too many things" stops messing with your head. Pay ranges are rough India entry-level planning ranges; verify against live postings.</p>
+<div class="card">
+<h3>Where the 11 fields sit right now</h3>
+<div id="careerBars"></div>
+<p class="small" style="margin-top:8px">Change any field's track below and this diagram moves with it.</p>
+</div>
+<div class="card strong">
 <h3>The clear line</h3>
 <p><strong>2027:</strong> build one product completely + React/Next.js + DSA basics + internship Jan–Jun. Selling/pitching is later, on purpose.<br>
 <strong>2027–28 (3rd year):</strong> grades lock-in + cybersecurity foundations (networking, Linux, TryHackMe) + exchange window.<br>
-<strong>2028:</strong> decision year — masters abroad vs UPSC vs straight to industry, chosen with data.<br>
+<strong>2028:</strong> decision year — masters abroad vs UPSC vs straight to industry, chosen with data. <em>Budh Mahadasha begins 20 Apr 2028: the year your voice and analysis become the asset.</em><br>
 <strong>2029:</strong> good-money job with two years of proof behind you. Then your own business, funded by salary.</p>
 </div>
 <div id="careerList"></div>
@@ -252,8 +560,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <section class="tab" id="tab-money">
 <h2>Money ladder</h2>
 <p class="muted">Planning targets, not guarantees. Comfortable ≈ ₹60–80k/month in Mumbai; very comfortable ≈ ₹1–1.5L/month.</p>
+<div class="card">
+<h3>The ladder, step by step</h3>
+<div class="ladder" id="moneyLadder"></div>
+<p class="small">Monthly income target at each step, Feb 2027 → 2030–32.</p>
+</div>
 <div class="card"><h3>Earning milestones</h3><div id="moneyList"></div></div>
-<h2 style="margin-top:20px">Funds</h2>
+<h2 style="margin-top:24px">Funds</h2>
 <p class="muted">Type what you've saved so far — watch them fill.</p>
 <div id="fundList"></div>
 </section>
@@ -261,9 +574,30 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <!-- MY HOME -->
 <section class="tab" id="tab-home">
 <h2>Design my own home</h2>
-<p class="muted">Not just a house by 2032 — a home designed by you, room by room. Start collecting the dream now, while it's free; future-you gets to build it.</p>
+<p class="muted" style="max-width:62ch">Not just a house by 2032 — a home designed by you, room by room. Start collecting the dream now, while it's free; future-you gets to build it. <em>Budh–Shukra, the comfort-and-beauty chapter, runs 2031–34 — your design years sit right inside it.</em></p>
 
-<div class="card" style="border-color:var(--accent)">
+<div class="card">
+<div class="diagram-head"><h3 style="font-size:19px">A first floor plan</h3><span class="mono">Tap a room</span></div>
+<svg class="floor" id="floorPlan" viewBox="0 0 640 360" role="group" aria-label="Simple floor plan diagram. Select a room to see your saved ideas for it.">
+<rect data-room="Workspace" x="10" y="10" width="200" height="160"></rect>
+<rect data-room="Reading corner" x="210" y="10" width="170" height="160"></rect>
+<rect data-room="Balcony" x="380" y="10" width="250" height="110"></rect>
+<rect data-room="Living room" x="380" y="120" width="250" height="150"></rect>
+<rect data-room="Kitchen" x="10" y="170" width="200" height="180"></rect>
+<rect data-room="Bedroom" x="210" y="170" width="170" height="180"></rect>
+<rect data-room="Guest / family room" x="380" y="270" width="250" height="80"></rect>
+<text x="28" y="44">Workspace</text><text class="sub" x="28" y="64">where I build · sunlight first</text>
+<text x="228" y="44">Poetry corner</text><text class="sub" x="228" y="64">reading · journaling · quiet</text>
+<text x="398" y="44">Balcony</text><text class="sub" x="398" y="64">chai · plants · morning light</text>
+<text x="398" y="154">Living room</text><text class="sub" x="398" y="174">people around the table</text>
+<text x="28" y="204">Kitchen</text><text class="sub" x="28" y="224">cooking for people I love</text>
+<text x="228" y="204">Bedroom</text><text class="sub" x="228" y="224">rest that actually restores</text>
+<text x="398" y="304">Guest / family room</text><text class="sub" x="398" y="324">room for people to stay</text>
+</svg>
+<div id="floorDetail" aria-live="polite" style="margin-top:12px"></div>
+</div>
+
+<div class="card strong">
 <h3>The feeling first</h3>
 <p class="muted">Before floor plans: how should mornings feel here? Who's around the table? What does coming home do to you?</p>
 <label for="homeVision">My home feels like…</label>
@@ -325,19 +659,18 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <!-- ABROAD -->
 <section class="tab" id="tab-abroad">
 <h2>Study abroad</h2>
-<p class="muted">Exchange in 3rd/4th year, masters at a top university only — funded, or the door into international relations. One effort (grades from July 2027) buys both doors. Confirm MPSTME specifics with NMIMS International Linkages: <a href="https://nmims.edu/students-international" target="_blank" rel="noopener">nmims.edu/students-international</a></p>
+<p class="muted" style="max-width:62ch">Exchange in 3rd/4th year, masters at a top university only — funded, or the door into international relations. One effort (grades from July 2027) buys both doors. Confirm MPSTME specifics with NMIMS International Linkages: <a href="https://nmims.edu/students-international" target="_blank" rel="noopener">nmims.edu/students-international</a></p>
 <div class="card"><h3>Exchange semester · 2027–29</h3><div id="exchangeList"></div></div>
 <div class="card"><h3>Masters at a top university · applications 2028</h3><div id="mastersList"></div></div>
-<h2 style="margin-top:20px">Interest experiments</h2>
+<h2 style="margin-top:24px">Interest experiments</h2>
 <p class="muted">You don't find your direction by thinking harder — you run small tests and rate your energy after each. The lane that keeps pulling you back is the answer.</p>
 <div id="expList"></div>
 </section>
 
-
-<!-- KHUSHIYAAN -->
+<!-- LITTLE JOYS -->
 <section class="tab" id="tab-khushiyaan">
 <h2>Little joys, kept close</h2>
-<p class="muted">The small wins and good days, kept where future-you can find them — money earned, a trip taken, a friend's wedding, exams cleared, an ordinary evening that felt like something.</p>
+<p class="muted" style="max-width:62ch">The small wins and good days, kept where future-you can find them — money earned, a trip taken, a friend's wedding, exams cleared, an ordinary evening that felt like something.</p>
 
 <div class="card">
 <h3>Money earned till date</h3>
@@ -375,7 +708,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <p class="form-msg" id="joyMsg" aria-live="polite"></p>
 </div>
 
-<h2 style="margin-top:22px">Your timeline</h2>
+<h2 style="margin-top:24px">Your timeline</h2>
 <p class="muted">Newest first. On a hard day, scroll this.</p>
 <div class="card"><div id="joyList"></div></div>
 </section>
@@ -392,8 +725,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <p>Everything you type saves automatically in this browser on this device, so it's still here tomorrow. It does <strong>not</strong> sync between devices — so export a backup now and then, and import it wherever you open the planner next.</p>
 <p class="muted" id="lastSaved"></p>
 <div class="row">
-<button class="btn" id="exportBtn">⬇ Export backup (JSON)</button>
-<button class="btn ghost" id="importBtn">⬆ Import backup</button>
+<button class="btn" id="exportBtn">Export backup (JSON)</button>
+<button class="btn ghost" id="importBtn">Import backup</button>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
 </div>
 <p class="small" id="importMsg" style="margin-top:10px"></p>
@@ -405,15 +738,17 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 </div>
 </section>
 
-<footer>Heer's planner · built Dec 2026 · people + stories + building</footer>
+<footer>
+<span>Heer's planner · built Dec 2026</span>
+<span>people + stories + building</span>
+</footer>
 </div>
-
 <script>
 "use strict";
 var KEY = "heer2027planner.v1";
 function uid(){return Math.random().toString(36).slice(2,9)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+function inr(n){return "₹"+Number(Math.round(n||0)).toLocaleString("en-IN")}
 
 var HABITS=[["Apply / follow up on internships","5× a week"],["Code for 1 hour","6× a week"],["Walk or workout","5× a week"],["Read for 20 minutes","5× a week"],["Journal for 5 minutes","daily"],["Tidy my desk & plan tomorrow","daily"]];
 
@@ -468,8 +803,7 @@ function seed(){return {
   ["2032 · House & beyond","Design my own home, room by room","Workspace and poetry corner first, then the rest — designed by me, not just bought. Ideas collected since 2027 in the My Home tab.","2031–32"],
   ["2032 · House & beyond","The convertible","After the house fund is secure: the joy purchase, guilt-free.","2032+"]
  ].map(function(m){return{id:uid(),phase:m[0],title:m[1],detail:m[2],target:m[3],done:false}}),
- days:{},
- months:{},
+ days:{}, months:{},
  funds:[
   {id:uid(),name:"First earnings",target:25000,saved:0,label:"By Feb 2027"},
   {id:uid(),name:"Comfort cushion",target:200000,saved:0,label:"Emergency fund"},
@@ -480,14 +814,14 @@ function seed(){return {
  moneyDone:{}, abroadDone:{}, experiments:{}, careerTrack:{}, earnings:[], joys:[], home:defaultHome(), homeGoalAdded:true, savedAt:null
 }}
 
-var MONTHS=[["2027-01","January","Internship applications in full swing"],["2027-02","February","Turn 21 🎂 · first money · interviews"],["2027-03","March","Deepen skills while interning / applying"],["2027-04","April","Build and ship something public"],["2027-05","May","Grow at work, protect health"],["2027-06","June","Wrap up the internship semester well"],["2027-07","July","3rd year at NMIMS begins"],["2027-08","August","Settle into college rhythm"],["2027-09","September","Learn deeply, join things that matter"],["2027-10","October","Projects + people"],["2027-11","November","Finish the semester strong"],["2027-12","December","Reflect, rest, plan 2028"]];
+var MONTHS=[["2027-01","January","Internship applications in full swing"],["2027-02","February","Turn 21 · first money · interviews"],["2027-03","March","Deepen skills while interning / applying"],["2027-04","April","Build and ship something public"],["2027-05","May","Grow at work, protect health"],["2027-06","June","Wrap up the internship semester well"],["2027-07","July","3rd year at NMIMS begins"],["2027-08","August","Settle into college rhythm"],["2027-09","September","Learn deeply, join things that matter"],["2027-10","October","Projects + people"],["2027-11","November","Finish the semester strong"],["2027-12","December","Reflect, rest, plan 2028"]];
 
 var MONEY=[
- ["First money","Feb 2027 · turning 21","₹15–25k/mo","Internship stipend and/or first freelance work. Save a share before spending."],
- ["Steady earner","Mid-2027 · 3rd year begins","₹30–50k/mo","Internship converting or repeat clients. Raise rates a little with each finished project."],
- ["Comfortable begins","2028 · age 22","₹50–80k/mo","Side income that fits college, or a strong part-time/remote role."],
- ["Graduation income","2029 · graduate at 23","₹80k–1.2L/mo","Full-time role as the bridge. Very comfortable territory begins here."],
- ["Own-engine income","2030–32 · house by 26","₹1.5–3L/mo","Your studio/product, senior role, or a mix — funds the house, travel, then the convertible."]
+ ["First money","Feb 2027 · turning 21","₹15–25k/mo",20,"Internship stipend and/or first freelance work. Save a share before spending."],
+ ["Steady earner","Mid-2027 · 3rd year begins","₹30–50k/mo",40,"Internship converting or repeat clients. Raise rates a little with each finished project."],
+ ["Comfortable begins","2028 · age 22","₹50–80k/mo",65,"Side income that fits college, or a strong part-time/remote role."],
+ ["Graduation income","2029 · graduate at 23","₹80k–1.2L/mo",100,"Full-time role as the bridge. Very comfortable territory begins here."],
+ ["Own-engine income","2030–32 · house by 26","₹1.5–3L/mo",225,"Your studio/product, senior role, or a mix — funds the house, travel, then the convertible."]
 ];
 var EXCHANGE=["Ask NMIMS International Linkages about exchange partners for MPSTME students","Confirm the CGPA threshold — and stay above it","Shortlist 3 partner universities; check credit transfer in writing","Apply 6–12 months before the exchange term","Budget funding honestly: living, travel, visa, insurance","Language prep for the host country","Exchange semester abroad — one term, credits transferred"];
 var MASTERS=["Grades from 3rd year are the foundation (recent record weighs most)","Proof-of-interest experiments — find the lane that pulls you back","Shortlist top universities + their funding (anywhere, top tier only)","IELTS — and GRE only if a programme actually requires it","Applications for 2029 intake, started months before deadlines","Accept only a funded offer, or one that's genuinely the door into IR"];
@@ -543,22 +877,31 @@ ensureHome();
 var saveTimer=null;
 function save(){
   state.savedAt = new Date().toISOString();
-  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
-  var el=document.getElementById("saved");
-  el.textContent="✓ Saved in this browser · "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+  var ok=true; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ ok=false; }
+  document.getElementById("saved").textContent="Saved in this browser · "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
   var ls=document.getElementById("lastSaved");
   if(ls) ls.textContent="Last saved: "+new Date(state.savedAt).toLocaleString();
   renderStats();
+  return ok;
 }
 function saveSoon(){ clearTimeout(saveTimer); saveTimer=setTimeout(save,350); }
 
-/* tabs */
+function goTab(name){
+  var b=document.querySelector('#tabs button[data-tab="'+name+'"]');
+  if(b) b.click();
+}
 document.getElementById("tabs").addEventListener("click",function(e){
   var b=e.target.closest("button[data-tab]"); if(!b) return;
   document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
   document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id==="tab-"+b.dataset.tab)});
-  if(b.dataset.tab==="home") renderHome();
+  if(b.dataset.tab==="home"){ renderHome(); renderFloor(selectedRoom); }
+  if(b.dataset.tab==="chart") renderChartTiming();
+  if(b.dataset.tab==="career") renderCareerBars();
   window.scrollTo({top:0});
+});
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-goto]"); if(!t) return;
+  goTab(t.dataset.goto);
 });
 
 /* today */
@@ -584,7 +927,6 @@ function pushDoneCount(){
     return d && d.push && PUSH_ITEMS.every(function(p){return d.push[p[0]]});
   }).length;
 }
-
 function renderDay(){
   var d=day();
   document.getElementById("dailyPush").innerHTML=PUSH_ITEMS.map(function(p){
@@ -597,7 +939,7 @@ function renderDay(){
     ? "All four done today — that's a compounding day."
     : doneToday+" of 4 done today.";
   document.getElementById("top3").innerHTML=d.top.map(function(x,i){
-    return '<div class="top3"><span class="num">'+(i+1)+'</span><input type="checkbox" data-topdone="'+i+'" '+(x.d?"checked":"")+' aria-label="Top '+(i+1)+' done"><input type="text" data-top="'+i+'" value="'+esc(x.t)+'" placeholder="Priority '+(i+1)+'"></div>';
+    return '<div class="top3"><span class="num">0'+(i+1)+'</span><input type="checkbox" data-topdone="'+i+'" '+(x.d?"checked":"")+' aria-label="Top '+(i+1)+' done"><input type="text" data-top="'+i+'" value="'+esc(x.t)+'" placeholder="Priority '+(i+1)+'"></div>';
   }).join("");
   document.getElementById("habits").innerHTML=HABITS.map(function(h){
     var on=!!d.habits[h[0]];
@@ -633,11 +975,10 @@ document.getElementById("ckEnergy").addEventListener("click",function(e){
 });
 
 /* goals */
-var AREA_PILL={"Home":"g","Money":"y","Career":"a","Learning":"b","Creative Work":"p","Health & Energy":"g","Relationships":"p","Mindset":"b"};
 function renderGoals(){
   document.getElementById("goalList").innerHTML=state.goals.map(function(g){
     return '<div class="card"><div class="row"><h3 style="flex:1">'+esc(g.title)+'</h3><button class="del shrink" data-delgoal="'+g.id+'" aria-label="Delete goal">×</button></div>'
-      +'<span class="pill '+(AREA_PILL[g.area]||"")+'">'+esc(g.area)+'</span> <span class="pill">'+esc(g.target)+'</span>'
+      +'<span class="pill">'+esc(g.area)+'</span> <span class="pill">'+esc(g.target)+'</span>'
       +'<p class="muted" style="margin-top:8px">'+esc(g.notes)+'</p>'
       +'<div class="bar"><i style="width:'+g.progress+'%"></i></div>'
       +'<div class="row"><input type="range" min="0" max="100" step="5" value="'+g.progress+'" data-goalprog="'+g.id+'" aria-label="Progress for '+esc(g.title)+'"><strong class="shrink" style="width:52px;text-align:right">'+g.progress+'%</strong></div></div>';
@@ -645,15 +986,9 @@ function renderGoals(){
 }
 document.getElementById("goalList").addEventListener("input",function(e){
   var id=e.target.dataset.goalprog; if(!id) return;
-  var g=state.goals.find(function(x){return x.id===id}); if(g){g.progress=+e.target.value; saveSoon(); renderGoalsKeep(id);}
+  var g=state.goals.find(function(x){return x.id===id}); if(g){g.progress=+e.target.value; saveSoon();
+    var card=e.target.closest(".card"); card.querySelector(".bar i").style.width=g.progress+"%"; card.querySelector("strong.shrink").textContent=g.progress+"%"; renderStats();}
 });
-function renderGoalsKeep(){ /* update bar without losing slider focus */
-  document.querySelectorAll("[data-goalprog]").forEach(function(s){
-    var g=state.goals.find(function(x){return x.id===s.dataset.goalprog});
-    if(g){ var card=s.closest(".card"); card.querySelector(".bar i").style.width=g.progress+"%"; card.querySelector("strong.shrink").textContent=g.progress+"%"; }
-  });
-  renderStats();
-}
 document.getElementById("goalList").addEventListener("click",function(e){
   var id=e.target.dataset.delgoal; if(!id) return;
   state.goals=state.goals.filter(function(x){return x.id!==id}); save(); renderGoals();
@@ -701,7 +1036,17 @@ document.getElementById("monthList").addEventListener("input",function(e){
 });
 
 /* career */
+function renderCareerBars(){
+  var order=["Primary","Explore","Later","Parked — later","Parked — decide 2028"];
+  var counts={}; order.forEach(function(o){counts[o]=0});
+  CAREER.forEach(function(c){ var t=state.careerTrack[c[0]]||c[1]; if(counts[t]!==undefined) counts[t]++; });
+  document.getElementById("careerBars").innerHTML=order.map(function(o){
+    var pct=Math.round(counts[o]/CAREER.length*100);
+    return '<div class="trackbar"><b>'+esc(o.replace(" — later","").replace(" — decide 2028"," · 2028"))+'</b><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+counts[o]+'</span></div>';
+  }).join("");
+}
 function renderCareer(){
+  renderCareerBars();
   document.getElementById("careerList").innerHTML=CAREER.map(function(c){
     var track=state.careerTrack[c[0]]||c[1];
     var opts=["Primary","Explore","Later","Parked — later","Parked — decide 2028"].map(function(o){return '<option '+(o===track?"selected":"")+'>'+o+'</option>'}).join("");
@@ -719,9 +1064,14 @@ document.getElementById("careerList").addEventListener("change",function(e){
 
 /* money */
 function renderMoney(){
+  var max=225;
+  document.getElementById("moneyLadder").innerHTML=MONEY.map(function(m){
+    var h=Math.max(38,Math.round(m[3]/max*100));
+    return '<div style="height:'+h+'%"><b>'+esc(m[2])+'</b><span>'+esc(m[0])+'<br>'+esc(m[1])+'</span></div>';
+  }).join("");
   document.getElementById("moneyList").innerHTML=MONEY.map(function(m){
     var on=!!state.moneyDone[m[0]];
-    return '<label class="check '+(on?"done":"")+'"><input type="checkbox" data-money="'+esc(m[0])+'" '+(on?"checked":"")+'><span><span class="t">'+esc(m[0])+' · '+esc(m[2])+'</span> <span class="pill y">'+esc(m[1])+'</span><br><span class="d">'+esc(m[3])+'</span></span></label>';
+    return '<label class="check '+(on?"done":"")+'"><input type="checkbox" data-money="'+esc(m[0])+'" '+(on?"checked":"")+'><span><span class="t">'+esc(m[0])+' · '+esc(m[2])+'</span> <span class="pill">'+esc(m[1])+'</span><br><span class="d">'+esc(m[4])+'</span></span></label>';
   }).join("");
   document.getElementById("fundList").innerHTML=state.funds.map(function(f){
     var pct=Math.min(100,Math.round((f.saved/f.target)*100)||0);
@@ -756,7 +1106,7 @@ function renderAbroad(){
     var e=state.experiments[x[1]]||{energy:0,reflection:"",status:"Not started"};
     var btns=[1,2,3,4,5].map(function(n){return '<button type="button" data-expenergy="'+esc(x[1])+'" data-n="'+n+'" class="'+(e.energy===n?"on":"")+'">'+n+'</button>'}).join("");
     var opts=["Not started","Running","Done"].map(function(o){return '<option '+(o===e.status?"selected":"")+'>'+o+'</option>'}).join("");
-    return '<div class="card"><span class="pill b">'+esc(x[0])+'</span><h3 style="margin-top:8px">'+esc(x[1])+'</h3><p class="muted">'+esc(x[2])+'</p>'
+    return '<div class="card"><span class="pill">'+esc(x[0])+'</span><h3 style="margin-top:8px">'+esc(x[1])+'</h3><p class="muted">'+esc(x[2])+'</p>'
       +'<label>Status</label><select data-expstatus="'+esc(x[1])+'">'+opts+'</select>'
       +'<label>Energy after trying it (1–5)</label><div class="energy">'+btns+'</div>'
       +'<label>Reflection</label><textarea data-expref="'+esc(x[1])+'" placeholder="Did it pull you back?">'+esc(e.reflection)+'</textarea></div>';
@@ -776,9 +1126,8 @@ document.getElementById("expList").addEventListener("click",function(e){
 });
 function exp(title){ if(!state.experiments[title]) state.experiments[title]={energy:0,reflection:"",status:"Not started"}; return state.experiments[title]; }
 
-
-/* khushiyaan: money earned + small joys */
-var JOY_PILL={"Trip":"b","Outing":"g","Friend's wedding":"p","Cleared exams":"y","Other":"a"};
+/* little joys */
+var JOY_PILL={"Trip":1,"Outing":1,"Friend's wedding":1,"Cleared exams":1,"Other":1};
 function prettyDate(iso){
   if(!iso) return "";
   var d=new Date(iso+"T00:00:00");
@@ -805,7 +1154,7 @@ function renderKhushiyaan(){
   var joys=state.joys.slice().sort(byNewest);
   document.getElementById("joyList").innerHTML=joys.length?joys.map(function(j){
     return '<div class="entry"><div class="entry-date">'+esc(prettyDate(j.date))+'</div>'
-      +'<div class="entry-main"><span class="pill '+(JOY_PILL[j.category]||"a")+'">'+esc(j.category||"Other")+'</span>'
+      +'<div class="entry-main"><span class="pill">'+esc(j.category||"Other")+'</span>'
       +'<div style="margin-top:5px"><strong>'+esc(j.title)+'</strong></div>'
       +(j.note?'<div class="muted">'+esc(j.note)+'</div>':"")
       +'</div><button class="del" data-deljoy="'+esc(j.id)+'" aria-label="Delete this moment">×</button></div>';
@@ -837,7 +1186,7 @@ document.getElementById("tab-khushiyaan").addEventListener("click",function(e){
   if(dj){ state.joys=state.joys.filter(function(x){return x.id!==dj}); save(); renderKhushiyaan(); }
 });
 
-/* my home: design my own home */
+/* my home */
 var HOME_STEPS=[
  "Start a home file — save every room, colour and corner you love on the idea board above",
  "Learn the basics of interior design — light, layout, colour, materials (free courses count)",
@@ -848,6 +1197,22 @@ var HOME_STEPS=[
  "Design room by room before moving in — workspace and poetry corner first",
  "Move in, then live in it a while before finishing — a home grows with you"
 ];
+var selectedRoom="Workspace";
+function renderFloor(room){
+  selectedRoom=room||selectedRoom;
+  document.querySelectorAll("#floorPlan rect").forEach(function(r){ r.classList.toggle("on",r.dataset.room===selectedRoom); });
+  var ideas=(state.home.ideas||[]).filter(function(x){return x.room===selectedRoom});
+  document.getElementById("floorDetail").innerHTML='<h3>'+esc(selectedRoom)+'</h3>'
+    +(ideas.length
+      ? ideas.map(function(x){return '<p style="margin:4px 0"><strong>'+esc(x.title)+'</strong>'+(x.note?' <span class="muted">— '+esc(x.note)+'</span>':"")+'</p>'}).join("")
+      : '<p class="muted" style="margin:0">No ideas saved for this room yet. The idea board below is already set to it — add the first one.</p>');
+  var sel=document.getElementById("ideaRoom");
+  if(sel && Array.prototype.some.call(sel.options,function(o){return o.value===selectedRoom})) sel.value=selectedRoom;
+}
+document.getElementById("floorPlan").addEventListener("click",function(e){
+  var r=e.target.closest("rect[data-room]"); if(!r) return;
+  renderFloor(r.dataset.room);
+});
 function renderHome(){
   ensureHome();
   document.querySelectorAll("[data-homefield]").forEach(function(el){
@@ -858,7 +1223,7 @@ function renderHome(){
   }).join(""):'<p class="empty">No must-haves yet — add the first thing your home absolutely needs.</p>';
   var ideas=state.home.ideas.slice().reverse();
   document.getElementById("homeIdeaList").innerHTML=ideas.length?ideas.map(function(x){
-    return '<div class="entry"><div class="entry-main"><span class="pill b">'+esc(x.room||"Whole home")+'</span>'
+    return '<div class="entry"><div class="entry-main"><span class="pill">'+esc(x.room||"Whole home")+'</span>'
       +'<div style="margin-top:5px"><strong>'+esc(x.title)+'</strong></div>'
       +(x.note?'<div class="muted">'+esc(x.note)+'</div>':"")
       +'</div><button class="del" data-delidea="'+esc(x.id)+'" aria-label="Delete this idea">×</button></div>';
@@ -899,12 +1264,12 @@ document.getElementById("addHomeIdea").addEventListener("click",function(){
   state.home.ideas.push({id:uid(),room:document.getElementById("ideaRoom").value,title:title,note:document.getElementById("ideaNote").value.trim(),created:Date.now()});
   document.getElementById("ideaTitle").value="";
   document.getElementById("ideaNote").value="";
-  save(); renderHome();
+  save(); renderHome(); renderFloor(document.getElementById("ideaRoom").value);
 });
 document.getElementById("tab-home").addEventListener("click",function(e){
   var dm=e.target.dataset.delmust, di=e.target.dataset.delidea;
   if(dm){ state.home.mustHaves=state.home.mustHaves.filter(function(x){return x.id!==dm}); save(); renderHome(); }
-  if(di){ state.home.ideas=state.home.ideas.filter(function(x){return x.id!==di}); save(); renderHome(); }
+  if(di){ state.home.ideas=state.home.ideas.filter(function(x){return x.id!==di}); save(); renderHome(); renderFloor(selectedRoom); }
 });
 
 /* stats */
@@ -943,7 +1308,7 @@ importFile.addEventListener("change",function(){
       if(!Array.isArray(state.joys)) state.joys=[];
       ensureHome();
       save(); renderAll();
-      document.getElementById("importMsg").textContent="✓ Backup imported. Welcome back, Heer.";
+      document.getElementById("importMsg").textContent="Backup imported. Welcome back, Heer.";
     }catch(err){
       document.getElementById("importMsg").textContent="That file doesn't look like a planner backup — nothing was changed.";
     }
@@ -957,11 +1322,196 @@ document.getElementById("resetBtn").addEventListener("click",function(){
   state=seed(); resetArmed=false; this.textContent="Reset planner"; save(); renderAll();
 });
 
-function renderAll(){ renderDay(); renderGoals(); renderRoute(); renderMonths(); renderCareer(); renderMoney(); renderHome(); renderAbroad(); renderKhushiyaan(); renderStats();
+/* ---- diagrams: planets, dasha, houses ---- */
+var PLANETS={
+ shani:{name:"Shani — Saturn",tag:"Mahadasha now · 21 Apr 2009 → 20 Apr 2028",focus:"Structure, patience, work that compounds.",body:"Shani is the planet of discipline and time. Traditionally, its period rewards routine, responsibility and finishing — and makes shortcuts expensive. For you this is the foundation era: applications with rhythm, one product completed properly, grades rebuilt from 3rd year, money saved before it's spent.",practical:"Practical translation: systems over motivation. Small reps, daily, until Apr 2028 — then Budh gets to use everything Shani built."},
+ guru:{name:"Guru — Jupiter",tag:"Antardasha now · 8 Oct 2025 → 20 Apr 2028",focus:"Learning, mentors, expansion with direction.",body:"Guru is the teacher — wisdom, guidance, growth. Inside Shani's discipline, Guru's chapter is the expanding half: certificates, reading, mentors, the exchange window, masters preparation, people who know more than you. Expansion is available now; it just needs one direction, not eleven.",practical:"Practical translation: pick teachers deliberately. One primary track, one explore track — Guru widens, Shani sequences."},
+ budh:{name:"Budh — Mercury",tag:"Mahadasha next · 20 Apr 2028 → Apr 2045",focus:"Intellect, voice, commerce, connection.",body:"Budh governs analysis, communication, business and writing — and Virgo, your rising sign, is Budh's own sign, so this period traditionally speaks your native language. Graduation (2029), the good-money job and building your own thing all land inside it, starting with Budh–Budh, its purest chapter.",practical:"Practical translation: prepare the skills now, monetise the voice then — interviews, writing, pitching, negotiating, selling what you built."},
+ ketu:{name:"Ketu",tag:"1st house · Virgo, with the Lagna",focus:"Detachment, inwardness, cutting to the essence.",body:"Ketu in the house of self is traditionally read as a need for space, a streak of detachment from how you're seen, and an instinct to strip things down. You confirmed needing space in fights rings true — this is that signature. It's also why minimalist suits you: Ketu edits.",practical:"Practical translation: protect solitude and simplicity. Fewer, truer things — in the planner, in the product, in the room."},
+ rahu:{name:"Rahu",tag:"7th house · Pisces",focus:"Partnerships, the unfamiliar, wanting more.",body:"Rahu in the house of partnership is traditionally read as attraction to people and worlds very different from your own — which you also said rings true — and big appetites in relationships and collaborations. Opposite Ketu, it pulls outward: travel, cultures, the wider world.",practical:"Practical translation: choose partners and collaborators consciously. Let Rahu widen your world; let Shani check the terms."},
+ chandra:{name:"Chandra — Moon",tag:"Cancer · Punarvasu nakshatra · 11th house",focus:"Home, feeling, renewal, gains through people.",body:"The Moon in its own sign, Cancer, in Punarvasu — the nakshatra of return and renewal. Traditionally: a deep need for home as a feeling, not an address, and recovery that comes back stronger. In the 11th house of gains and community, people and networks are part of how good things arrive.",practical:"Practical translation: home is the goal underneath the goals. Build the feeling now — people, poetry, a corner that's yours — while the house fund grows."}
+};
+function renderPlanet(key,targetId){
+  var p=PLANETS[key]; if(!p) return;
+  document.getElementById(targetId).innerHTML='<p class="mono">'+esc(p.tag)+'</p><h3>'+esc(p.name)+'</h3>'
+    +'<p class="line" style="margin:4px 0 8px">'+esc(p.focus)+'</p><p>'+esc(p.body)+'</p>'
+    +'<p class="muted" style="margin:0">'+esc(p.practical)+'</p>';
+  document.querySelectorAll(".planet").forEach(function(b){b.classList.toggle("on",b.dataset.planet===key)});
+  document.querySelectorAll("#planetBtns button").forEach(function(b){b.classList.toggle("on",b.dataset.planet===key)});
+}
+document.getElementById("orbit").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-planet]"); if(!b) return;
+  renderPlanet(b.dataset.planet,"orbitDetail");
+  renderPlanet(b.dataset.planet,"planetDetail");
+});
+document.getElementById("planetBtns").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-planet]"); if(!b) return;
+  renderPlanet(b.dataset.planet,"planetDetail");
+  renderPlanet(b.dataset.planet,"orbitDetail");
+});
+/* gentle 3D tilt on the orbit */
+(function(){
+  var orbit=document.getElementById("orbit");
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  orbit.addEventListener("pointermove",function(e){
+    var r=orbit.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    orbit.style.transform="rotateY("+(x*10)+"deg) rotateX("+(-y*10)+"deg)";
+  });
+  orbit.addEventListener("pointerleave",function(){ orbit.style.transform=""; });
+})();
+
+var DASHA={
+ shani:{title:"Shani Mahadasha · 21 Apr 2009 → 20 Apr 2028",body:"Nineteen years of foundation-building, ending this coming April 2028. Traditionally Shani's period matures a person through work, delay and responsibility — the rewards arrive late and stay. You are in its final chapter, which is exactly when the accumulated effort starts converting: internship, income, a finished product, a rebuilt transcript."},
+ guru:{title:"Guru Antardasha · 8 Oct 2025 → 20 Apr 2028",body:"The last Antardasha inside Shani — and the kindest combination of the period: discipline with expansion. Learning, mentors, certificates, travel for study and long-term planning are traditionally favoured now. Your 2027 — earn, build, learn — is this chapter used well. It ends the same day Budh begins."},
+ budh:{title:"Budh Mahadasha · 20 Apr 2028 → Apr 2045",body:"Seventeen years of intellect, communication and commerce — and Budh rules Virgo, your Lagna, so this is traditionally a period that fits your wiring. Decision year (2028), graduation and the good-money job (2029), your own business after: all Budh. What Shani made you practise, Budh lets you articulate, analyse and sell."},
+ budhbudh:{title:"Budh–Budh · Apr 2028 → Sep 2030 (approx.)",body:"The purest Budh chapter: final degree stretch, graduation at 23, first full-time role, saving 40%. Interviews, writing, analysis and negotiation carry unusual weight — prepare the voice as seriously as the code."},
+ budhketu:{title:"Budh–Ketu · Sep 2030 → Sep 2031 (approx.)",body:"A cutting-and-refining chapter: simplify the product, drop what doesn't serve, go deeper. Traditionally a period for detachment from noise — useful right before the home-design years."},
+ budhshukra:{title:"Budh–Shukra · Sep 2031 → Jul 2034 (approx.)",body:"Shukra is comfort, beauty, love and home. Your design-by-2031, move-in-2032 goal sits squarely inside this chapter — traditionally one of the better windows for making a home that's genuinely beautiful to live in."}
+};
+function renderDasha(key){
+  var d=DASHA[key]; if(!d) return;
+  document.getElementById("dashaDetail").innerHTML='<h3>'+esc(d.title)+'</h3><p class="muted" style="margin:0">'+esc(d.body)+'</p>';
+  document.querySelectorAll("[data-dasha]").forEach(function(b){b.classList.toggle("on",b.dataset.dasha===key)});
+}
+document.getElementById("tab-chart").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-dasha]"); if(!b) return;
+  renderDasha(b.dataset.dasha);
+});
+function pctBetween(start,end,now){
+  var p=(now-start)/(end-start)*100;
+  return Math.max(0,Math.min(100,p));
+}
+function renderChartTiming(){
+  var now=new Date();
+  var budhStart=new Date(2028,3,20), guruStart=new Date(2025,9,8), shaniStart=new Date(2009,3,21);
+  var days=Math.ceil((budhStart-now)/86400000);
+  document.getElementById("daysToBudh").textContent=days>0?days.toLocaleString("en-IN"):"0";
+  var gp=pctBetween(guruStart,budhStart,now), sp=pctBetween(shaniStart,budhStart,now);
+  document.getElementById("guruPct").textContent=Math.round(gp)+"%";
+  document.getElementById("shaniPct").textContent=Math.round(sp)+"%";
+  document.getElementById("guruBar").style.width=gp+"%";
+}
+
+var HOUSES={
+ 1:["1st house · Virgo · Lagna + Ketu","Self, body, how you meet the world. Virgo rising: precise, analytical, service-minded. Ketu here adds detachment and a need for space — you confirmed this rings true. Focus: simplicity, health routines, editing your life down to what's true."],
+ 2:["2nd house · Libra","Wealth, family, speech. Libra here traditionally ties money to balance and relationships — earning through partnership and aesthetics. Focus: save a share before spending; let your words stay kind and exact."],
+ 3:["3rd house · Scorpio","Courage, siblings, communication, effort. Scorpio gives intensity to writing and research. Focus: publish the writing — poetry and technical posts both count as 3rd-house work."],
+ 4:["4th house · Sagittarius","Home, mother, inner peace. Sagittarius here traditionally makes home a place of learning and widening horizons — a home with books, people and a view. Focus: the feeling first, then the floor plan."],
+ 5:["5th house · Leo","Creativity, intelligence, romance, children. Leo gives creative work a need to be seen. Focus: ship the product publicly; let the poetry be read."],
+ 6:["6th house · Aquarius","Work, health, obstacles, service. Aquarius points to technology and systems as the way through. Focus: routines and tools — the daily push, the tracker, the system."],
+ 7:["7th house · Pisces · Rahu","Partnerships and marriage. Rahu here: attraction to people from a very different background — you confirmed this too — and large appetites in collaboration. Focus: choose partners consciously; widen the world, check the terms."],
+ 8:["8th house · Aries","Transformation, shared resources, the hidden. Aries gives courage in reinvention. Focus: cybersecurity and research live here traditionally — depth work suits you."],
+ 9:["9th house · Taurus","Fortune, higher learning, teachers, long journeys. Taurus grounds luck in steady effort and comfort. Focus: mentors and funded study — Guru's current chapter feeds this house."],
+ 10:["10th house · Gemini","Career and public life. Gemini: communication, analysis, commerce, multiple skills — exactly what Budh Mahadasha (from Apr 2028) amplifies. Focus: build the voice alongside the code."],
+ 11:["11th house · Cancer · Chandra","Gains, community, ambitions fulfilled. The Moon in Cancer in Punarvasu here: gains arrive through people, home-feeling and renewal. Focus: networks tended like family; ambitions named out loud."],
+ 12:["12th house · Leo","Rest, foreign lands, letting go. Leo here traditionally needs creative solitude to recharge. Focus: protect sleep and space — Ketu in the 1st asks for the same."]
+};
+function renderHouse(n){
+  var h=HOUSES[n]; if(!h) return;
+  document.getElementById("chartDetail").innerHTML='<h3>'+esc(h[0])+'</h3><p class="muted" style="margin:0">'+esc(h[1])+'</p>';
+  document.querySelectorAll("#kundli polygon").forEach(function(p){p.classList.toggle("on",+p.dataset.house===+n)});
+}
+document.getElementById("kundli").addEventListener("click",function(e){
+  var p=e.target.closest("polygon[data-house]"); if(!p) return;
+  renderHouse(p.dataset.house);
+});
+
+/* system map */
+var NODES={
+ earn:{title:"Earn",body:"Technical internship, Jan–Jun 2027, Mumbai or remote, above ₹8k/month. Five fitting applications a day, quality over padding. First money by 10 Feb — turning 21 with income in hand.",goto:"month",label:"Open Months"},
+ build:{title:"Build",body:"One product, completely: Aura, Trip Planner or Meterline finished properly — real users, polish, demo, clean README. Selling gets its season after complete exists.",goto:"goals",label:"Open Goals"},
+ learn:{title:"Learn",body:"React/Next.js + TypeScript, DSA light-and-steady, free certificates while there's no college until March 2027. Guru Antardasha is the learning chapter — use it.",goto:"career",label:"Open Career Map"},
+ write:{title:"Write",body:"Poetry stays — love, longing, home, fire. Plus one technical post per finished project. In Budh Mahadasha your voice becomes a commercial asset; keep it in practice now.",goto:"khushiyaan",label:"Open Little Joys"},
+ home:{title:"Home",body:"Design by 2031, move in 2032 — inside Budh–Shukra, the comfort-and-beauty chapter. Collect rooms, colours and corners now; it costs nothing to dream precisely.",goto:"home",label:"Open My Home"},
+ people:{title:"People",body:"Family and friends, not just messages. Moon in Cancer in the 11th: gains and steadiness arrive through people. Rahu in the 7th widens the circle — choose it consciously.",goto:"abroad",label:"Open Study Abroad"}
+};
+function renderNode(key){
+  var n=NODES[key]; if(!n) return;
+  document.getElementById("systemDetail").innerHTML='<div style="flex:1"><h3>'+esc(n.title)+'</h3><p class="muted" style="margin:0;max-width:58ch">'+esc(n.body)+'</p></div>'
+    +'<button class="btn ghost shrink" data-goto="'+n.goto+'">'+esc(n.label)+'</button>';
+  document.querySelectorAll("#systemMap .node[data-node]").forEach(function(b){b.classList.toggle("on",b.dataset.node===key)});
+  document.querySelectorAll("#systemMap line").forEach(function(l){l.classList.toggle("on",l.dataset.line===key)});
+}
+document.getElementById("systemMap").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-node]"); if(!b) return;
+  renderNode(b.dataset.node);
+});
+
+/* year scrubber */
+var YEARS={
+ 2027:{title:"2027 · Earn & intern",dasha:"Shani – Guru",body:"Internship Jan–Jun, first money by your 21st birthday, one product built completely, 3rd year begins in July. Discipline plus expansion — the foundation year."},
+ 2028:{title:"2028 · Decision year",dasha:"Budh begins 20 Apr",body:"Grades lock-in, cybersecurity foundations, exchange window, Summer 2028 global internship cycle. Masters vs UPSC vs industry — chosen with data, in the year Budh takes over."},
+ 2029:{title:"2029 · Graduate & earn",dasha:"Budh – Budh",body:"Graduate at 23 into a ₹80k–1.2L/month job. Save and invest 40%. Start building your own thing with salary as funding."},
+ 2030:{title:"2030 · Grow & refine",dasha:"Budh – Budh → Ketu",body:"Job income plus product income. Ketu's chapter from September: cut, simplify, go deeper rather than wider."},
+ 2031:{title:"2031 · Design the home",dasha:"Budh – Ketu → Shukra",body:"House fund on autopilot, floor plan becoming real. Shukra's chapter begins in September — comfort and beauty move to the front."},
+ 2032:{title:"2032 · House & beyond",dasha:"Budh – Shukra",body:"Keys in hand, home designed room by room by you, then the convertible — guilt-free, in that order. Top 1–2%, earned."}
+};
+function renderYear(y){
+  var d=YEARS[y]; if(!d) return;
+  document.getElementById("yearTitle").textContent=d.title;
+  document.getElementById("yearDasha").textContent=d.dasha;
+  document.getElementById("yearDetail").innerHTML='<p class="muted" style="margin:0;max-width:62ch">'+esc(d.body)+'</p>';
+  document.getElementById("yearRange").value=y;
+  document.querySelectorAll("#yearMarks button").forEach(function(b){b.classList.toggle("on",+b.dataset.year===+y)});
+}
+document.getElementById("yearMarks").innerHTML=Object.keys(YEARS).map(function(y){
+  return '<button data-year="'+y+'">'+y+'</button>';
+}).join("");
+document.getElementById("yearRange").addEventListener("input",function(){ renderYear(+this.value); });
+document.getElementById("yearMarks").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-year]"); if(b) renderYear(+b.dataset.year);
+});
+
+/* compounding calculator */
+function renderCalc(){
+  var monthly=+document.getElementById("calcMonthly").value;
+  var years=+document.getElementById("calcYears").value;
+  var annual=+document.getElementById("calcReturn").value;
+  document.getElementById("calcMonthlyLabel").textContent=inr(monthly)+"/month";
+  document.getElementById("calcYearsLabel").textContent=years+(years===1?" year":" years");
+  document.getElementById("calcReturnLabel").textContent=annual+"% a year";
+  var n=years*12, r=annual/100/12;
+  var putIn=monthly*n;
+  var fv=r>0?monthly*((Math.pow(1+r,n)-1)/r)*(1+r):putIn;
+  document.getElementById("calcIn").textContent=inr(putIn);
+  document.getElementById("calcOut").textContent=inr(fv);
+  var inPct=fv>0?putIn/fv*100:100;
+  document.getElementById("calcInBar").style.width=inPct+"%";
+  document.getElementById("calcGrowthBar").style.width=(100-inPct)+"%";
+}
+["calcMonthly","calcYears","calcReturn"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",renderCalc);
+});
+
+var DAILY_LINES=[
+ "Small and finished beats big and someday.",
+ "Five years of not stopping, Heer.",
+ "Sequence, not pressure.",
+ "Proof beats certificates.",
+ "People + stories + building.",
+ "Shani builds it. Guru widens it. Budh sells it.",
+ "Home is a feeling you're designing toward."
+];
+function setDailyLine(){
+  var now=new Date(), start=new Date(now.getFullYear(),0,0);
+  var day=Math.floor((now-start)/86400000);
+  document.getElementById("dailyLine").textContent=DAILY_LINES[day%DAILY_LINES.length];
+}
+
+function renderAll(){
+  setDailyLine(); renderDay(); renderGoals(); renderRoute(); renderMonths();
+  renderCareer(); renderMoney(); renderHome(); renderFloor(selectedRoom);
+  renderAbroad(); renderKhushiyaan(); renderStats(); renderChartTiming(); renderCalc(); renderYear(2027);
   if(state.savedAt) document.getElementById("lastSaved").textContent="Last saved: "+new Date(state.savedAt).toLocaleString();
 }
+renderPlanet("shani","orbitDetail");
+renderPlanet("shani","planetDetail");
+renderDasha("guru");
+renderHouse(1);
+renderNode("earn");
 renderAll();
-if(state.savedAt) document.getElementById("saved").textContent="✓ Your saved entries are loaded";
+if(state.savedAt) document.getElementById("saved").textContent="Your saved entries are loaded";
 </script>
 </body>
 </html>
