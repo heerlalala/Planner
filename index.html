@@ -68,6 +68,14 @@ summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
 .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .months .card{margin:0}.months label{margin-top:8px}
 .del{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:6px 10px;min-height:40px}
+.lever{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.lever:last-child{border-bottom:none}
+.lever-num{font-family:Georgia,serif;font-size:28px;line-height:1;color:var(--accent);flex:0 0 34px;text-align:center}
+.lever h3{margin-bottom:2px}.lever p{margin:0;color:var(--muted);font-size:15px}
+.rhythm{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rhythm:last-child{border-bottom:none}
+.rhythm b{flex:0 0 96px}.rhythm span{color:var(--muted);font-size:15px}
+@media(max-width:520px){.rhythm b{flex-basis:82px}}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 @media(max-width:520px){.row{flex-wrap:wrap}.grid{grid-template-columns:1fr 1fr}}
 </style>
@@ -83,11 +91,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 
 <nav id="tabs">
 <button data-tab="today" class="on">Today</button>
+<button data-tab="top">Top 10%</button>
 <button data-tab="goals">Goals</button>
 <button data-tab="route">Route</button>
 <button data-tab="month">Months</button>
 <button data-tab="career">Career Map</button>
 <button data-tab="money">Money</button>
+<button data-tab="home">My Home</button>
 <button data-tab="khushiyaan">Khushiyaan</button>
 <button data-tab="abroad">Study Abroad</button>
 <button data-tab="backup">Backup</button>
@@ -101,6 +111,15 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <div class="stat"><b id="stHabits">–</b><span>habits ticked today</span></div>
 <div class="stat"><b id="stApps">–</b><span>applications logged in 2027</span></div>
 <div class="stat"><b id="stEarned">₹0</b><span>money earned till date</span></div>
+<div class="stat"><b id="stPush">0</b><span>daily pushes fully done</span></div>
+</div>
+
+<div class="card" style="border-color:var(--accent)">
+<div class="row"><h2 style="flex:1">The daily push</h2><span class="pill a">~9:30am</span></div>
+<p class="muted">News, knowledge, intelligence — a little every day, compounding. Tick each part as you do it. <span id="pushStatus"></span></p>
+<div id="dailyPush"></div>
+<label for="pushNote">Today's push in one line</label>
+<textarea id="pushNote" placeholder="The headline, knowledge bite or answer I want to remember…"></textarea>
 </div>
 
 <div class="card">
@@ -121,6 +140,64 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <label for="ckGrateful">One thing I'm grateful for</label><textarea id="ckGrateful"></textarea>
 <label>Energy today (1–10)</label>
 <div class="energy" id="ckEnergy"></div>
+</div>
+</section>
+
+<!-- TOP 10% -->
+<section class="tab" id="tab-top">
+<h2>Top 10% — and beyond</h2>
+<p class="muted">Top 10% is the floor, not the dream. The life you want — very comfortable in Mumbai, a house by 2032, a convertible, travel — sits higher. This is the plan for getting there: income, assets, and not leaking money, compounded over years.</p>
+
+<div class="grid">
+<div class="stat"><b>₹3–4L/yr</b><span>roughly top 10% household income in India</span></div>
+<div class="stat"><b>₹15–25L/yr</b><span>top 1–2% — your real target</span></div>
+<div class="stat"><b>40%</b><span>of income saved &amp; invested, once earning</span></div>
+<div class="stat"><b>5 years</b><span>of not stopping beats one genius move</span></div>
+</div>
+<p class="small">Rough planning estimates, not guarantees — the direction matters more than the exact line.</p>
+
+<div class="card">
+<h3>How people actually get there — your five levers</h3>
+<div class="lever"><div class="lever-num">1</div><div><h3>A scarce, paid skill</h3><p>Software, product, cybersecurity. Skill is the engine; everything else is a multiplier. Proof beats certificates: one complete product, deployed, with real users.</p></div></div>
+<div class="lever"><div class="lever-num">2</div><div><h3>Own equity, not just salary</h3><p>A business, a product, or a senior role with ownership. Salary alone rarely builds a house by 26 — your own thing, funded by salary, is the second engine.</p></div></div>
+<div class="lever"><div class="lever-num">3</div><div><h3>Invest the gap</h3><p>Earn ₹1L, live on ₹60k, invest ₹40k a month. That gap is the whole game — ₹40k a month is ₹48 lakh put away over 10 years, before any growth. Start with the first stipend, however small the share.</p></div></div>
+<div class="lever"><div class="lever-num">4</div><div><h3>Location leverage</h3><p>Mumbai, remote, or global pay — with costs kept lower than income wherever you can. Earn where the money is, spend where life is good.</p></div></div>
+<div class="lever"><div class="lever-num">5</div><div><h3>Don't reset</h3><p>No breaks without a plan, no lifestyle inflation with every raise, no debt for status, no pay-to-place shortcuts. Boring consistency is the unfair advantage.</p></div></div>
+</div>
+
+<div class="phase">Your route to the top</div>
+<div class="card">
+<div class="rhythm"><b>2027</b><span>Internship income from Jan–Jun, React/Next.js + DSA proof, free certificates, one product built completely. First money by your 21st birthday, 10 Feb.</span></div>
+<div class="rhythm"><b>2027–28</b><span>3rd year grades lock-in, cybersecurity foundations, exchange window, the Summer 2028 global internship cycle, masters vs UPSC decision prep.</span></div>
+<div class="rhythm"><b>2029</b><span>Graduate at 23 into a ₹80k–1.2L/month job. Save and invest 40%. Start building your own thing with salary as funding.</span></div>
+<div class="rhythm"><b>2030–32</b><span>Job income + product income + investments compounding → house by 2032, designed room by room by you, then the convertible, guilt-free. Top 1–2%, earned.</span></div>
+</div>
+
+<div class="phase">The daily push — news, knowledge, intelligence</div>
+<div class="card">
+<p><strong>Every morning ~9:30am</strong>, Muse pushes you — short and firm. Tick it off on the <strong>Today</strong> tab:</p>
+<div class="rhythm"><b>3 headlines</b><span>Markets, tech, world — and why each one matters for you.</span></div>
+<div class="rhythm"><b>1 knowledge bite</b><span>One new thing, explained simply. Money, AI, geopolitics, business, science.</span></div>
+<div class="rhythm"><b>1 small task</b><span>Something you can actually finish that day. Finished beats ambitious.</span></div>
+<div class="rhythm"><b>1 question</b><span>One thing to think on — your answer goes in the daily push note.</span></div>
+<p class="muted" style="margin-top:10px">The noon update stays separate: internship applications and emails.</p>
+</div>
+
+<div class="card">
+<h3>The week's intelligence rhythm</h3>
+<div class="rhythm"><b>Monday</b><span>Markets &amp; money — how wealth actually builds.</span></div>
+<div class="rhythm"><b>Tuesday</b><span>Tech &amp; AI — what's changing in your field.</span></div>
+<div class="rhythm"><b>Wednesday</b><span>World &amp; international relations — your cultures thread.</span></div>
+<div class="rhythm"><b>Thursday</b><span>Business &amp; startups — how companies make money.</span></div>
+<div class="rhythm"><b>Friday</b><span>Career &amp; companies — who is hiring, what they pay for.</span></div>
+<div class="rhythm"><b>Saturday</b><span>Deep knowledge — a book chapter, a long read, one theme a month.</span></div>
+<div class="rhythm"><b>Sunday</b><span>Light review. Poetry stays. Rest counts as completing the plan.</span></div>
+</div>
+
+<div class="card" style="border-color:var(--accent)">
+<h3>The non-negotiables</h3>
+<p>Apply with rhythm, not panic · Ship proof, not just plans · Save a share before spending · Learn one new thing daily · Protect sleep and people · No resetting.</p>
+<p class="line" style="margin-bottom:0">You don't need to be the smartest person in the room, Heer. You need five years of not stopping.</p>
 </div>
 </section>
 
@@ -179,6 +256,70 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <h2 style="margin-top:20px">Funds</h2>
 <p class="muted">Type what you've saved so far — watch them fill.</p>
 <div id="fundList"></div>
+</section>
+
+<!-- MY HOME -->
+<section class="tab" id="tab-home">
+<h2>Design my own home</h2>
+<p class="muted">Not just a house by 2032 — a home designed by you, room by room. Start collecting the dream now, while it's free; future-you gets to build it.</p>
+
+<div class="card" style="border-color:var(--accent)">
+<h3>The feeling first</h3>
+<p class="muted">Before floor plans: how should mornings feel here? Who's around the table? What does coming home do to you?</p>
+<label for="homeVision">My home feels like…</label>
+<textarea id="homeVision" data-homefield="vision" placeholder="Sunlight in the morning, a quiet corner for poetry, people I love around the table…"></textarea>
+<div class="row">
+<div><label for="homeWhere">Where</label><input type="text" id="homeWhere" data-homefield="where" placeholder="Mumbai — or wherever life takes me"></div>
+<div><label for="homeKind">Kind of home</label><input type="text" id="homeKind" data-homefield="kind" placeholder="Apartment, house, something with a terrace…"></div>
+</div>
+<div class="row">
+<div><label for="homeStyle">Style I'm drawn to</label><input type="text" id="homeStyle" data-homefield="style" placeholder="Warm minimal, old-Bombay charm, colour everywhere…"></div>
+<div><label for="homePalette">Colours &amp; materials</label><input type="text" id="homePalette" data-homefield="palette" placeholder="Wood, cane, terracotta, lots of green…"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Must-haves</h3>
+<p class="muted">Starting points, not orders — tick the ones that are truly yours, delete the rest, add your own.</p>
+<div id="homeMustList"></div>
+<div class="row" style="margin-top:12px">
+<input type="text" id="newMust" placeholder="e.g. A balcony big enough for morning chai" aria-label="New must-have">
+<button class="btn shrink" id="addMust">Add</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Idea board</h3>
+<p class="muted">Every idea you save now is a decision future-you won't have to rush — a room, a corner, a colour, something you saw and loved.</p>
+<div class="row">
+<div><label for="ideaRoom">Space</label>
+<select id="ideaRoom">
+<option>Whole home</option>
+<option>Living room</option>
+<option>Kitchen</option>
+<option>Bedroom</option>
+<option>Workspace</option>
+<option>Reading corner</option>
+<option>Balcony</option>
+<option>Bathroom</option>
+<option>Guest / family room</option>
+<option>Storage</option>
+<option>Entrance</option>
+</select></div>
+<div><label for="ideaTitle">Idea</label><input type="text" id="ideaTitle" placeholder="e.g. Reading nook by the window"></div>
+</div>
+<label for="ideaNote">Why I love it <span class="muted">(optional)</span></label>
+<textarea id="ideaNote" placeholder="The light, the feeling, where you saw it…"></textarea>
+<p style="margin-top:14px"><button class="btn" id="addHomeIdea">Save idea</button></p>
+<p class="form-msg" id="homeIdeaMsg" aria-live="polite"></p>
+<div id="homeIdeaList"></div>
+</div>
+
+<div class="phase">From dream to doorstep</div>
+<div class="card">
+<div id="homeStepList"></div>
+<p class="muted" style="margin-top:10px">The money side lives in the House fund on the Money tab — <span id="homeFundLine"></span></p>
+</div>
 </section>
 
 <!-- ABROAD -->
@@ -276,6 +417,20 @@ function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
 
 var HABITS=[["Apply / follow up on internships","5× a week"],["Code for 1 hour","6× a week"],["Walk or workout","5× a week"],["Read for 20 minutes","5× a week"],["Journal for 5 minutes","daily"],["Tidy my desk & plan tomorrow","daily"]];
 
+function defaultHome(){return {
+ vision:"",where:"",kind:"",style:"",palette:"",
+ mustHaves:[
+  "A sunlit workspace where I build",
+  "A reading and poetry corner",
+  "A balcony for chai and plants",
+  "A kitchen made for cooking for people I love",
+  "Room for family and friends to stay",
+  "Storage that keeps life calm, not cluttered",
+  "A quiet corner to breathe and journal",
+  "Parking for the convertible, when its turn comes"
+ ].map(function(t){return{id:uid(),title:t,done:false}}),
+ ideas:[],stepsDone:{}
+}}
 function seed(){return {
  goals:[
   {id:uid(),title:"Earn my first money",area:"Money",target:"By Feb 2027",progress:0,notes:"Internship stipend or a first freelance client — ideally around my 21st birthday, 10 Feb 2027. Small and real beats big and someday."},
@@ -292,6 +447,7 @@ function seed(){return {
   {id:uid(),title:"Travel the world",area:"Mindset",target:"One funded trip at a time",progress:0,notes:"Start near, save a travel fund, widen the map year by year. Learn how people actually live, not just sights."},
   {id:uid(),title:"Build a very comfortable life",area:"Money",target:"Step by step to 2032",progress:0,notes:"Financial comfort means choices: emergency fund, no money panic, room to breathe and travel."},
   {id:uid(),title:"Buy my own house",area:"Money",target:"By 2032",progress:0,notes:"The long game: grow income, save a share every month, let the house fund build quietly."},
+  {id:uid(),title:"Design my own home",area:"Home",target:"Design by 2031 · move in 2032",progress:0,notes:"Not just buy it — design it, room by room: my workspace, a poetry corner, a balcony for chai. Collect ideas in the My Home tab from now; it costs nothing to dream precisely."},
   {id:uid(),title:"Own a convertible",area:"Money",target:"Once the house fund is on track",progress:0,notes:"A joy goal, sequenced after comfort — a reward, not a stretch."}
  ],
  milestones:[
@@ -309,6 +465,7 @@ function seed(){return {
   ["2029–32 · Grow & build","Grow my own business / startup","From security, build the thing that's mine. Salary is the funding.","2029+"],
   ["2029–32 · Grow & build","House fund on autopilot","A fixed share of income saved monthly toward the house.","2029–32"],
   ["2032 · House & beyond","My own house","Keys in hand by 2032 — the plan, not a lottery ticket.","2032"],
+  ["2032 · House & beyond","Design my own home, room by room","Workspace and poetry corner first, then the rest — designed by me, not just bought. Ideas collected since 2027 in the My Home tab.","2031–32"],
   ["2032 · House & beyond","The convertible","After the house fund is secure: the joy purchase, guilt-free.","2032+"]
  ].map(function(m){return{id:uid(),phase:m[0],title:m[1],detail:m[2],target:m[3],done:false}}),
  days:{},
@@ -320,7 +477,7 @@ function seed(){return {
   {id:uid(),name:"House fund",target:3000000,saved:0,label:"By 2032 · deposit goal"},
   {id:uid(),name:"Convertible fund",target:2500000,saved:0,label:"After house is on track"}
  ],
- moneyDone:{}, abroadDone:{}, experiments:{}, careerTrack:{}, earnings:[], joys:[], savedAt:null
+ moneyDone:{}, abroadDone:{}, experiments:{}, careerTrack:{}, earnings:[], joys:[], home:defaultHome(), homeGoalAdded:true, savedAt:null
 }}
 
 var MONTHS=[["2027-01","January","Internship applications in full swing"],["2027-02","February","Turn 21 🎂 · first money · interviews"],["2027-03","March","Deepen skills while interning / applying"],["2027-04","April","Build and ship something public"],["2027-05","May","Grow at work, protect health"],["2027-06","June","Wrap up the internship semester well"],["2027-07","July","3rd year at NMIMS begins"],["2027-08","August","Settle into college rhythm"],["2027-09","September","Learn deeply, join things that matter"],["2027-10","October","Projects + people"],["2027-11","November","Finish the semester strong"],["2027-12","December","Reflect, rest, plan 2028"]];
@@ -361,6 +518,27 @@ try{ state = JSON.parse(localStorage.getItem(KEY)) || seed(); }catch(e){ state =
 if(!state.goals) state = seed();
 if(!Array.isArray(state.earnings)) state.earnings=[];
 if(!Array.isArray(state.joys)) state.joys=[];
+function ensureHome(){
+  if(!state.home || typeof state.home!=="object") state.home=defaultHome();
+  ["vision","where","kind","style","palette"].forEach(function(k){ if(typeof state.home[k]!=="string") state.home[k]=""; });
+  if(!Array.isArray(state.home.mustHaves)) state.home.mustHaves=defaultHome().mustHaves;
+  if(!Array.isArray(state.home.ideas)) state.home.ideas=[];
+  if(!state.home.stepsDone || typeof state.home.stepsDone!=="object") state.home.stepsDone={};
+  if(!state.homeGoalAdded){
+    if(!state.goals.some(function(g){return g.title==="Design my own home"})){
+      var gi=state.goals.findIndex(function(g){return g.title==="Buy my own house"});
+      var goal={id:uid(),title:"Design my own home",area:"Home",target:"Design by 2031 · move in 2032",progress:0,notes:"Not just buy it — design it, room by room: my workspace, a poetry corner, a balcony for chai. Collect ideas in the My Home tab from now; it costs nothing to dream precisely."};
+      if(gi>=0) state.goals.splice(gi+1,0,goal); else state.goals.push(goal);
+    }
+    if(!state.milestones.some(function(m){return m.title==="Design my own home, room by room"})){
+      var mi=state.milestones.findIndex(function(m){return m.title==="My own house"});
+      var mile={id:uid(),phase:"2032 · House & beyond",title:"Design my own home, room by room",detail:"Workspace and poetry corner first, then the rest — designed by me, not just bought. Ideas collected since 2027 in the My Home tab.",target:"2031–32",done:false};
+      if(mi>=0) state.milestones.splice(mi+1,0,mile); else state.milestones.push(mile);
+    }
+    state.homeGoalAdded=true;
+  }
+}
+ensureHome();
 
 var saveTimer=null;
 function save(){
@@ -379,6 +557,7 @@ document.getElementById("tabs").addEventListener("click",function(e){
   var b=e.target.closest("button[data-tab]"); if(!b) return;
   document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
   document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id==="tab-"+b.dataset.tab)});
+  if(b.dataset.tab==="home") renderHome();
   window.scrollTo({top:0});
 });
 
@@ -388,10 +567,35 @@ var curDate=todayStr();
 document.getElementById("todayLabel").textContent=new Date().toLocaleDateString([], {weekday:"long",day:"numeric",month:"long",year:"numeric"});
 var dateInput=document.getElementById("dayDate"); dateInput.value=curDate;
 dateInput.addEventListener("change",function(){ if(dateInput.value){curDate=dateInput.value; renderDay();} });
-function day(){ if(!state.days[curDate]) state.days[curDate]={top:[{t:"",d:false},{t:"",d:false},{t:"",d:false}],habits:{},done:"",learned:"",grateful:"",energy:0}; return state.days[curDate]; }
+var PUSH_ITEMS=[
+ ["headlines","3 headlines — markets, tech, world","And why each one matters for me"],
+ ["knowledge","1 knowledge bite","One new thing, understood simply"],
+ ["task","1 small task, finished","Small and done beats big and someday"],
+ ["question","1 question to think on","My answer goes in the note below"]
+];
+function day(){
+  if(!state.days[curDate]) state.days[curDate]={top:[{t:"",d:false},{t:"",d:false},{t:"",d:false}],habits:{},done:"",learned:"",grateful:"",energy:0};
+  var d=state.days[curDate];
+  if(!d.push) d.push={headlines:false,knowledge:false,task:false,question:false,note:""};
+  return d;
+}
+function pushDoneCount(){
+  return Object.values(state.days||{}).filter(function(d){
+    return d && d.push && PUSH_ITEMS.every(function(p){return d.push[p[0]]});
+  }).length;
+}
 
 function renderDay(){
   var d=day();
+  document.getElementById("dailyPush").innerHTML=PUSH_ITEMS.map(function(p){
+    var on=!!d.push[p[0]];
+    return '<label class="check '+(on?"done":"")+'"><input type="checkbox" data-push="'+p[0]+'" '+(on?"checked":"")+'><span><span class="t">'+esc(p[1])+'</span><br><span class="d">'+esc(p[2])+'</span></span></label>';
+  }).join("");
+  document.getElementById("pushNote").value=d.push.note||"";
+  var doneToday=PUSH_ITEMS.filter(function(p){return d.push[p[0]]}).length;
+  document.getElementById("pushStatus").textContent=doneToday===PUSH_ITEMS.length
+    ? "All four done today — that's a compounding day."
+    : doneToday+" of 4 done today.";
   document.getElementById("top3").innerHTML=d.top.map(function(x,i){
     return '<div class="top3"><span class="num">'+(i+1)+'</span><input type="checkbox" data-topdone="'+i+'" '+(x.d?"checked":"")+' aria-label="Top '+(i+1)+' done"><input type="text" data-top="'+i+'" value="'+esc(x.t)+'" placeholder="Priority '+(i+1)+'"></div>';
   }).join("");
@@ -413,12 +617,14 @@ document.getElementById("tab-today").addEventListener("input",function(e){
   else if(t.id==="ckDone") d.done=t.value;
   else if(t.id==="ckLearned") d.learned=t.value;
   else if(t.id==="ckGrateful") d.grateful=t.value;
+  else if(t.id==="pushNote") d.push.note=t.value;
   else return;
   saveSoon();
 });
 document.getElementById("tab-today").addEventListener("change",function(e){
   var d=day(), t=e.target;
   if(t.dataset.topdone!==undefined){ d.top[+t.dataset.topdone].d=t.checked; save(); }
+  if(t.dataset.push){ d.push[t.dataset.push]=t.checked; save(); renderDay(); }
   if(t.dataset.habit){ d.habits[t.dataset.habit]=t.checked; save(); renderDay(); }
 });
 document.getElementById("ckEnergy").addEventListener("click",function(e){
@@ -427,7 +633,7 @@ document.getElementById("ckEnergy").addEventListener("click",function(e){
 });
 
 /* goals */
-var AREA_PILL={"Money":"y","Career":"a","Learning":"b","Creative Work":"p","Health & Energy":"g","Relationships":"p","Mindset":"b"};
+var AREA_PILL={"Home":"g","Money":"y","Career":"a","Learning":"b","Creative Work":"p","Health & Energy":"g","Relationships":"p","Mindset":"b"};
 function renderGoals(){
   document.getElementById("goalList").innerHTML=state.goals.map(function(g){
     return '<div class="card"><div class="row"><h3 style="flex:1">'+esc(g.title)+'</h3><button class="del shrink" data-delgoal="'+g.id+'" aria-label="Delete goal">×</button></div>'
@@ -631,6 +837,76 @@ document.getElementById("tab-khushiyaan").addEventListener("click",function(e){
   if(dj){ state.joys=state.joys.filter(function(x){return x.id!==dj}); save(); renderKhushiyaan(); }
 });
 
+/* my home: design my own home */
+var HOME_STEPS=[
+ "Start a home file — save every room, colour and corner you love on the idea board above",
+ "Learn the basics of interior design — light, layout, colour, materials (free courses count)",
+ "Visit homes and show flats with design eyes — note what works and what doesn't",
+ "Sketch a first floor plan, even badly — where the light falls, where people gather",
+ "Decide the budget honestly — house fund first, design spend planned, never borrowed for show",
+ "Learn from designers and architects you admire — or design it fully yourself",
+ "Design room by room before moving in — workspace and poetry corner first",
+ "Move in, then live in it a while before finishing — a home grows with you"
+];
+function renderHome(){
+  ensureHome();
+  document.querySelectorAll("[data-homefield]").forEach(function(el){
+    if(document.activeElement!==el) el.value=state.home[el.dataset.homefield]||"";
+  });
+  document.getElementById("homeMustList").innerHTML=state.home.mustHaves.length?state.home.mustHaves.map(function(m){
+    return '<div class="check '+(m.done?"done":"")+'"><input type="checkbox" data-must="'+esc(m.id)+'" '+(m.done?"checked":"")+' aria-label="This must-have is mine"><span style="flex:1"><span class="t">'+esc(m.title)+'</span></span><button class="del" data-delmust="'+esc(m.id)+'" aria-label="Delete this must-have">×</button></div>';
+  }).join(""):'<p class="empty">No must-haves yet — add the first thing your home absolutely needs.</p>';
+  var ideas=state.home.ideas.slice().reverse();
+  document.getElementById("homeIdeaList").innerHTML=ideas.length?ideas.map(function(x){
+    return '<div class="entry"><div class="entry-main"><span class="pill b">'+esc(x.room||"Whole home")+'</span>'
+      +'<div style="margin-top:5px"><strong>'+esc(x.title)+'</strong></div>'
+      +(x.note?'<div class="muted">'+esc(x.note)+'</div>':"")
+      +'</div><button class="del" data-delidea="'+esc(x.id)+'" aria-label="Delete this idea">×</button></div>';
+  }).join(""):'<p class="empty">No ideas saved yet. The next room, corner or colour you fall for — it goes here.</p>';
+  document.getElementById("homeStepList").innerHTML=HOME_STEPS.map(function(t){
+    var on=!!state.home.stepsDone[t];
+    return '<label class="check '+(on?"done":"")+'"><input type="checkbox" data-homestep="'+esc(t)+'" '+(on?"checked":"")+'><span class="t" style="font-weight:500">'+esc(t)+'</span></label>';
+  }).join("");
+  var fund=(state.funds||[]).find(function(f){return f.name==="House fund"});
+  document.getElementById("homeFundLine").textContent=fund
+    ? inr(fund.saved)+" of "+inr(fund.target)+" saved so far."
+    : "set your target there.";
+}
+document.getElementById("tab-home").addEventListener("input",function(e){
+  if(e.target.dataset.homefield){ state.home[e.target.dataset.homefield]=e.target.value; saveSoon(); }
+});
+document.getElementById("tab-home").addEventListener("change",function(e){
+  var t=e.target;
+  if(t.dataset.must){
+    var m=state.home.mustHaves.find(function(x){return x.id===t.dataset.must});
+    if(m){ m.done=t.checked; save(); renderHome(); }
+  }
+  if(t.dataset.homestep){ state.home.stepsDone[t.dataset.homestep]=t.checked; save(); renderHome(); }
+});
+function addMust(){
+  var input=document.getElementById("newMust"), title=input.value.trim();
+  if(!title){ input.focus(); return; }
+  state.home.mustHaves.push({id:uid(),title:title,done:true});
+  input.value=""; save(); renderHome();
+}
+document.getElementById("addMust").addEventListener("click",addMust);
+document.getElementById("newMust").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); addMust(); } });
+document.getElementById("addHomeIdea").addEventListener("click",function(){
+  var title=document.getElementById("ideaTitle").value.trim();
+  var msg=document.getElementById("homeIdeaMsg");
+  if(!title){ msg.textContent="Give the idea a line first — what did you fall for?"; document.getElementById("ideaTitle").focus(); return; }
+  msg.textContent="";
+  state.home.ideas.push({id:uid(),room:document.getElementById("ideaRoom").value,title:title,note:document.getElementById("ideaNote").value.trim(),created:Date.now()});
+  document.getElementById("ideaTitle").value="";
+  document.getElementById("ideaNote").value="";
+  save(); renderHome();
+});
+document.getElementById("tab-home").addEventListener("click",function(e){
+  var dm=e.target.dataset.delmust, di=e.target.dataset.delidea;
+  if(dm){ state.home.mustHaves=state.home.mustHaves.filter(function(x){return x.id!==dm}); save(); renderHome(); }
+  if(di){ state.home.ideas=state.home.ideas.filter(function(x){return x.id!==di}); save(); renderHome(); }
+});
+
 /* stats */
 function renderStats(){
   var avg=state.goals.length?Math.round(state.goals.reduce(function(a,g){return a+g.progress},0)/state.goals.length):0;
@@ -641,6 +917,7 @@ function renderStats(){
   var apps=Object.values(state.months).reduce(function(a,m){return a+(+m.apps||0)},0);
   document.getElementById("stApps").textContent=apps;
   document.getElementById("stEarned").textContent=inr(earnedTotal());
+  document.getElementById("stPush").textContent=pushDoneCount();
 }
 
 /* backup */
@@ -664,6 +941,7 @@ importFile.addEventListener("change",function(){
       state=data;
       if(!Array.isArray(state.earnings)) state.earnings=[];
       if(!Array.isArray(state.joys)) state.joys=[];
+      ensureHome();
       save(); renderAll();
       document.getElementById("importMsg").textContent="✓ Backup imported. Welcome back, Heer.";
     }catch(err){
@@ -679,7 +957,7 @@ document.getElementById("resetBtn").addEventListener("click",function(){
   state=seed(); resetArmed=false; this.textContent="Reset planner"; save(); renderAll();
 });
 
-function renderAll(){ renderDay(); renderGoals(); renderRoute(); renderMonths(); renderCareer(); renderMoney(); renderAbroad(); renderKhushiyaan(); renderStats();
+function renderAll(){ renderDay(); renderGoals(); renderRoute(); renderMonths(); renderCareer(); renderMoney(); renderHome(); renderAbroad(); renderKhushiyaan(); renderStats();
   if(state.savedAt) document.getElementById("lastSaved").textContent="Last saved: "+new Date(state.savedAt).toLocaleString();
 }
 renderAll();
