@@ -218,6 +218,75 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin
 .year-path text.on{fill:var(--ink);font-weight:700}
 @media(max-width:560px){.block-head{gap:12px;padding:14px}.block-title{font-size:17.5px}}
 @media(prefers-reduced-motion:reduce){.block-body,.chev,.ring-prog,.year-path .travelled{transition:none}}
+/* ---- final touchups: motion & diagrams (content unchanged) ---- */
+::selection{background:color-mix(in srgb,var(--gold) 32%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body{background-image:radial-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1.4px);background-size:26px 26px}
+#scrollProgress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;z-index:31;pointer-events:none}
+.brand::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:9px;vertical-align:2px;animation:pulseDot 2.6s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.45);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+section.tab.on>*{animation:fadeUp .5s cubic-bezier(.22,1,.36,1) both}
+section.tab.on>*:nth-child(2){animation-delay:.04s}
+section.tab.on>*:nth-child(3){animation-delay:.08s}
+section.tab.on>*:nth-child(4){animation-delay:.12s}
+section.tab.on>*:nth-child(5){animation-delay:.16s}
+section.tab.on>*:nth-child(6){animation-delay:.20s}
+section.tab.on>*:nth-child(7){animation-delay:.24s}
+section.tab.on>*:nth-child(8){animation-delay:.28s}
+section.tab.on>*:nth-child(n+9){animation-delay:.32s}
+.pop{animation:fadeUp .35s ease both}
+details[open]>*:not(summary){animation:fadeUp .3s ease both}
+summary::marker{color:var(--muted)}
+.card,.block,details{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+@media(hover:hover){
+.card:hover,details:hover{border-color:color-mix(in srgb,var(--ink) 28%,var(--line));box-shadow:0 10px 28px color-mix(in srgb,var(--ink) 7%,transparent)}
+.block:hover{box-shadow:0 14px 34px color-mix(in srgb,var(--ink) 10%,transparent)}
+.kundli:hover{transform:rotate(-.5deg) scale(1.012)}
+}
+.block.open{box-shadow:0 12px 30px color-mix(in srgb,var(--ink) 8%,transparent)}
+.block.tilting{will-change:transform}
+.btn{transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in srgb,var(--ink) 16%,transparent)}
+nav button{transition:background .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
+nav button:active{transform:scale(.96)}
+nav button.on{box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 22%,transparent)}
+.dasha-chip{transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.dasha-chip:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in srgb,var(--ink) 10%,transparent)}
+.chip-orbit{vertical-align:-5px;margin-right:7px;animation:spin 8s linear infinite}
+.stat b,.count-grid b,.big-total,.entry-amt,.ladder-amt{font-variant-numeric:tabular-nums}
+input[type=checkbox]:checked{animation:tickPop .28s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tickPop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.energy button,.month-pills button,.year-marks button{transition:background .18s ease,color .18s ease,transform .18s ease,border-color .18s ease}
+.energy button:active,.month-pills button:active{transform:scale(.94)}
+.month-pills button:hover{border-color:var(--ink);transform:translateY(-1px)}
+.ring-prog{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--gold) 45%,transparent))}
+.year-path circle.node{transition:fill .25s ease,stroke .25s ease,transform .25s ease;transform-box:fill-box;transform-origin:center}
+.year-path circle.node:hover{transform:scale(1.25)}
+.year-path circle.node.on{animation:nodePulse 2.2s ease-in-out infinite}
+@keyframes nodePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.year-path .traveller{fill:var(--gold);stroke:var(--card);stroke-width:2;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--gold) 70%,transparent))}
+.dasha-seg{position:relative;overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.dasha-seg:hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--ink) 10%,transparent)}
+.dasha-seg.now::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,color-mix(in srgb,var(--gold) 20%,transparent) 50%,transparent 65%);transform:translateX(-110%);animation:sheen 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+#guruBar{background-image:repeating-linear-gradient(45deg,transparent 0 8px,color-mix(in srgb,var(--bg) 28%,transparent) 8px 16px);animation:barFlow 1.4s linear infinite;transition:width .9s cubic-bezier(.22,1,.36,1)}
+@keyframes barFlow{to{background-position:22.6px 0}}
+.kundli{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.kundli polygon{transition:fill .25s ease,stroke-width .25s ease}
+.kundli .orbit{transform-box:view-box;transform-origin:center;animation:spin 90s linear infinite;pointer-events:none}
+.floor rect{transition:fill .25s ease,stroke-width .25s ease}
+.floor .sun-rays{transform-box:fill-box;transform-origin:center;animation:spin 26s linear infinite;pointer-events:none}
+.floor .sun-core{transform-box:fill-box;transform-origin:center;animation:pulseDot 3.4s ease-in-out infinite;pointer-events:none}
+.trackbar .bar i{transition:width .75s cubic-bezier(.22,1,.36,1)}
+.stackbar i{transition:width .45s ease}
+input,textarea,select{transition:border-color .18s ease,box-shadow .18s ease}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:60}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+section.tab.on>*{animation:none}
+}
 </style>
 </head>
 <body>
@@ -234,6 +303,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin
 <button data-tab="career" aria-selected="false">Career</button>
 </nav>
 </div>
+<div id="scrollProgress" aria-hidden="true"></div>
 </header>
 
 <div class="wrap">
@@ -246,7 +316,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin
 <h1>Today</h1>
 <p class="line" id="dailyLine" style="margin:6px 0 0"></p>
 </div>
-<button class="dasha-chip" data-goto="chart">Shani × Guru now · <b>Budh in <span id="chipDays">–</span> days</b> →</button>
+<button class="dasha-chip" data-goto="chart"><svg class="chip-orbit" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.5 3" opacity=".65"/><circle cx="10" cy="2.5" r="2.2" fill="var(--gold)"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>Shani × Guru now · <b>Budh in <span id="chipDays">–</span> days</b> →</button>
 </div>
 
 <div class="stats">
@@ -416,6 +486,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin
 <text x="28" y="204">Kitchen</text><text class="sub" x="28" y="224">cooking for people I love</text>
 <text x="228" y="204">Bedroom</text><text class="sub" x="228" y="224">rest that actually restores</text>
 <text x="398" y="304">Guest / family room</text><text class="sub" x="398" y="324">room for people to stay</text>
+<g aria-hidden="true"><circle class="sun-rays" cx="592" cy="42" r="17" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="2.5 6" opacity=".8"/><circle class="sun-core" cx="592" cy="42" r="8.5" fill="var(--gold)" opacity=".85"/></g>
 </svg>
 <div id="floorDetail" aria-live="polite" style="margin-top:12px"></div>
 </div>
@@ -593,6 +664,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin
 <text class="sign" x="362" y="104" text-anchor="middle">4 · Cancer</text>
 <text class="graha" x="348" y="142" text-anchor="middle">Chandra</text>
 <text class="sign" x="300" y="42" text-anchor="middle">5 · Leo</text>
+<g class="orbit" aria-hidden="true"><circle cx="200" cy="200" r="190" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="2 7" opacity=".55"/><circle cx="200" cy="10" r="4" fill="var(--gold)"/></g>
 </svg>
 <div>
 <div class="card" id="chartDetail" aria-live="polite" style="margin:0"></div>
@@ -795,6 +867,12 @@ function switchTab(name,fresh){
   });
   document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id==="tab-"+name)});
   if(name==="chart") renderChartTiming();
+  if(name==="career") renderCareerBars();
+  if(name==="plan"){
+    var t=document.getElementById("yearTravelled");
+    if(t){ var len=t.getTotalLength(); t.style.strokeDashoffset=len;
+      requestAnimationFrame(function(){ renderYear(+document.getElementById("yearRange").value); }); }
+  }
   var y=fresh?0:(scrollPos[name]||0);
   window.scrollTo(0,y);
 }
@@ -882,6 +960,7 @@ document.getElementById("tab-today").addEventListener("change",function(e){
     d.push[t.dataset.push]=t.checked;
     t.closest(".check").classList.toggle("done",t.checked);
     document.getElementById("pushStatus").textContent=pushStatusText(d);
+    if(PUSH_ITEMS.every(function(p){return d.push[p[0]]})) celebrate(t);
     save();
   }
   if(t.dataset.habit){
@@ -911,6 +990,8 @@ var YEAR_D="M52,88 C104,88 106,42 158,42 C210,42 214,82 266,82 C318,82 322,38 37
 (function buildYearPath(){
   var years=Object.keys(YEARS);
   var html='<path class="track" d="'+YEAR_D+'"></path><path class="travelled" id="yearTravelled" d="'+YEAR_D+'"></path>';
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    html+='<circle class="traveller" r="4.5" aria-hidden="true"><animateMotion dur="10s" repeatCount="indefinite" path="'+YEAR_D+'"/></circle>';
   years.forEach(function(y,i){
     html+='<circle class="node" data-yearnode="'+y+'" cx="'+YEAR_PTS[i][0]+'" cy="'+YEAR_PTS[i][1]+'" r="9"><title>'+y+'</title></circle>'
       +'<text data-yearlabel="'+y+'" x="'+YEAR_PTS[i][0]+'" y="'+(YEAR_PTS[i][1]+(i%2? -18:26))+'" text-anchor="middle">'+y+'</text>';
@@ -943,6 +1024,7 @@ document.addEventListener("click",function(e){
   var head=e.target.closest("[data-blocktoggle]"); if(!head) return;
   var block=head.closest(".block"); if(!block) return;
   var open=block.classList.toggle("open");
+  block.style.transform=""; block.classList.remove("tilting");
   head.setAttribute("aria-expanded",open?"true":"false");
 });
 document.getElementById("yearRange").addEventListener("input",function(){ renderYear(+this.value); });
@@ -1091,6 +1173,7 @@ var DASHA={
 function renderDasha(key){
   var d=DASHA[key]; if(!d) return;
   document.getElementById("dashaDetail").innerHTML='<h3>'+esc(d.title)+'</h3><p class="muted" style="margin:0">'+esc(d.body)+'</p>';
+  popDetail(document.getElementById("dashaDetail"));
   document.querySelectorAll("[data-dasha]").forEach(function(b){b.classList.toggle("on",b.dataset.dasha===key)});
 }
 document.getElementById("tab-chart").addEventListener("click",function(e){
@@ -1108,7 +1191,9 @@ function renderChartTiming(){
   var gp=pctBetween(guruStart,budhStart,now), sp=pctBetween(shaniStart,budhStart,now);
   document.getElementById("guruPct").textContent=Math.round(gp)+"%";
   document.getElementById("shaniPct").textContent=Math.round(sp)+"%";
-  document.getElementById("guruBar").style.width=gp+"%";
+  var gb=document.getElementById("guruBar");
+  gb.style.width="0%";
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ gb.style.width=gp+"%"; }); });
 }
 var HOUSES={
  1:["1st house · Virgo · Lagna + Ketu","Self, body, how you meet the world. Virgo rising: precise, analytical, service-minded. Ketu here adds detachment and a need for space — you confirmed this rings true. Focus: simplicity, health routines, editing your life down to what's true."],
@@ -1127,6 +1212,7 @@ var HOUSES={
 function renderHouse(n){
   var h=HOUSES[n]; if(!h) return;
   document.getElementById("chartDetail").innerHTML='<h3>'+esc(h[0])+'</h3><p class="muted" style="margin:0">'+esc(h[1])+'</p>';
+  popDetail(document.getElementById("chartDetail"));
   document.querySelectorAll("#kundli polygon").forEach(function(p){p.classList.toggle("on",+p.dataset.house===+n)});
 }
 document.getElementById("kundli").addEventListener("click",function(e){
@@ -1140,8 +1226,11 @@ function renderCareerBars(){
   CAREER.forEach(function(c){ var t=state.careerTrack[c[0]]||c[1]; if(counts[t]!==undefined) counts[t]++; });
   document.getElementById("careerBars").innerHTML=TRACKS.map(function(o){
     var pct=Math.round(counts[o]/CAREER.length*100);
-    return '<div class="trackbar"><b>'+esc(o.replace(" — later","").replace(" — decide 2028"," · 2028"))+'</b><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+counts[o]+'</span></div>';
+    return '<div class="trackbar"><b>'+esc(o.replace(" — later","").replace(" — decide 2028"," · 2028"))+'</b><div class="bar"><i style="width:0" data-w="'+pct+'"></i></div><span>'+counts[o]+'</span></div>';
   }).join("");
+  requestAnimationFrame(function(){
+    document.querySelectorAll("#careerBars .bar i").forEach(function(el){ el.style.width=el.dataset.w+"%"; });
+  });
 }
 function renderCareer(){
   renderCareerBars();
@@ -1233,6 +1322,7 @@ document.getElementById("addEarning").addEventListener("click",function(){
   document.getElementById("earnAmount").value="";
   document.getElementById("earnSource").value="";
   save(); renderEarnings(); syncMoneyGoal();
+  celebrate(document.getElementById("addEarning"));
 });
 document.getElementById("earningList").addEventListener("click",function(e){
   var id=e.target.dataset.delearning; if(!id) return;
@@ -1333,6 +1423,7 @@ function renderFloor(room){
     +(ideas.length
       ? ideas.map(function(x){return '<p style="margin:4px 0"><strong>'+esc(x.title)+'</strong>'+(x.note?' <span class="muted">— '+esc(x.note)+'</span>':"")+'</p>'}).join("")
       : '<p class="muted" style="margin:0">No ideas saved for this room yet. The idea board below is already set to it — add the first one.</p>');
+  popDetail(document.getElementById("floorDetail"));
   var sel=document.getElementById("ideaRoom");
   if(sel && Array.prototype.some.call(sel.options,function(o){return o.value===selectedRoom})) sel.value=selectedRoom;
 }
@@ -1512,6 +1603,55 @@ function renderAll(){
   renderJoys(); renderHome(); renderFloor(selectedRoom); renderStats();
   if(state.savedAt) document.getElementById("lastSaved").textContent="Last saved: "+new Date(state.savedAt).toLocaleString();
 }
+
+/* ---- final touchups: scroll progress, 3D tilt, small celebrations ---- */
+function popDetail(el){ if(!el) return; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+function celebrate(el){
+  if(!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !el.animate) return;
+  var r=el.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  var colors=["#B07D10","#C05B3C","#4A4E9E","#1F7A6D"];
+  for(var i=0;i<16;i++){
+    var s=document.createElement("span"); s.className="spark";
+    s.style.background=colors[i%colors.length]; s.style.left=cx+"px"; s.style.top=cy+"px";
+    document.body.appendChild(s);
+    var a=Math.random()*Math.PI*2, d=38+Math.random()*58;
+    var anim=s.animate([
+      {transform:"translate(-50%,-50%) scale(1)",opacity:1},
+      {transform:"translate("+(Math.cos(a)*d-3)+"px,"+(Math.sin(a)*d-14)+"px) scale(0)",opacity:0}
+    ],{duration:650+Math.random()*350,easing:"cubic-bezier(.17,.67,.35,1)"});
+    anim.onfinish=(function(node){return function(){node.remove()}})(s);
+  }
+}
+(function(){
+  var bar=document.getElementById("scrollProgress");
+  function upd(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.transform="scaleX("+(max>0?Math.min(1,window.scrollY/max):0)+")";
+  }
+  window.addEventListener("scroll",upd,{passive:true});
+  window.addEventListener("resize",upd);
+  upd();
+  if(!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var current=null, ticking=false, lastEvent=null;
+  function reset(){ if(current){ current.style.transform=""; current.classList.remove("tilting"); current=null; } }
+  document.addEventListener("pointermove",function(e){
+    lastEvent=e; if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      var block=(lastEvent.target.closest)?lastEvent.target.closest(".block:not(.open)"):null;
+      if(block!==current){ reset(); current=block; }
+      if(!current) return;
+      var r=current.getBoundingClientRect();
+      var px=(lastEvent.clientX-r.left)/r.width-.5, py=(lastEvent.clientY-r.top)/r.height-.5;
+      current.classList.add("tilting");
+      current.style.transform="perspective(900px) rotateY("+(px*4).toFixed(2)+"deg) rotateX("+(-py*4).toFixed(2)+"deg) translateY(-2px)";
+    });
+  },{passive:true});
+  document.addEventListener("pointerleave",reset);
+  window.addEventListener("scroll",reset,{passive:true});
+})();
+
 renderDasha("guru");
 renderHouse(1);
 renderAll();
