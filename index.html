@@ -98,7 +98,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <button data-tab="career">Career Map</button>
 <button data-tab="money">Money</button>
 <button data-tab="home">My Home</button>
-<button data-tab="khushiyaan">Khushiyaan</button>
+<button data-tab="khushiyaan">Little Joys</button>
 <button data-tab="abroad">Study Abroad</button>
 <button data-tab="backup">Backup</button>
 </nav>
@@ -336,7 +336,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 
 <!-- KHUSHIYAAN -->
 <section class="tab" id="tab-khushiyaan">
-<h2>Choti choti khushiyaan</h2>
+<h2>Little joys, kept close</h2>
 <p class="muted">The small wins and good days, kept where future-you can find them — money earned, a trip taken, a friend's wedding, exams cleared, an ordinary evening that felt like something.</p>
 
 <div class="card">
@@ -355,7 +355,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 </div>
 
 <div class="card">
-<h3>Add a khushi</h3>
+<h3>Add a moment</h3>
 <div class="row">
 <div><label for="joyDate">Date</label><input type="date" id="joyDate"></div>
 <div><label for="joyCategory">Kind of joy</label>
@@ -371,7 +371,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
 <input type="text" id="joyTitle" placeholder="e.g. Weekend trip with friends">
 <label for="joyNote">A line to remember it by <span class="muted">(optional)</span></label>
 <textarea id="joyNote" placeholder="Who was there, how it felt, the detail you don't want to forget…"></textarea>
-<p style="margin-top:14px"><button class="btn" id="addJoy">Save this khushi</button></p>
+<p style="margin-top:14px"><button class="btn" id="addJoy">Save this moment</button></p>
 <p class="form-msg" id="joyMsg" aria-live="polite"></p>
 </div>
 
@@ -808,8 +808,8 @@ function renderKhushiyaan(){
       +'<div class="entry-main"><span class="pill '+(JOY_PILL[j.category]||"a")+'">'+esc(j.category||"Other")+'</span>'
       +'<div style="margin-top:5px"><strong>'+esc(j.title)+'</strong></div>'
       +(j.note?'<div class="muted">'+esc(j.note)+'</div>':"")
-      +'</div><button class="del" data-deljoy="'+esc(j.id)+'" aria-label="Delete this khushi">×</button></div>';
-  }).join(""):'<p class="empty">No khushiyaan saved yet. The next good day — big or choti si — goes here.</p>';
+      +'</div><button class="del" data-deljoy="'+esc(j.id)+'" aria-label="Delete this moment">×</button></div>';
+  }).join(""):'<p class="empty">No little joys saved yet. The next good day — big or small — goes here.</p>';
 }
 document.getElementById("addEarning").addEventListener("click",function(){
   var amount=parseFloat(document.getElementById("earnAmount").value);
@@ -824,7 +824,7 @@ document.getElementById("addEarning").addEventListener("click",function(){
 document.getElementById("addJoy").addEventListener("click",function(){
   var title=document.getElementById("joyTitle").value.trim();
   var msg=document.getElementById("joyMsg");
-  if(!title){ msg.textContent="Give this khushi a line — what happened?"; document.getElementById("joyTitle").focus(); return; }
+  if(!title){ msg.textContent="Give this moment a line — what happened?"; document.getElementById("joyTitle").focus(); return; }
   msg.textContent="";
   state.joys.push({id:uid(),date:document.getElementById("joyDate").value||todayStr(),category:document.getElementById("joyCategory").value,title:title,note:document.getElementById("joyNote").value.trim(),created:Date.now()});
   document.getElementById("joyTitle").value="";
