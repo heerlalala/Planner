@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="2027 Planner">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121110'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='50' cy='24' r='7' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFF3E2'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23C7512F' stroke-width='4'/%3E%3Ccircle cx='50' cy='24' r='7' fill='%23D9A441'/%3E%3C/svg%3E">
 <title>My 2027 Planner — Heer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FAFAF7;--card:#FFFFFF;--ink:#161513;--muted:#76726A;--line:#E3E0D8;--soft:#F1EFE9;--accent:#9A3B26;--on-accent:#FFFFFF;--gold:#A97B1F;--red:#A63A2A;--radius:24px}
-@media(prefers-color-scheme:dark){:root{--bg:#121110;--card:#1B1A18;--ink:#F2EFE9;--muted:#A39C90;--line:#322F2B;--soft:#242220;--accent:#E08A6D;--on-accent:#1B100C;--gold:#D9B36A;--red:#E08A7A}}
+:root{color-scheme:light;--bg:#FFF8EE;--card:#FFFFFF;--ink:#2B2118;--muted:#7A6A5E;--line:#F0DFC8;--soft:#FFF1DC;--accent:#C7512F;--on-accent:#FFFFFF;--gold:#C98A1B;--red:#B23A2E;--pink:#C46A8A;--sage:#5F8F5A;--sky:#4E7FA8;--lilac:#8B6BB8;--teal:#3E8C86;--radius:24px}
+/* Heer 23 Dec: too dark — planner stays light and colourful in both phone modes */
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
@@ -362,6 +362,37 @@ section.tab.on>*{animation:none}
 .vision-add{border:1px dashed var(--line);background:none;color:var(--muted);cursor:pointer;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;padding:16px}
 .vision-add .plus{font-family:"Newsreader",Georgia,serif;font-size:34px;line-height:1;color:var(--accent)}
 .vision-tile.photo{position:relative}
+
+/* --- light + colours (23 Dec 2026, Heer: "add colours to it its too dark") --- */
+body{background:radial-gradient(520px 340px at 8% -60px,#FFE3C2 0,transparent 65%),radial-gradient(480px 320px at 105% 6%,#FBDCE8 0,transparent 65%),radial-gradient(560px 380px at -10% 42%,#DDF0DC 0,transparent 65%),radial-gradient(520px 360px at 110% 68%,#DDEBF7 0,transparent 65%),radial-gradient(480px 320px at 20% 108%,#EDE4F7 0,transparent 65%),var(--bg);background-attachment:fixed}
+h1 em,h2 em{background:linear-gradient(92deg,var(--accent),var(--pink) 55%,var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{color:var(--accent)}
+.card,details,.block,.dasha-card{box-shadow:0 8px 26px rgba(199,120,60,.10)}
+.card.strong{border-color:#F3C6A5;background:linear-gradient(135deg,#FFF7EA,#FDEEF3)}
+.phase{border-top:2px solid #F3C6A5}
+.pill{background:#FFF3E2;border-color:#F0D9B8;color:#8A5A2B}
+.pill.a{background:#FDE8DD;border-color:#EFA37E;color:var(--accent)}
+.bar{background:#F7E8D2}.bar i{background:linear-gradient(90deg,var(--gold),var(--accent),var(--pink))}
+.btn{background:linear-gradient(92deg,var(--accent),var(--pink));border-color:transparent;box-shadow:0 6px 18px rgba(199,81,47,.28)}
+.btn.ghost{background:#fff;box-shadow:none}
+input[type=text],input[type=number],input[type=date],textarea,select{background:#FFFDF8}
+.check input{accent-color:var(--pink)}
+#tabs{background:rgba(255,248,238,.92);border-top:1px solid #F0DFC8}
+#tabs button.on .nav-pill{background:linear-gradient(92deg,var(--accent),var(--pink));color:#fff}
+#tabs button:nth-child(2).on .nav-pill{background:linear-gradient(92deg,var(--lilac),var(--sky))}
+#tabs button:nth-child(3).on .nav-pill{background:linear-gradient(92deg,var(--gold),#E08A3C)}
+#tabs button:nth-child(4).on .nav-pill{background:linear-gradient(92deg,var(--sage),var(--teal))}
+#tabs button:nth-child(5).on .nav-pill{background:linear-gradient(92deg,var(--sky),var(--teal))}
+#tabs button:nth-child(6).on .nav-pill{background:linear-gradient(92deg,var(--pink),var(--lilac))}
+.subnav{background:rgba(255,248,238,.92)}
+.subnav button.on,.month-pills button.on,.goal-filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.energy button.on{background:linear-gradient(92deg,var(--gold),var(--accent));border-color:transparent;color:#fff}
+.elements span{background:#FFF3E2;border:1px solid #F0D9B8}
+.elements span:nth-child(2n){background:#FDEEF3;border-color:#F3CBD9}
+.elements span:nth-child(3n){background:#E7F2E4;border-color:#CBE0C6}
+.elements span:nth-child(4n){background:#E4EEF7;border-color:#C6DCEC}
+.vision-tile.text{color:var(--ink)}
+#scrollProgress{background:linear-gradient(90deg,var(--gold),var(--accent),var(--pink),var(--lilac))}
 </style>
 </head>
 <body>
@@ -860,7 +891,7 @@ function defaultHome(){return {
 function seed(){return {
  goals:[
   {id:uid(),title:"Earn my first money",area:"Money",target:"By Feb 2027",progress:0,notes:"Internship stipend or a first freelance client — ideally around my 21st birthday, 10 Feb 2027. Small and real beats big and someday."},
-  {id:uid(),title:"Land a technical internship",area:"Career",target:"Jan–Jun 2027 · Mumbai / remote",progress:10,notes:"Free full-time until July 2027. 5 fitting applications a day, quality over padding."},
+  {id:uid(),title:"Build an application rhythm I can keep",area:"Career",target:"Jan–Jun 2027 · Mumbai / remote",progress:10,notes:"Quality over padding — only roles that genuinely fit, >₹8k/month. 22 Dec: 5/5 done (Qubixo, CortX Digital, InstaWeb Labs Mumbai, EvoNexis, AKS Tech). Ladli Foundation shortlisted (assignment due 23 Dec); InstaWeb AI video assessment due 23 Dec 12:09pm."},
   {id:uid(),title:"Build one product completely",area:"Creative Work",target:"2027 · selling later",progress:20,notes:"Aura, Trip Planner or Meterline — finished properly: real users, polish, demo, clean README. Selling gets its season after complete exists."},
   {id:uid(),title:"Go deeper in full-stack development",area:"Learning",target:"React / Next.js + TypeScript",progress:15,notes:"The stack clients and startups actually pay for. One real app end-to-end: auth, database, deployment."},
   {id:uid(),title:"Start 3rd year at NMIMS strong",area:"Learning",target:"July 2027",progress:0,notes:"Grades from 3rd year onward gate the exchange, the top-university masters, and placements. Systems over pressure."},
@@ -894,7 +925,10 @@ function seed(){return {
   ["2032 · House & beyond","Design my own home, room by room","Workspace and poetry corner first, then the rest — designed by me, not just bought. Ideas collected since 2027 in the Life block.","2031–32"],
   ["2032 · House & beyond","The convertible","After the house fund is secure: the joy purchase, guilt-free.","2032+"]
  ].map(function(m){return{id:uid(),phase:m[0],title:m[1],detail:m[2],target:m[3],done:false}}),
- days:{}, months:{},
+ days:{
+  "2026-12-22":{top:[{t:"",d:false},{t:"",d:false},{t:"",d:false}],habits:{"Apply / follow up on internships":true},done:"",learned:"",grateful:"",energy:0,push:{headlines:false,knowledge:false,task:false,question:false,note:"Jarvis spec task — not done. Question unanswered."}},
+  "2026-12-23":{top:[{t:"InstaWeb Labs: 10-min AI video assessment by 12:09pm (one attempt, camera/mic check first)",d:false},{t:"Ladli Foundation: open Internshala assignment brief and submit (due 23 Dec)",d:false},{t:"",d:false}],habits:{},done:"",learned:"",grateful:"",energy:0,push:{headlines:false,knowledge:false,task:false,question:false,note:""}}
+ }, months:{},
  funds:[
   {id:uid(),name:"First earnings",target:25000,saved:0,label:"By Feb 2027"},
   {id:uid(),name:"Comfort cushion",target:200000,saved:0,label:"Emergency fund"},
@@ -902,7 +936,7 @@ function seed(){return {
   {id:uid(),name:"House fund",target:3000000,saved:0,label:"By 2032 · deposit goal"},
   {id:uid(),name:"Convertible fund",target:2500000,saved:0,label:"After house is on track"}
  ],
- moneyDone:{}, abroadDone:{}, experiments:{}, careerTrack:{}, earnings:[], joys:[], photos:[], home:defaultHome(), homeGoalAdded:true, savedAt:null
+ moneyDone:{}, abroadDone:{}, experiments:{}, careerTrack:{}, earnings:[], joys:[], photos:[], home:defaultHome(), homeGoalAdded:true, nightlyUpdates:{"2026-12-22":true}, savedAt:null
 }}
 
 var MONTHS=[["2027-01","January","Internship applications in full swing"],["2027-02","February","Turn 21 · first money · interviews"],["2027-03","March","Deepen skills while interning / applying"],["2027-04","April","Build and ship something public"],["2027-05","May","Grow at work, protect health"],["2027-06","June","Wrap up the internship semester well"],["2027-07","July","3rd year at NMIMS begins"],["2027-08","August","Settle into college rhythm"],["2027-09","September","Learn deeply, join things that matter"],["2027-10","October","Projects + people"],["2027-11","November","Finish the semester strong"],["2027-12","December","Reflect, rest, plan 2028"]];
@@ -968,6 +1002,51 @@ function ensureHome(){
   }
 }
 ensureHome();
+
+/* Nightly update, 22 Dec 2026 — applied once to saved planner data,
+   matching the private planner. The flag means later edits by Heer
+   are never overwritten by this update on reload. */
+function applyNightly20261222(){
+  if(!state.nightlyUpdates || typeof state.nightlyUpdates!=="object") state.nightlyUpdates={};
+  if(state.nightlyUpdates["2026-12-22"]) return;
+  if(!state.days || typeof state.days!=="object") state.days={};
+  function ensureDay(date){
+    if(!state.days[date]) state.days[date]={top:[{t:"",d:false},{t:"",d:false},{t:"",d:false}],habits:{},done:"",learned:"",grateful:"",energy:0};
+    var d=state.days[date];
+    if(!Array.isArray(d.top)) d.top=[{t:"",d:false},{t:"",d:false},{t:"",d:false}];
+    if(!d.habits || typeof d.habits!=="object") d.habits={};
+    if(!d.push || typeof d.push!=="object") d.push={headlines:false,knowledge:false,task:false,question:false,note:""};
+    if(typeof d.push.note!=="string") d.push.note="";
+    return d;
+  }
+  var goal=state.goals.find(function(g){return g.title==="Build an application rhythm I can keep"})
+        || state.goals.find(function(g){return g.title==="Land a technical internship"});
+  if(!goal){
+    goal={id:uid(),title:"Build an application rhythm I can keep",area:"Career",target:"Jan–Jun 2027 · Mumbai / remote",progress:10,notes:""};
+    state.goals.push(goal);
+  }
+  goal.title="Build an application rhythm I can keep";
+  goal.progress=10;
+  goal.notes="Quality over padding — only roles that genuinely fit, >₹8k/month. 22 Dec: 5/5 done (Qubixo, CortX Digital, InstaWeb Labs Mumbai, EvoNexis, AKS Tech). Ladli Foundation shortlisted (assignment due 23 Dec); InstaWeb AI video assessment due 23 Dec 12:09pm.";
+  var d22=ensureDay("2026-12-22");
+  d22.habits["Apply / follow up on internships"]=true;
+  d22.push.task=false;
+  d22.push.question=false;
+  if(d22.push.note.indexOf("Jarvis")<0)
+    d22.push.note=d22.push.note ? d22.push.note+" · Jarvis spec task — not done. Question unanswered."
+                                : "Jarvis spec task — not done. Question unanswered.";
+  var tasks=[
+    "InstaWeb Labs: 10-min AI video assessment by 12:09pm (one attempt, camera/mic check first)",
+    "Ladli Foundation: open Internshala assignment brief and submit (due 23 Dec)"
+  ];
+  var d23=ensureDay("2026-12-23");
+  var existing=d23.top.filter(function(x){return x && x.t && tasks.indexOf(x.t)<0});
+  d23.top=tasks.map(function(t){return{t:t,d:false}}).concat(existing);
+  while(d23.top.length<3) d23.top.push({t:"",d:false});
+  state.nightlyUpdates["2026-12-22"]=true;
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+applyNightly20261222();
 
 var saveTimer=null;
 function save(){
@@ -1834,6 +1913,7 @@ importFile.addEventListener("change",function(){
       if(!Array.isArray(state.joys)) state.joys=[];
       ensurePhotos();
       ensureHome();
+      applyNightly20261222();
       save(); renderAll();
       document.getElementById("importMsg").textContent="Backup imported. Welcome back, Heer.";
     }catch(err){
