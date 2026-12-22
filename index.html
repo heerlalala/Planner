@@ -73,6 +73,24 @@ summary .pill{margin-left:6px;vertical-align:1px}
 .empty{color:var(--muted);padding:10px 0 2px}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:40px;padding-top:16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 /* today */
+/* daily pie */
+.pie-card{background:linear-gradient(135deg,#FFF7F0,#FDF0F5 55%,#EEF6FF);border-color:#F3D9E4}
+.pie-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+.pie-nav button{border:1px solid #EAD9E8;background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;min-height:40px}
+.pie-nav button.on{background:linear-gradient(120deg,#F6C6D9,#D9C6F2);border-color:transparent}
+.pie-nav input[type=date]{width:auto;flex:1;min-width:150px;background:#fff}
+.pie-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.pie{width:168px;height:168px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;box-shadow:0 10px 28px rgba(196,106,138,.18);transition:background .4s ease}
+.pie-hole{width:104px;height:104px;border-radius:50%;background:#FFFDF9;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 1px #F3E2D8}
+.pie-hole b{font-family:"Newsreader",Georgia,serif;font-size:34px;line-height:1;display:block}
+.pie-hole span{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.pie-legend{flex:1;min-width:190px;display:grid;gap:9px}
+.pie-legend div{display:flex;align-items:center;gap:9px;font-size:14.5px}
+.pie-legend i{width:13px;height:13px;border-radius:4px;flex:0 0 auto}
+.pie-legend b{margin-left:auto}
+.pie-date{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:18px}
+@media(max-width:520px){.pie-wrap{justify-content:center}.pie-legend{min-width:240px}}
+
 .today-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .dasha-chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;min-height:40px;text-align:left}
 .dasha-chip b{color:var(--gold)}
@@ -485,6 +503,23 @@ input[type=text],input[type=number],input[type=date],textarea,select{background:
 <section class="tab" id="tab-today">
 <header class="page-hero"><h1>Today, <em>gently</em></h1><p>Everyday tracker · three things. that's enough.</p></header>
 <p class="line" id="dailyLine" style="margin:2px 0 14px"></p>
+
+<div class="card pie-card" id="pieCard">
+<div class="row"><h2 style="flex:1;font-size:21px">Your day, in a <em>pie</em></h2><span class="pill shrink">everyday progress</span></div>
+<p class="muted">Tick tasks, habits and the daily push below — the pie fills as you go. Pick yesterday, today, or any date.</p>
+<div class="pie-nav">
+<button type="button" data-pieday="-1">‹ Yesterday</button>
+<button type="button" data-pietoday>Today</button>
+<button type="button" data-pieday="1">Tomorrow ›</button>
+<input type="date" id="pieDate" aria-label="Pick any date for the pie chart">
+</div>
+<p class="pie-date" id="pieDateLabel"></p>
+<div class="pie-wrap">
+<div class="pie" id="dayPie" role="img" aria-label="Daily completion pie chart"><div class="pie-hole"><div><b id="piePct">0%</b><span>done</span></div></div></div>
+<div class="pie-legend" id="pieLegend"></div>
+</div>
+<p class="small" id="pieNote" style="margin:12px 0 0"></p>
+</div>
 <div class="card strong">
 <div class="row"><h2 style="flex:1;font-size:21px">The daily push</h2><span class="pill a shrink">~9:30am</span></div>
 <p class="muted">News, knowledge, intelligence — a little every day, compounding. <span id="pushStatus"></span></p>
@@ -1185,6 +1220,42 @@ function pushStatusText(d){
   var n=PUSH_ITEMS.filter(function(p){return d.push[p[0]]}).length;
   return n===PUSH_ITEMS.length ? "All four done today — that's a compounding day." : n+" of 4 done today.";
 }
+
+function shiftDateStr(base,delta){var p=base.split("-").map(Number);var d=new Date(p[0],p[1]-1,p[2]+delta);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function renderPie(){
+  var d=day();
+  var tops=(d.top||[]).filter(function(x){return x&&x.t&&x.t.trim()});
+  var parts=[
+    ["Top tasks",tops.filter(function(x){return x.d}).length,tops.length,"#F2A7C3"],
+    ["Habits",HABITS.filter(function(h){return d.habits&&d.habits[h[0]]}).length,HABITS.length,"#9FD8C0"],
+    ["Daily push",PUSH_ITEMS.filter(function(p){return d.push&&d.push[p[0]]}).length,PUSH_ITEMS.length,"#A9C7F2"]
+  ];
+  var done=parts.reduce(function(a,p){return a+p[1]},0), total=parts.reduce(function(a,p){return a+p[2]},0);
+  var pct=total?Math.round(done/total*100):0, acc=0, stops=[];
+  parts.forEach(function(p){var share=total?p[1]/total*360:0; if(share>0){stops.push(p[3]+" "+acc+"deg "+(acc+share)+"deg");acc+=share;}});
+  if(acc<360) stops.push("#F1E4DC "+acc+"deg 360deg");
+  var pie=document.getElementById("dayPie"); if(!pie) return;
+  pie.style.background="conic-gradient("+stops.join(",")+")";
+  pie.setAttribute("aria-label","Daily completion "+pct+" percent, "+done+" of "+total+" done");
+  document.getElementById("piePct").textContent=pct+"%";
+  document.getElementById("pieLegend").innerHTML=parts.map(function(p){
+    return '<div><i style="background:'+p[3]+'"></i><span>'+p[0]+'</span><b>'+p[1]+' / '+p[2]+'</b></div>';
+  }).join("")+'<div><i style="background:#F1E4DC"></i><span>Still to go</span><b>'+(total-done)+' / '+total+'</b></div>';
+  var label=new Date(curDate+"T12:00:00").toLocaleDateString([], {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  var rel=curDate===todayStr()?"Today · ":curDate===shiftDateStr(todayStr(),-1)?"Yesterday · ":curDate===shiftDateStr(todayStr(),1)?"Tomorrow · ":"";
+  document.getElementById("pieDateLabel").textContent=rel+label;
+  document.getElementById("pieDate").value=curDate;
+  document.getElementById("pieNote").textContent=!tops.length?"Add your top tasks below and they will join the pie.":pct===100?"All done for this day, Heer. Full pie.":done+" of "+total+" done — small and finished beats big and someday.";
+  document.querySelectorAll("[data-pietoday]").forEach(function(b){b.classList.toggle("on",curDate===todayStr())});
+}
+document.getElementById("pieCard").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.pieday!==undefined) curDate=shiftDateStr(curDate,+b.dataset.pieday);
+  else if(b.hasAttribute("data-pietoday")) curDate=todayStr();
+  else return;
+  dateInput.value=curDate; renderDay();
+});
+document.getElementById("pieDate").addEventListener("change",function(){if(this.value){curDate=this.value;dateInput.value=curDate;renderDay();}});
 function renderDay(){
   var d=day();
   document.getElementById("dailyPush").innerHTML=PUSH_ITEMS.map(function(p){
@@ -1210,6 +1281,7 @@ function renderDay(){
   document.getElementById("ckEnergy").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(function(n){
     return '<button type="button" data-energy="'+n+'" class="'+(d.energy===n?"on":"")+'">'+n+'</button>';
   }).join("");
+  renderPie();
   renderStats();
 }
 /* taps update in place — no re-render, no lost place, no lost focus */
@@ -1221,7 +1293,7 @@ document.getElementById("tab-today").addEventListener("input",function(e){
   else if(t.id==="ckGrateful") d.grateful=t.value;
   else if(t.id==="pushNote") d.push.note=t.value;
   else return;
-  saveSoon();
+  saveSoon(); renderPie();
 });
 document.getElementById("tab-today").addEventListener("change",function(e){
   var d=day(), t=e.target;
@@ -1229,19 +1301,19 @@ document.getElementById("tab-today").addEventListener("change",function(e){
     d.top[+t.dataset.topdone].d=t.checked;
     var input=t.parentNode.querySelector("input[type=text]");
     if(input) input.classList.toggle("done",t.checked);
-    save();
+    save(); renderPie(); renderStats();
   }
   if(t.dataset.push){
     d.push[t.dataset.push]=t.checked;
     t.closest(".check").classList.toggle("done",t.checked);
     document.getElementById("pushStatus").textContent=pushStatusText(d);
     if(PUSH_ITEMS.every(function(p){return d.push[p[0]]})) celebrate(t);
-    save();
+    save(); renderPie(); renderStats();
   }
   if(t.dataset.habit){
     d.habits[t.dataset.habit]=t.checked;
     t.closest(".check").classList.toggle("done",t.checked);
-    save();
+    save(); renderPie(); renderStats();
   }
 });
 document.getElementById("ckEnergy").addEventListener("click",function(e){
