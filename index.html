@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="2027 Planner">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121110'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='50' cy='24' r='7' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFF3E2'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23C7512F' stroke-width='4'/%3E%3Ccircle cx='50' cy='24' r='7' fill='%23D9A441'/%3E%3C/svg%3E">
 <title>My 2027 Planner — Heer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FAFAF7;--card:#FFFFFF;--ink:#161513;--muted:#76726A;--line:#E3E0D8;--soft:#F1EFE9;--accent:#9A3B26;--on-accent:#FFFFFF;--gold:#A97B1F;--red:#A63A2A;--radius:24px}
-@media(prefers-color-scheme:dark){:root{--bg:#121110;--card:#1B1A18;--ink:#F2EFE9;--muted:#A39C90;--line:#322F2B;--soft:#242220;--accent:#E08A6D;--on-accent:#1B100C;--gold:#D9B36A;--red:#E08A7A}}
+:root{color-scheme:light;--bg:#FFF8EE;--card:#FFFFFF;--ink:#2B2118;--muted:#7A6A5E;--line:#F0DFC8;--soft:#FFF1DC;--accent:#C7512F;--on-accent:#FFFFFF;--gold:#C98A1B;--red:#B23A2E;--pink:#C46A8A;--sage:#5F8F5A;--sky:#4E7FA8;--lilac:#8B6BB8;--teal:#3E8C86;--radius:24px}
+/* Heer 23 Dec: too dark — planner stays light and colourful in both phone modes */
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
@@ -73,6 +73,24 @@ summary .pill{margin-left:6px;vertical-align:1px}
 .empty{color:var(--muted);padding:10px 0 2px}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:40px;padding-top:16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 /* today */
+/* daily pie */
+.pie-card{background:linear-gradient(135deg,#FFF7F0,#FDF0F5 55%,#EEF6FF);border-color:#F3D9E4}
+.pie-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+.pie-nav button{border:1px solid #EAD9E8;background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;min-height:40px}
+.pie-nav button.on{background:linear-gradient(120deg,#F6C6D9,#D9C6F2);border-color:transparent}
+.pie-nav input[type=date]{width:auto;flex:1;min-width:150px;background:#fff}
+.pie-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.pie{width:168px;height:168px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;box-shadow:0 10px 28px rgba(196,106,138,.18);transition:background .4s ease}
+.pie-hole{width:104px;height:104px;border-radius:50%;background:#FFFDF9;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 1px #F3E2D8}
+.pie-hole b{font-family:"Newsreader",Georgia,serif;font-size:34px;line-height:1;display:block}
+.pie-hole span{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.pie-legend{flex:1;min-width:190px;display:grid;gap:9px}
+.pie-legend div{display:flex;align-items:center;gap:9px;font-size:14.5px}
+.pie-legend i{width:13px;height:13px;border-radius:4px;flex:0 0 auto}
+.pie-legend b{margin-left:auto}
+.pie-date{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:18px}
+@media(max-width:520px){.pie-wrap{justify-content:center}.pie-legend{min-width:240px}}
+
 .today-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .dasha-chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;min-height:40px;text-align:left}
 .dasha-chip b{color:var(--gold)}
@@ -362,6 +380,72 @@ section.tab.on>*{animation:none}
 .vision-add{border:1px dashed var(--line);background:none;color:var(--muted);cursor:pointer;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;padding:16px}
 .vision-add .plus{font-family:"Newsreader",Georgia,serif;font-size:34px;line-height:1;color:var(--accent)}
 .vision-tile.photo{position:relative}
+
+/* --- light + colours (23 Dec 2026, Heer: "add colours to it its too dark") --- */
+body{background:radial-gradient(520px 340px at 8% -60px,#FFE3C2 0,transparent 65%),radial-gradient(480px 320px at 105% 6%,#FBDCE8 0,transparent 65%),radial-gradient(560px 380px at -10% 42%,#DDF0DC 0,transparent 65%),radial-gradient(520px 360px at 110% 68%,#DDEBF7 0,transparent 65%),radial-gradient(480px 320px at 20% 108%,#EDE4F7 0,transparent 65%),var(--bg);background-attachment:fixed}
+h1 em,h2 em{background:linear-gradient(92deg,var(--accent),var(--pink) 55%,var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{color:var(--accent)}
+.card,details,.block,.dasha-card{box-shadow:0 8px 26px rgba(199,120,60,.10)}
+.card.strong{border-color:#F3C6A5;background:linear-gradient(135deg,#FFF7EA,#FDEEF3)}
+.phase{border-top:2px solid #F3C6A5}
+.pill{background:#FFF3E2;border-color:#F0D9B8;color:#8A5A2B}
+.pill.a{background:#FDE8DD;border-color:#EFA37E;color:var(--accent)}
+.bar{background:#F7E8D2}.bar i{background:linear-gradient(90deg,var(--gold),var(--accent),var(--pink))}
+.btn{background:linear-gradient(92deg,var(--accent),var(--pink));border-color:transparent;box-shadow:0 6px 18px rgba(199,81,47,.28)}
+.btn.ghost{background:#fff;box-shadow:none}
+input[type=text],input[type=number],input[type=date],textarea,select{background:#FFFDF8}
+.check input{accent-color:var(--pink)}
+#tabs{background:rgba(255,248,238,.92);border-top:1px solid #F0DFC8}
+#tabs button.on .nav-pill{background:linear-gradient(92deg,var(--accent),var(--pink));color:#fff}
+#tabs button:nth-child(2).on .nav-pill{background:linear-gradient(92deg,var(--lilac),var(--sky))}
+#tabs button:nth-child(3).on .nav-pill{background:linear-gradient(92deg,var(--gold),#E08A3C)}
+#tabs button:nth-child(4).on .nav-pill{background:linear-gradient(92deg,var(--sage),var(--teal))}
+#tabs button:nth-child(5).on .nav-pill{background:linear-gradient(92deg,var(--sky),var(--teal))}
+#tabs button:nth-child(6).on .nav-pill{background:linear-gradient(92deg,var(--pink),var(--lilac))}
+.subnav{background:rgba(255,248,238,.92)}
+.subnav button.on,.month-pills button.on,.goal-filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.energy button.on{background:linear-gradient(92deg,var(--gold),var(--accent));border-color:transparent;color:#fff}
+.elements span{background:#FFF3E2;border:1px solid #F0D9B8}
+.elements span:nth-child(2n){background:#FDEEF3;border-color:#F3CBD9}
+.elements span:nth-child(3n){background:#E7F2E4;border-color:#CBE0C6}
+.elements span:nth-child(4n){background:#E4EEF7;border-color:#C6DCEC}
+.vision-tile.text{color:var(--ink)}
+#scrollProgress{background:linear-gradient(90deg,var(--gold),var(--accent),var(--pink),var(--lilac))}
+
+/* --- pastel theme (23 Dec 2026, Heer: "looks nice add pastels make a pastel theme") --- */
+:root{--bg:#FFF7F0;--card:#FFFDFB;--ink:#4A3A3F;--muted:#9A7F88;--line:#F3DCE3;--soft:#FDEEF2;--accent:#E88CA0;--on-accent:#5B2E3E;--gold:#EBCB8B;--red:#D98A8A;--pink:#F2B8C6;--sage:#B7D8B0;--sky:#A9CFE8;--lilac:#CDBCE8;--teal:#9AD6CC}
+body{background:radial-gradient(560px 360px at 6% -60px,#FFE3D3 0,transparent 65%),radial-gradient(520px 340px at 104% 4%,#FFDCE8 0,transparent 65%),radial-gradient(580px 400px at -10% 40%,#DFF3DA 0,transparent 65%),radial-gradient(540px 380px at 110% 66%,#D9EDFA 0,transparent 65%),radial-gradient(520px 340px at 18% 108%,#EAE0FA 0,transparent 65%),var(--bg);background-attachment:fixed}
+h1 em,h2 em{background:linear-gradient(92deg,#E88CA0,#C9A6E0 55%,#8FC1E3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{color:#C47A93}
+.card,details,.block,.dasha-card{box-shadow:0 8px 26px rgba(232,140,160,.14);border-color:#F3DCE3}
+.card.strong{border-color:#F6CBD8;background:linear-gradient(135deg,#FFF3E6,#FDEAF1 55%,#EFE7FB)}
+.phase{border-top:2px solid #F6CBD8}
+.pill{background:#FFF0E3;border-color:#F6D9B8;color:#9A6B45}
+.pill.a{background:#FDE3EC;border-color:#F2B8C6;color:#9A4A62}
+.bar{background:#FBE9EE}.bar i{background:linear-gradient(90deg,#F6D9A8,#F2B8C6,#CDBCE8,#A9CFE8)}
+.btn{background:linear-gradient(92deg,#F6C6A8,#F2B8C6 55%,#CDBCE8);border-color:transparent;color:#5B2E3E;box-shadow:0 6px 18px rgba(242,184,198,.45)}
+.btn.ghost{background:#FFFDFB;color:var(--ink)}
+input[type=text],input[type=number],input[type=date],textarea,select{background:#FFFDFB;border-color:#F3DCE3}
+.check input{accent-color:#E88CA0}
+#tabs{background:rgba(255,247,240,.92);border-top:1px solid #F3DCE3}
+#tabs button.on .nav-pill{background:linear-gradient(92deg,#F6C6A8,#F2B8C6);color:#5B2E3E}
+#tabs button:nth-child(2).on .nav-pill{background:linear-gradient(92deg,#CDBCE8,#A9CFE8);color:#3E3558}
+#tabs button:nth-child(3).on .nav-pill{background:linear-gradient(92deg,#F9E2A8,#F6C6A8);color:#6B4E1F}
+#tabs button:nth-child(4).on .nav-pill{background:linear-gradient(92deg,#B7D8B0,#9AD6CC);color:#2F5230}
+#tabs button:nth-child(5).on .nav-pill{background:linear-gradient(92deg,#A9CFE8,#9AD6CC);color:#2E4A5E}
+#tabs button:nth-child(6).on .nav-pill{background:linear-gradient(92deg,#F2B8C6,#CDBCE8);color:#5B2E4E}
+.subnav{background:rgba(255,247,240,.92)}
+.subnav button.on,.month-pills button.on,.goal-filters button.on{background:#F2B8C6;color:#5B2E3E;border-color:#F2B8C6}
+.energy button.on{background:linear-gradient(92deg,#F9E2A8,#F2B8C6);border-color:transparent;color:#5B2E3E}
+.elements span{background:#FFF0E3;border:1px solid #F6D9B8;color:#7A5A45}
+.elements span:nth-child(2n){background:#FDEAF1;border-color:#F6CBD8}
+.elements span:nth-child(3n){background:#EAF5E6;border-color:#CBE6C4}
+.elements span:nth-child(4n){background:#E6F2FB;border-color:#C4E0F2}
+.elements span:nth-child(5n){background:#EFE9FB;border-color:#DCCFF2}
+.elements span:nth-child(6n){background:#E2F4F1;border-color:#BFE8E1}
+.score-card:nth-child(1){background:#FDEAF1}.score-card:nth-child(2){background:#EFE9FB}.score-card:nth-child(3){background:#E6F2FB}.score-card:nth-child(4){background:#EAF5E6}
+::selection{background:#F6CBD8}
+#scrollProgress{background:linear-gradient(90deg,#F6D9A8,#F2B8C6,#CDBCE8,#A9CFE8,#9AD6CC)}
 </style>
 </head>
 <body>
@@ -388,6 +472,21 @@ section.tab.on>*{animation:none}
 </div>
 </header>
 <p class="elements" aria-label="Elements of Heer"><span>5 languages</span><span>poetry</span><span>Mumbai → the world</span><span>Virgo rising</span><span>Aura · Voyage · Meterline</span><span>turning 21 · 10 Feb 2027</span></p>
+
+<div class="card pie-card" id="pieCard">
+<div class="row"><h2 style="flex:1;font-size:21px">Your day, in a <em>pie</em></h2></div>
+<div class="pie-nav">
+<button type="button" data-pieday="-1">‹ Yesterday</button>
+<button type="button" data-pietoday>Today</button>
+<input type="date" id="pieDate" aria-label="Pick any date for the pie chart">
+</div>
+<p class="pie-date" id="pieDateLabel"></p>
+<div class="pie-wrap">
+<div class="pie" id="dayPie" role="img" aria-label="Daily completion pie chart"><div class="pie-hole"><div><b id="piePct">0%</b><span>done</span></div></div></div>
+<div class="pie-legend" id="pieLegend"></div>
+</div>
+<p class="small" id="pieNote" style="margin:12px 0 0"></p>
+</div>
 
 <button class="dasha-card" data-goto="future" data-future="chart" aria-label="Open your Mahadasha chart">
 <span class="orbit-badge" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 44 44"><circle class="orbit-ring-svg" cx="22" cy="22" r="19" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="22" cy="22" r="6" fill="var(--accent)"/><circle cx="38" cy="10" r="4" fill="var(--gold)"/></svg></span>
@@ -419,6 +518,7 @@ section.tab.on>*{animation:none}
 <section class="tab" id="tab-today">
 <header class="page-hero"><h1>Today, <em>gently</em></h1><p>Everyday tracker · three things. that's enough.</p></header>
 <p class="line" id="dailyLine" style="margin:2px 0 14px"></p>
+
 <div class="card strong">
 <div class="row"><h2 style="flex:1;font-size:21px">The daily push</h2><span class="pill a shrink">~9:30am</span></div>
 <p class="muted">News, knowledge, intelligence — a little every day, compounding. <span id="pushStatus"></span></p>
@@ -1119,6 +1219,42 @@ function pushStatusText(d){
   var n=PUSH_ITEMS.filter(function(p){return d.push[p[0]]}).length;
   return n===PUSH_ITEMS.length ? "All four done today — that's a compounding day." : n+" of 4 done today.";
 }
+
+function shiftDateStr(base,delta){var p=base.split("-").map(Number);var d=new Date(p[0],p[1]-1,p[2]+delta);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function renderPie(){
+  var d=day();
+  var tops=(d.top||[]).filter(function(x){return x&&x.t&&x.t.trim()});
+  var parts=[
+    ["Top tasks",tops.filter(function(x){return x.d}).length,tops.length,"#F2A7C3"],
+    ["Habits",HABITS.filter(function(h){return d.habits&&d.habits[h[0]]}).length,HABITS.length,"#9FD8C0"],
+    ["Daily push",PUSH_ITEMS.filter(function(p){return d.push&&d.push[p[0]]}).length,PUSH_ITEMS.length,"#A9C7F2"]
+  ];
+  var done=parts.reduce(function(a,p){return a+p[1]},0), total=parts.reduce(function(a,p){return a+p[2]},0);
+  var pct=total?Math.round(done/total*100):0, acc=0, stops=[];
+  parts.forEach(function(p){var share=total?p[1]/total*360:0; if(share>0){stops.push(p[3]+" "+acc+"deg "+(acc+share)+"deg");acc+=share;}});
+  if(acc<360) stops.push("#F1E4DC "+acc+"deg 360deg");
+  var pie=document.getElementById("dayPie"); if(!pie) return;
+  pie.style.background="conic-gradient("+stops.join(",")+")";
+  pie.setAttribute("aria-label","Daily completion "+pct+" percent, "+done+" of "+total+" done");
+  document.getElementById("piePct").textContent=pct+"%";
+  document.getElementById("pieLegend").innerHTML=parts.map(function(p){
+    return '<div><i style="background:'+p[3]+'"></i><span>'+p[0]+'</span><b>'+p[1]+' / '+p[2]+'</b></div>';
+  }).join("")+'<div><i style="background:#F1E4DC"></i><span>Still to go</span><b>'+(total-done)+' / '+total+'</b></div>';
+  var label=new Date(curDate+"T12:00:00").toLocaleDateString([], {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  var rel=curDate===todayStr()?"Today · ":curDate===shiftDateStr(todayStr(),-1)?"Yesterday · ":curDate===shiftDateStr(todayStr(),1)?"Tomorrow · ":"";
+  document.getElementById("pieDateLabel").textContent=rel+label;
+  document.getElementById("pieDate").value=curDate;
+  document.getElementById("pieNote").textContent=!tops.length?"Add your top tasks in Today and they will join the pie.":pct===100?"All done for this day, Heer. Full pie.":done+" of "+total+" done — small and finished beats big and someday.";
+  document.querySelectorAll("[data-pietoday]").forEach(function(b){b.classList.toggle("on",curDate===todayStr())});
+}
+document.getElementById("pieCard").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.pieday!==undefined) curDate=shiftDateStr(curDate,+b.dataset.pieday);
+  else if(b.hasAttribute("data-pietoday")) curDate=todayStr();
+  else return;
+  dateInput.value=curDate; renderDay();
+});
+document.getElementById("pieDate").addEventListener("change",function(){if(this.value){curDate=this.value;dateInput.value=curDate;renderDay();}});
 function renderDay(){
   var d=day();
   document.getElementById("dailyPush").innerHTML=PUSH_ITEMS.map(function(p){
@@ -1144,6 +1280,7 @@ function renderDay(){
   document.getElementById("ckEnergy").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(function(n){
     return '<button type="button" data-energy="'+n+'" class="'+(d.energy===n?"on":"")+'">'+n+'</button>';
   }).join("");
+  renderPie();
   renderStats();
 }
 /* taps update in place — no re-render, no lost place, no lost focus */
@@ -1155,7 +1292,7 @@ document.getElementById("tab-today").addEventListener("input",function(e){
   else if(t.id==="ckGrateful") d.grateful=t.value;
   else if(t.id==="pushNote") d.push.note=t.value;
   else return;
-  saveSoon();
+  saveSoon(); renderPie();
 });
 document.getElementById("tab-today").addEventListener("change",function(e){
   var d=day(), t=e.target;
@@ -1163,19 +1300,19 @@ document.getElementById("tab-today").addEventListener("change",function(e){
     d.top[+t.dataset.topdone].d=t.checked;
     var input=t.parentNode.querySelector("input[type=text]");
     if(input) input.classList.toggle("done",t.checked);
-    save();
+    save(); renderPie(); renderStats();
   }
   if(t.dataset.push){
     d.push[t.dataset.push]=t.checked;
     t.closest(".check").classList.toggle("done",t.checked);
     document.getElementById("pushStatus").textContent=pushStatusText(d);
     if(PUSH_ITEMS.every(function(p){return d.push[p[0]]})) celebrate(t);
-    save();
+    save(); renderPie(); renderStats();
   }
   if(t.dataset.habit){
     d.habits[t.dataset.habit]=t.checked;
     t.closest(".check").classList.toggle("done",t.checked);
-    save();
+    save(); renderPie(); renderStats();
   }
 });
 document.getElementById("ckEnergy").addEventListener("click",function(e){
