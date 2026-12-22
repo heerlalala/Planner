@@ -446,6 +446,17 @@ input[type=text],input[type=number],input[type=date],textarea,select{background:
 .score-card:nth-child(1){background:#FDEAF1}.score-card:nth-child(2){background:#EFE9FB}.score-card:nth-child(3){background:#E6F2FB}.score-card:nth-child(4){background:#EAF5E6}
 ::selection{background:#F6CBD8}
 #scrollProgress{background:linear-gradient(90deg,#F6D9A8,#F2B8C6,#CDBCE8,#A9CFE8,#9AD6CC)}
+
+/* Still put up / Open threads */
+.threads-card{background:linear-gradient(135deg,#fff1f2,#fef9c3 55%,#ecfeff);border:1px solid #fbcfe8;border-radius:20px;padding:16px;margin:14px 0}
+.threads-card h2{margin:0;font-size:21px}.threads-sub{opacity:.75;margin:4px 0 12px}
+.thread{background:rgba(255,255,255,.82);border:1px solid #fde68a;border-radius:16px;padding:12px;margin:10px 0}
+.thread.done,.thread.dropped{opacity:.55}.thread h3{margin:0 0 4px;font-size:16px}
+.thread .meta{font-size:12px;opacity:.75}.thread .next{margin:6px 0}
+.thread button,.threads-add button{border:1px solid #f9a8d4;background:#fdf2f8;border-radius:999px;padding:5px 10px;margin:3px 3px 0 0;cursor:pointer}
+.threads-add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.threads-add input{flex:1;min-width:160px;padding:9px;border-radius:12px;border:1px solid #fbcfe8}
+.pill-status{background:#ccfbf1;border-radius:999px;padding:2px 8px;font-size:11px}
+@media(prefers-color-scheme:dark){.threads-card{background:linear-gradient(135deg,#4a3049,#4d4030,#23404a)}.thread{background:rgba(0,0,0,.25)}}
 </style>
 </head>
 <body>
@@ -504,6 +515,14 @@ input[type=text],input[type=number],input[type=date],textarea,select{background:
 
 <div class="phase">Today</div>
 <div id="homeTop3"></div>
+
+<div class="threads-card" id="openThreadsCard">
+<div class="row"><h2 style="flex:1">Still put up · Open threads</h2><span class="pill a shrink">my brain, in planner</span></div>
+<p class="threads-sub">Everything left open, gently. No guilt — carry, drop, or done. Updated nightly; 9pm still-left check.</p>
+<div id="openThreads"></div>
+<div class="threads-add"><input id="threadNew" placeholder="Add anything still put up…"><input id="threadNext" placeholder="Next small step (optional)"><button id="threadAdd" type="button">+ Add</button></div>
+</div>
+
 
 <div class="phase">Heer, in <em>pieces</em></div>
 <div id="homeGallery"></div>
@@ -2107,6 +2126,31 @@ renderDasha("guru");
 renderHouse(1);
 renderAll();
 if(state.savedAt) document.getElementById("saved").textContent="Your entries are loaded";
+</script>
+
+<script>
+(function(){
+var KEY='heer-open-threads-v1';
+var seed=[
+{id:'voyage',title:'Voyage Trip Planner',status:'open',next:'Approve Firebase project, then backend spine; friend share-link test',touched:'2026-12-22'},
+{id:'aura',title:'Aura',status:'parked',next:'Task list saved, do not push yet — review/Q&A, analyzer options, collaborators',touched:'2026-12-21'},
+{id:'cert',title:'Certification course',status:'open',next:'Start Semrush SEO Essentials first, Google GA4 second (free)',touched:'2026-12-22'},
+{id:'intern',title:'Internships',status:'doing',next:'5/day >₹8k Mumbai/remote; InstaWeb interview given, awaiting update; Credex Round 2',touched:'2026-12-23'},
+{id:'cv',title:'CV / Portfolio',status:'open',next:'CV edit, then portfolio case pages',touched:'2026-12-21'},
+{id:'plannerapp',title:'Planner downloadable app',status:'parked',next:'Saved for later — build only when Heer says go',touched:'2026-12-22'},
+{id:'alcohol',title:'Alcohol recipe app',status:'parked',next:'Separate app, not built yet',touched:'2026-12-21'},
+{id:'jarvis',title:'JARVIS',status:'parked',next:'Parked — no JARVIS, brain lives in planner',touched:'2026-12-23'}];
+var items;try{items=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){items=seed}
+function save(){localStorage.setItem(KEY,JSON.stringify(items))}
+function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function render(){var el=document.getElementById('openThreads');if(!el)return;
+var order={doing:0,open:1,parked:2,done:3,dropped:4};
+items.sort(function(a,b){return (order[a.status]-order[b.status])||String(b.touched).localeCompare(String(a.touched))});
+el.innerHTML=items.map(function(t){return '<div class="thread '+esc(t.status)+'"><h3>'+esc(t.title)+' <span class="pill-status">'+esc(t.status)+'</span></h3><div class="meta">Last touched: '+esc(t.touched)+'</div><p class="next"><b>Next:</b> '+esc(t.next||'—')+'</p><button data-act="doing" data-id="'+esc(t.id)+'">Doing</button><button data-act="carry" data-id="'+esc(t.id)+'">Carry</button><button data-act="parked" data-id="'+esc(t.id)+'">Park</button><button data-act="done" data-id="'+esc(t.id)+'">Done</button><button data-act="dropped" data-id="'+esc(t.id)+'">Drop</button></div>'}).join('')||'<p>Nothing still put up. Clear head.</p>';save()}
+document.addEventListener('click',function(e){var b=e.target.closest('#openThreads button[data-act]');if(b){var t=items.find(function(x){return x.id===b.dataset.id});if(t){t.status=b.dataset.act==='carry'?'open':b.dataset.act;t.touched=new Date().toISOString().slice(0,10);render()}return}
+if(e.target.id==='threadAdd'){var v=document.getElementById('threadNew').value.trim();if(!v)return;items.unshift({id:'t'+Date.now(),title:v,status:'open',next:document.getElementById('threadNext').value.trim(),touched:new Date().toISOString().slice(0,10)});document.getElementById('threadNew').value='';document.getElementById('threadNext').value='';render()}});
+render();
+})();
 </script>
 </body>
 </html>
