@@ -1207,6 +1207,42 @@ function applyNightly20261222(){
 }
 applyNightly20261222();
 
+/* Nightly update, 23 Dec 2026 — real work ticked, carry to 24 Dec. */
+function applyNightly20261223(){
+  if(!state.nightlyUpdates || typeof state.nightlyUpdates!=="object") state.nightlyUpdates={};
+  if(state.nightlyUpdates["2026-12-23"]) return;
+  if(!state.days || typeof state.days!=="object") state.days={};
+  function ensureDay(date){
+    if(!state.days[date]) state.days[date]={top:[{t:"",d:false},{t:"",d:false},{t:"",d:false}],habits:{},done:"",learned:"",grateful:"",energy:0};
+    var d=state.days[date];
+    if(!Array.isArray(d.top)) d.top=[{t:"",d:false},{t:"",d:false},{t:"",d:false}];
+    if(!d.habits || typeof d.habits!=="object") d.habits={};
+    if(!d.push || typeof d.push!=="object") d.push={headlines:false,knowledge:false,task:false,question:false,note:""};
+    return d;
+  }
+  var d23=ensureDay("2026-12-23");
+  d23.top=[
+    {t:"InstaWeb + ALPHANUMERIQ + Reducate video interviews given — awaiting outcomes",d:true},
+    {t:"Applications: ExtraCompass form + 5 evening applications >₹8k",d:true},
+    {t:"FileSure through to Company Search project, built live; Voyage polished/pushed; Semrush started",d:true}
+  ];
+  d23.habits["Apply / follow up on internships"]=true;
+  d23.done="Interviews given (InstaWeb, ALPHANUMERIQ, Reducate). ExtraCompass + 5 applications >₹8k. FileSure through to project due 26 Dec. Final CV approved. Voyage polished live. Semrush started. JP IT skipped.";
+  var d24=ensureDay("2026-12-24");
+  var carry=[
+    "Manually use FileSure + Voyage, pick out errors and write feedback",
+    "FileSure: record video, submit project by 26 Dec 11:59pm",
+    "Daily 5 applications >₹8k (noon) + Semrush continue + Voyage sign-in/save test"
+  ];
+  var existing=d24.top.filter(function(x){return x && x.t && carry.indexOf(x.t)<0});
+  d24.top=carry.map(function(t){return{t:t,d:false}}).concat(existing);
+  var goal=state.goals.find(function(g){return g.title==="Build an application rhythm I can keep"});
+  if(goal){goal.progress=15;goal.notes="Only >₹8k/month. 23 Dec ExtraCompass + 5 evening applications; interviews given InstaWeb/ALPHANUMERIQ/Reducate; FileSure through to project due 26 Dec. Ladli/JP IT skipped.";}
+  state.nightlyUpdates["2026-12-23"]=true;
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+applyNightly20261223();
+
 var saveTimer=null;
 function save(){
   state.savedAt = new Date().toISOString();
@@ -2203,15 +2239,17 @@ if(state.savedAt) document.getElementById("saved").textContent="Your entries are
 (function(){
 var KEY='heer-open-threads-v1';
 var seed=[
-{id:'voyage',title:'Voyage Trip Planner',status:'open',next:'Approve Firebase project, then backend spine; friend share-link test',touched:'2026-12-22'},
+{id:'voyage',title:'Voyage Trip Planner',status:'open',next:'24 Dec manually use, pick errors, write feedback + sign-in/save test',touched:'2026-12-23'},
 {id:'aura',title:'Aura',status:'parked',next:'Task list saved, do not push yet — review/Q&A, analyzer options, collaborators',touched:'2026-12-21'},
-{id:'cert',title:'Certification course',status:'open',next:'Start Semrush SEO Essentials first, Google GA4 second (free)',touched:'2026-12-22'},
-{id:'intern',title:'Internships',status:'doing',next:'5/day >₹8k Mumbai/remote; InstaWeb interview given, awaiting update; Credex Round 2',touched:'2026-12-23'},
-{id:'cv',title:'CV / Portfolio',status:'open',next:'CV edit, then portfolio case pages',touched:'2026-12-21'},
+{id:'cert',title:'Certification course — Semrush started',status:'doing',next:'Continue Semrush module 1 (started 23 Dec)',touched:'2026-12-23'},
+{id:'intern',title:'Internships',status:'doing',next:'24 Dec daily 5 >₹8k; interviews given InstaWeb/ALPHANUMERIQ/Reducate; FileSure project due 26 Dec',touched:'2026-12-23'},
+{id:'cv',title:'CV / Portfolio',status:'open',next:'Final CV approved 23 Dec; portfolio case pages ready, push on go-ahead',touched:'2026-12-23'},
 {id:'plannerapp',title:'Planner downloadable app',status:'parked',next:'Saved for later — build only when Heer says go',touched:'2026-12-22'},
 {id:'alcohol',title:'Alcohol recipe app',status:'parked',next:'Separate app, not built yet',touched:'2026-12-21'},
+{id:'filesure',title:'FileSure project',status:'doing',next:'24 Dec manual feedback, record video, submit by 26 Dec 11:59pm',touched:'2026-12-23'},
 {id:'jarvis',title:'JARVIS',status:'parked',next:'Parked — no JARVIS, brain lives in planner',touched:'2026-12-23'}];
 var items;try{items=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){items=seed}
+if(!localStorage.getItem(KEY+'-20261223')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20261223','1')}catch(e){}}
 function save(){localStorage.setItem(KEY,JSON.stringify(items))}
 function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function render(){var el=document.getElementById('openThreads');if(!el)return;
