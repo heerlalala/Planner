@@ -1243,6 +1243,24 @@ function applyNightly20261223(){
 }
 applyNightly20261223();
 
+/* Top 3 set for 24 Dec 2026 — runs once, then Heer ticks/edits freely. */
+function applyTop3_20261224(){
+  if(!state.nightlyUpdates || typeof state.nightlyUpdates!=="object") state.nightlyUpdates={};
+  if(state.nightlyUpdates["top3-2026-12-24"]) return;
+  if(!state.days || typeof state.days!=="object") state.days={};
+  if(!state.days["2026-12-24"]) state.days["2026-12-24"]={top:[],habits:{},done:"",learned:"",grateful:"",energy:0,push:{headlines:false,knowledge:false,task:false,question:false,note:""}};
+  var d=state.days["2026-12-24"], old=Array.isArray(d.top)?d.top:[];
+  var top3=[
+    "FileSure: record video, submit project by 26 Dec 11:59pm",
+    "Manually use FileSure + Voyage, pick out errors and write feedback",
+    "Semrush SEO Essentials: continue module 1 (started 23 Dec)"
+  ];
+  d.top=top3.map(function(t){var m=old.find(function(x){return x&&x.t===t});return{t:t,d:!!(m&&m.d)}});
+  state.nightlyUpdates["top3-2026-12-24"]=true;
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+applyTop3_20261224();
+
 var saveTimer=null;
 function save(){
   state.savedAt = new Date().toISOString();
@@ -1401,7 +1419,7 @@ function renderDay(){
   document.getElementById("ckGrateful").value=d.grateful||"";
   var tops=d.top.filter(function(x){return x.t&&x.t.trim()});
   document.getElementById("homeTop3").innerHTML=tops.length
-    ? '<ol class="home-top3">'+tops.map(function(x,i){return '<li><span class="n">'+(i+1)+'</span><span'+(x.d?' style="text-decoration:line-through;color:var(--muted)"':"")+'>'+esc(x.t)+'</span></li>'}).join("")+'</ol>'
+    ? '<ol class="home-top3">'+tops.map(function(x,i){var idx=d.top.indexOf(x);return '<li><input type="checkbox" data-hometopdone="'+idx+'" '+(x.d?"checked":"")+' aria-label="Tick done: '+esc(x.t)+'" style="width:26px;height:26px;flex:0 0 auto;accent-color:var(--accent);cursor:pointer"><span class="n">'+(i+1)+'</span><span data-hometoptext="'+idx+'"'+(x.d?' style="text-decoration:line-through;color:var(--muted)"':"")+'>'+esc(x.t)+'</span></li>'}).join("")+'</ol>'
     : '<div class="home-top3"><button class="none" data-goto="today">No top 3 yet — tap to set today\'s three things.</button></div>';
   document.getElementById("ckEnergy").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(function(n){
     return '<button type="button" data-energy="'+n+'" class="'+(d.energy===n?"on":"")+'">'+n+'</button>';
@@ -1440,6 +1458,15 @@ document.getElementById("tab-today").addEventListener("change",function(e){
     t.closest(".check").classList.toggle("done",t.checked);
     save(); renderPie(); renderStats();
   }
+});
+document.getElementById("homeTop3").addEventListener("change",function(e){
+  var t=e.target; if(t.dataset.hometopdone===undefined) return;
+  var idx=+t.dataset.hometopdone, d=day(); if(!d.top[idx]) return;
+  d.top[idx].d=t.checked;
+  var txt=document.querySelector('[data-hometoptext="'+idx+'"]');
+  if(txt){txt.style.textDecoration=t.checked?"line-through":"";txt.style.color=t.checked?"var(--muted)":"";}
+  var todayBox=document.querySelector('[data-topdone="'+idx+'"]'); if(todayBox) todayBox.checked=t.checked;
+  save(); renderPie(); renderStats();
 });
 document.getElementById("ckEnergy").addEventListener("click",function(e){
   var b=e.target.closest("button[data-energy]"); if(!b) return;
