@@ -543,6 +543,11 @@ input[type=checkbox]{width:28px!important;height:28px!important;flex:0 0 auto;cu
 input[type=date]{-webkit-text-fill-color:var(--ink);color-scheme:dark;text-align:center;min-height:48px;cursor:pointer}
 button,.check,input[type=checkbox]{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media(max-width:640px){.pie-wrap{flex-direction:column;gap:14px}.pie{width:180px;height:180px}.pie-legend{min-width:0;width:100%}.pie-nav{justify-content:center}.pie-nav input[type=date]{flex:1 1 100%}}
+/* iOS Safari: date inputs render blank on dark unless forced */
+input[type=date]{color-scheme:dark;color:var(--ink);-webkit-text-fill-color:var(--ink);min-height:48px;font:inherit}
+input[type=date]::-webkit-date-and-time-value{color:var(--ink);-webkit-text-fill-color:var(--ink);text-align:left;min-height:24px}
+.pie-nav button{min-height:48px;min-width:44px;padding:10px 18px;touch-action:manipulation;cursor:pointer}
+.pie-date{font-weight:600;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1146,7 +1151,7 @@ var CV=[["No React / TypeScript depth yet","2027: one complete Next.js + TypeScr
 
 var state;
 try{ state = JSON.parse(localStorage.getItem(KEY)) || seed(); }catch(e){ state = seed(); }
-if(!state.goals) state = seed();
+if(!state.goals) state = Object.assign(seed(), state); /* partial synced state keeps its days */
 if(!Array.isArray(state.earnings)) state.earnings=[];
 if(!Array.isArray(state.joys)) state.joys=[];
 function ensurePhotos(){
@@ -1177,6 +1182,18 @@ function ensureHome(){
 }
 ensureHome();
 
+function ensureDay(date){
+  if(!state.days||typeof state.days!=="object")state.days={};
+  if(!state.days[date])state.days[date]={top:[],habits:{},done:"",learned:"",grateful:"",energy:0,push:{headlines:false,knowledge:false,task:false,question:false,note:""}};
+  var d=state.days[date];
+  if(!Array.isArray(d.top))d.top=[];
+  if(!d.habits||typeof d.habits!=="object")d.habits={};
+  if(!d.push||typeof d.push!=="object")d.push={headlines:false,knowledge:false,task:false,question:false,note:""};
+  if(typeof d.push.note!=="string")d.push.note="";
+  return d;
+}
+/* One bad migration must never kill the planner again. */
+function safeMigration(fn){try{fn()}catch(e){try{console.warn("planner migration skipped",e)}catch(_){}}}
 /* Nightly update, 22 Dec 2026 — applied once to saved planner data,
    matching the private planner. The flag means later edits by Heer
    are never overwritten by this update on reload. */
@@ -1220,7 +1237,7 @@ function applyNightly20261222(){
   state.nightlyUpdates["2026-12-22"]=true;
   try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
 }
-applyNightly20261222();
+safeMigration(applyNightly20261222);
 
 /* Nightly update, 23 Dec 2026 — real work ticked, carry to 24 Dec. */
 function applyNightly20261223(){
@@ -1256,7 +1273,7 @@ function applyNightly20261223(){
   state.nightlyUpdates["2026-12-23"]=true;
   try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
 }
-applyNightly20261223();
+safeMigration(applyNightly20261223);
 
 /* Top 3 set for 24 Dec 2026 — runs once, then Heer ticks/edits freely. */
 function applyTop3_20261224(){
@@ -1274,9 +1291,9 @@ function applyTop3_20261224(){
   state.nightlyUpdates["top3-2026-12-24"]=true;
   try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
 }
-applyTop3_20261224();
-function applySemrushDone20261224(){if(state.nightlyUpdates["semrush-done-2026-12-24"])return;var d=ensureDay("2026-12-24");d.top.forEach(function(x){if(x.t.indexOf("Semrush")===0)x.d=true});d.done="Semrush SEO Essentials with Semrush Certification Exam completed — certificate valid 23 Dec 2026 to 23 Dec 2027. Added to final CV.";state.nightlyUpdates["semrush-done-2026-12-24"]=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-applySemrushDone20261224();
+safeMigration(applyTop3_20261224);
+function applySemrushDone20261224(){if(state.nightlyUpdates["semrush-done-2026-12-24"])return;var d=ensureDay("2026-12-24");d.top.forEach(function(x){if(x&&x.t&&x.t.indexOf("Semrush")===0)x.d=true});d.done="Semrush SEO Essentials with Semrush Certification Exam completed — certificate valid 23 Dec 2026 to 23 Dec 2027. Added to final CV.";state.nightlyUpdates["semrush-done-2026-12-24"]=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+safeMigration(applySemrushDone20261224);
 /* Nightly update, 24 Dec 2026 — done ticked, undone pushed to 25 Dec at Heer's word. */
 function applyNightly20261224(){
   if(!state.nightlyUpdates||typeof state.nightlyUpdates!=="object")state.nightlyUpdates={};
@@ -1300,7 +1317,7 @@ function applyNightly20261224(){
   state.nightlyUpdates["2026-12-24"]=true;
   try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
 }
-applyNightly20261224();
+safeMigration(applyNightly20261224);
 
 /* Nightly update, 25 Dec 2026 — 7 applications done, undone carried to 26 Dec. */
 function applyNightly20261225(){
@@ -1332,7 +1349,7 @@ function applyNightly20261225(){
   state.nightlyUpdates["2026-12-25"]=true;
   try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
 }
-applyNightly20261225();
+safeMigration(applyNightly20261225);
 
 /* 26 Dec videos done — new migration key, because the 25 Dec flag above
    already ran on Heer's phone before she gave the interviews, so editing
@@ -1364,7 +1381,37 @@ function applyVideosDone20261226(){
   state.nightlyUpdates["2026-12-26-videos-done-v2"]=true;
   try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
 }
-applyVideosDone20261226();
+safeMigration(applyVideosDone20261226);
+/* 26 Dec v3: NoBroker and CollabAdda as two separate done tasks (matching
+   the private planner), forced into existing localStorage even if v2 ran. */
+function applyVideosDoneV3_20261226(){
+  if(!state.nightlyUpdates||typeof state.nightlyUpdates!=="object")state.nightlyUpdates={};
+  if(state.nightlyUpdates["2026-12-26-videos-done-v3"])return;
+  var d=ensureDay("2026-12-26");
+  var canonical=[
+    {t:"NoBroker SEO: video interview given early 26 Dec — awaiting outcome",d:true},
+    {t:"CollabAdda AI Data Mining: video interview given early 26 Dec — awaiting outcome",d:true},
+    {t:"FileSure: record video, submit project by 26 Dec 11:59pm",d:null},
+    {t:"Manually use FileSure + Voyage, pick out errors and write feedback",d:null},
+    {t:"Voyage: your own Google sign-in + save-a-trip test (carried)",d:null},
+    {t:"Push task (20 min): draft FileSure video outline",d:null},
+    {t:"Push task (15 min): FileSure pre-submit security pass",d:null},
+    {t:"Manually use the GitHub planner and compare it with Muse's Space version — tick something in both",d:null}
+  ];
+  d.top=d.top.filter(function(x){return !(x&&x.t&&x.t.indexOf("NoBroker + CollabAdda")===0)});
+  canonical.forEach(function(c){
+    var found=d.top.find(function(x){return x&&x.t===c.t});
+    if(found){if(c.d!==null)found.d=c.d}
+    else d.top.push({t:c.t,d:!!c.d});
+  });
+  d.top=d.top.map(function(x,i){return{x:x,i:i}}).sort(function(a,b){
+    var ai=canonical.findIndex(function(c){return c.t===a.x.t}),bi=canonical.findIndex(function(c){return c.t===b.x.t});
+    if(ai<0)ai=99;if(bi<0)bi=99;return ai-bi||a.i-b.i}).map(function(o){return o.x});
+  d.done="NoBroker SEO and CollabAdda AI Data Mining video interviews given early 26 Dec 2026. Awaiting outcomes.";
+  state.nightlyUpdates["2026-12-26-videos-done-v3"]=true;
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+}
+safeMigration(applyVideosDoneV3_20261226);
 
 var saveTimer=null;
 function save(){
@@ -1474,11 +1521,12 @@ function shiftDateStr(base,delta){var p=base.split("-").map(Number);var d=new Da
 function renderPie(){
   var d=day();
   var tops=(d.top||[]).filter(function(x){return x&&x.t&&x.t.trim()});
+  var pushSet=!!(d.push&&(PUSH_ITEMS.some(function(p){return d.push[p[0]]})||(d.push.note&&d.push.note.trim())));
   var parts=[
     ["Top tasks",tops.filter(function(x){return x.d}).length,tops.length,"#F2A7C3"],
-    ["Habits",HABITS.filter(function(h){return d.habits&&d.habits[h[0]]}).length,HABITS.length,"#9FD8C0"],
-    ["Daily push",PUSH_ITEMS.filter(function(p){return d.push&&d.push[p[0]]}).length,PUSH_ITEMS.length,"#A9C7F2"]
+    ["Habits",HABITS.filter(function(h){return d.habits&&d.habits[h[0]]}).length,HABITS.length,"#9FD8C0"]
   ];
+  if(pushSet)parts.push(["Daily push",PUSH_ITEMS.filter(function(p){return d.push&&d.push[p[0]]}).length,PUSH_ITEMS.length,"#A9C7F2"]);
   var done=parts.reduce(function(a,p){return a+p[1]},0), total=parts.reduce(function(a,p){return a+p[2]},0);
   var pct=total?Math.round(done/total*100):0, acc=0, stops=[];
   parts.forEach(function(p){var share=total?p[1]/total*360:0; if(share>0){stops.push(p[3]+" "+acc+"deg "+(acc+share)+"deg");acc+=share;}});
@@ -2422,6 +2470,7 @@ function applyRemote(d){
     var remote=JSON.parse(d.json),local=JSON.parse(localStorage.getItem(PKEY)||'{}');
     if(d.photosStripped&&local.photos)remote.photos=local.photos;
     applying=true;
+    try{localStorage.setItem('heer-planner-sync-applied',String(d.updatedAtMs||0))}catch(e){}
     localStorage.setItem(PKEY,JSON.stringify(remote));
     if(d.threads)localStorage.setItem(TKEY,d.threads);
     status('Synced from your other planner \u2713 reloading\u2026');
@@ -2460,7 +2509,7 @@ function startSync(){
   ref.get().then(function(snap){
     if(snap.exists){
       var d=snap.data();
-      if((d.updatedAtMs||0)>localUpdated()+2000){applyRemote(d);return}
+      if((d.updatedAtMs||0)>localUpdated()+2000&&(d.updatedAtMs||0)>+(localStorage.getItem('heer-planner-sync-applied')||0)){applyRemote(d);return}
     }
     lastHash='';push();
   }).catch(function(e){status('Sync check failed ('+e.message+') — local only.')});
@@ -2468,7 +2517,7 @@ function startSync(){
   unsub=ref.onSnapshot(function(snap){
     if(!snap.exists||applying)return;
     var d=snap.data(),b=bundle();
-    if(d.json!==b.json&&(d.updatedAtMs||0)>localUpdated()+2000)applyRemote(d);
+    if(d.json!==b.json&&(d.updatedAtMs||0)>localUpdated()+2000&&(d.updatedAtMs||0)>+(localStorage.getItem('heer-planner-sync-applied')||0))applyRemote(d);
   },function(){});
 }
 function renderBtn(){
