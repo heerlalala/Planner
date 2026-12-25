@@ -533,7 +533,10 @@ input::placeholder,textarea::placeholder{color:#B9AAD2}
 *{touch-action:manipulation}
 button,input,label.check,.check{min-height:44px}
 input[type=checkbox]{width:28px!important;height:28px!important;flex:0 0 auto;cursor:pointer}
-.pie-card{overflow:hidden}
+.pie-card{overflow:hidden;margin-top:18px}
+.elements{margin:16px 0 18px;column-gap:8px;row-gap:8px}
+.elements span{padding:4px 10px;border-radius:999px}
+.elements span+span::before{content:none;margin-right:0}
 .pie-wrap{justify-content:center!important;align-items:center}
 .pie{margin:0 auto}
 .pie-legend{width:100%}
@@ -1329,6 +1332,37 @@ function applyNightly20261225(){
 }
 applyNightly20261225();
 
+/* 26 Dec videos done — new migration key, because the 25 Dec flag above
+   already ran on Heer's phone before she gave the interviews, so editing
+   that seed alone never reached her existing localStorage (pie stuck 0%). */
+function applyVideosDone20261226(){
+  if(!state.nightlyUpdates||typeof state.nightlyUpdates!=="object")state.nightlyUpdates={};
+  if(state.nightlyUpdates["2026-12-26-videos-done-v2"])return;
+  if(!state.days||typeof state.days!=="object")state.days={};
+  if(!state.days["2026-12-26"])state.days["2026-12-26"]={top:[],habits:{},done:"",learned:"",grateful:"",energy:0,push:{headlines:false,knowledge:false,task:false,question:false,note:""}};
+  var d=state.days["2026-12-26"];
+  if(!Array.isArray(d.top))d.top=[];
+  if(!d.habits||typeof d.habits!=="object")d.habits={};
+  var canonical=[
+    "NoBroker + CollabAdda videos — given early 26 Dec, awaiting outcomes",
+    "FileSure: record video, submit project by 26 Dec 11:59pm",
+    "Manually use FileSure + Voyage, pick out errors and write feedback",
+    "Voyage: your own Google sign-in + save-a-trip test (carried)",
+    "Push task (20 min): draft FileSure video outline",
+    "Push task (15 min): FileSure pre-submit security pass",
+    "Manually use the GitHub planner and compare it with Muse's Space version — tick something in both"
+  ];
+  canonical.forEach(function(t){
+    var found=d.top.find(function(x){return x&&x.t&&(x.t===t||(t.indexOf("NoBroker")===0&&x.t.indexOf("NoBroker")>=0))});
+    if(found){found.t=t;if(t.indexOf("NoBroker")===0)found.d=true;}
+    else d.top.push({t:t,d:t.indexOf("NoBroker")===0});
+  });
+  d.top=d.top.map(function(x,i){return{x:x,i:i}}).sort(function(a,b){var ai=canonical.indexOf(a.x.t),bi=canonical.indexOf(b.x.t);if(ai<0)ai=99;if(bi<0)bi=99;return ai-bi||a.i-b.i}).map(function(o){return o.x});
+  if(!d.done)d.done="NoBroker + CollabAdda video interviews given early 26 Dec — awaiting outcomes.";
+  state.nightlyUpdates["2026-12-26-videos-done-v2"]=true;
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+}
+applyVideosDone20261226();
 
 var saveTimer=null;
 function save(){
@@ -2338,7 +2372,7 @@ var seed=[
 {id:'voyage',title:'Voyage Trip Planner',status:'open',next:'26 Dec if energy: manual use + sign-in/save test. No rush tonight',touched:'2026-12-25'},
 {id:'aura',title:'Aura',status:'parked',next:'Task list saved, do not push yet — review/Q&A, analyzer options, collaborators',touched:'2026-12-21'},
 {id:'cert',title:'Certification — Semrush SEO Essentials done',status:'done',next:'Google GA4 next, when you choose',touched:'2026-12-24'},
-{id:'intern',title:'Internships',status:'doing',next:'26 Dec NoBroker 12:13pm + CollabAdda 12:15pm videos, then FileSure; OBLYTECH shortlisted, your call; 25 Dec 7 applications done',touched:'2026-12-25'},
+{id:'intern',title:'Internships',status:'doing',next:'NoBroker + CollabAdda videos given early 26 Dec, awaiting outcomes; then FileSure; OBLYTECH shortlisted, your call',touched:'2026-12-26'},
 {id:'cv',title:'CV / Portfolio',status:'open',next:'Final CV approved 23 Dec; portfolio case pages ready, push on go-ahead',touched:'2026-12-23'},
 {id:'plannerapp',title:'Planner downloadable app',status:'parked',next:'Saved for later — build only when Heer says go',touched:'2026-12-22'},
 {id:'alcohol',title:'Alcohol recipe app',status:'parked',next:'Separate app, not built yet',touched:'2026-12-21'},
@@ -2348,7 +2382,7 @@ var seed=[
 {id:'meterline',title:'Meterline — Supabase pause scheduled',status:'parked',next:'Not yet paused; unpause later only if needed. Credex awaiting response',touched:'2026-12-25'},
 {id:'jarvis',title:'JARVIS',status:'parked',next:'Parked — no JARVIS, brain lives in planner',touched:'2026-12-23'}];
 var items;try{items=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){items=seed}
-if(!localStorage.getItem(KEY+'-20261225')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20261225','1')}catch(e){}}
+if(!localStorage.getItem(KEY+'-20261226')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20261226','1')}catch(e){}}
 function save(){localStorage.setItem(KEY,JSON.stringify(items))}
 function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function render(){var el=document.getElementById('openThreads');if(!el)return;
