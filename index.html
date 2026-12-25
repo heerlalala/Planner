@@ -329,8 +329,8 @@ section.tab.on>*{animation:none}
 .gallery-card{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:transform .38s cubic-bezier(.2,.9,.3,1),border-color .38s ease,box-shadow .38s ease}
 .gallery-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .55s cubic-bezier(.2,.9,.3,1)}
 .gallery-card figcaption{padding:8px 10px;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.subnav{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;margin:0 -16px 16px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-@media(min-width:640px){.subnav{margin:0 -24px 16px;padding:10px 24px}}
+.subnav{overflow-x:auto;flex-wrap:nowrap;position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;margin:0 -16px 16px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+@media(min-width:640px){.subnav{overflow-x:auto;flex-wrap:nowrap;margin:0 -24px 16px;padding:10px 24px}}
 .subnav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:38px}
 .subnav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .future-panel{display:none}
@@ -402,7 +402,7 @@ input[type=text],input[type=number],input[type=date],textarea,select{background:
 #tabs button:nth-child(4).on .nav-pill{background:linear-gradient(92deg,var(--sage),var(--teal))}
 #tabs button:nth-child(5).on .nav-pill{background:linear-gradient(92deg,var(--sky),var(--teal))}
 #tabs button:nth-child(6).on .nav-pill{background:linear-gradient(92deg,var(--pink),var(--lilac))}
-.subnav{background:rgba(255,248,238,.92)}
+.subnav{overflow-x:auto;flex-wrap:nowrap;background:rgba(255,248,238,.92)}
 .subnav button.on,.month-pills button.on,.goal-filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .energy button.on{background:linear-gradient(92deg,var(--gold),var(--accent));border-color:transparent;color:#fff}
 .elements span{background:#FFF3E2;border:1px solid #F0D9B8}
@@ -434,7 +434,7 @@ input[type=text],input[type=number],input[type=date],textarea,select{background:
 #tabs button:nth-child(4).on .nav-pill{background:linear-gradient(92deg,#B7D8B0,#9AD6CC);color:#2F5230}
 #tabs button:nth-child(5).on .nav-pill{background:linear-gradient(92deg,#A9CFE8,#9AD6CC);color:#2E4A5E}
 #tabs button:nth-child(6).on .nav-pill{background:linear-gradient(92deg,#F2B8C6,#CDBCE8);color:#5B2E4E}
-.subnav{background:rgba(255,247,240,.92)}
+.subnav{overflow-x:auto;flex-wrap:nowrap;background:rgba(255,247,240,.92)}
 .subnav button.on,.month-pills button.on,.goal-filters button.on{background:#F2B8C6;color:#5B2E3E;border-color:#F2B8C6}
 .energy button.on{background:linear-gradient(92deg,#F9E2A8,#F2B8C6);border-color:transparent;color:#5B2E3E}
 .elements span{background:#FFF0E3;border:1px solid #F6D9B8;color:#7A5A45}
@@ -483,7 +483,7 @@ input::placeholder,textarea::placeholder{color:#B9AAD2}
 #tabs button:nth-child(4).on .nav-pill{background:#A9C7A4;color:#2F4630}
 #tabs button:nth-child(5).on .nav-pill{background:#A9C7E8;color:#2E425E}
 #tabs button:nth-child(6).on .nav-pill{background:#F2A7C3;color:#5B2E4E}
-.subnav{background:rgba(70,60,94,.96)}
+.subnav{overflow-x:auto;flex-wrap:nowrap;background:rgba(70,60,94,.96)}
 .subnav button,.month-pills button,.goal-filters button,.dasha-chip,.dasha-seg,.energy button{background:#51466B;color:var(--ink);border-color:#6E608C}
 .subnav button.on,.month-pills button.on,.goal-filters button.on{background:#F2A7C3;color:#46324A;border-color:#F2A7C3}
 .energy button.on{background:linear-gradient(92deg,#EBCB8B,#F2A7C3);color:#46324A}
@@ -668,6 +668,10 @@ input[type=date]::-webkit-date-and-time-value{color:var(--ink);-webkit-text-fill
 <button data-futuretab="chart" class="on" role="tab" aria-selected="true">Chart</button>
 <button data-futuretab="career" role="tab" aria-selected="false">Career</button>
 <button data-futuretab="study" role="tab" aria-selected="false">Study abroad</button>
+<button data-futuretab="decisions" role="tab" aria-selected="false">Decisions</button>
+<button data-futuretab="skills" role="tab" aria-selected="false">Skills</button>
+<button data-futuretab="top" role="tab" aria-selected="false">Top 1–2%</button>
+<button data-futuretab="home" role="tab" aria-selected="false">My Home</button>
 </div>
 <div class="future-panel on" id="future-chart">
 <h2>Your chart, your timing</h2>
@@ -789,6 +793,10 @@ input[type=date]::-webkit-date-and-time-value{color:var(--ink);-webkit-text-fill
 <p class="muted">You don't find direction by thinking harder — run small tests, rate your energy after each. The lane that keeps pulling you back is the answer.</p>
 <div id="expList"></div>
 </div>
+<div class="future-panel" id="future-decisions"><h2>Decisions</h2><p class="muted">One clear line: build → earn → graduate strong → good-money job 2029 → something of your own.</p><div class="card"><p><b>Now:</b> internships &gt;₹8k, Voyage/Aura proof, certificates.</p><p><b>Side tests:</b> cybersecurity, IR/UPSC, masters prep.</p><p><b>Parked:</b> café pitching, serious investing, Instagram book — until earning starts.</p></div></div>
+<div class="future-panel" id="future-skills"><h2>Skills</h2><div class="card"><p>HTML/CSS/JavaScript · Node.js · PHP · Python · REST APIs · MySQL · Figma · SEO (Semrush certified)</p><p class="muted">Next: Google GA4, ethical-hacking intro, DSA steady.</p></div></div>
+<div class="future-panel" id="future-top"><h2>Top 1–2%</h2><p class="muted">Top 10% is the floor. Roughly ₹15–25L/year, 40% saved/invested once earning, five years of not stopping. First ₹25,000 by 10 Feb 2027.</p></div>
+<div class="future-panel" id="future-home"><h2>My Home</h2><p class="muted">Design my own home by 2031, move in 2032. Convertible, travel the world, very comfortable life — in that order, earned.</p></div>
 </section>
 
 <!-- GOALS -->
