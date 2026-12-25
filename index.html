@@ -1262,6 +1262,63 @@ function applyTop3_20261224(){
 applyTop3_20261224();
 function applySemrushDone20261224(){if(state.nightlyUpdates["semrush-done-2026-12-24"])return;var d=ensureDay("2026-12-24");d.top.forEach(function(x){if(x.t.indexOf("Semrush")===0)x.d=true});d.done="Semrush SEO Essentials with Semrush Certification Exam completed — certificate valid 23 Dec 2026 to 23 Dec 2027. Added to final CV.";state.nightlyUpdates["semrush-done-2026-12-24"]=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 applySemrushDone20261224();
+/* Nightly update, 24 Dec 2026 — done ticked, undone pushed to 25 Dec at Heer's word. */
+function applyNightly20261224(){
+  if(!state.nightlyUpdates||typeof state.nightlyUpdates!=="object")state.nightlyUpdates={};
+  if(state.nightlyUpdates["2026-12-24"])return;
+  if(!state.days||typeof state.days!=="object")state.days={};
+  function ensureDay(date){if(!state.days[date])state.days[date]={top:[],habits:{},done:"",learned:"",grateful:"",energy:0};var d=state.days[date];if(!Array.isArray(d.top))d.top=[];if(!d.habits||typeof d.habits!=="object")d.habits={};if(!d.push||typeof d.push!=="object")d.push={headlines:false,knowledge:false,task:false,question:false,note:""};return d;}
+  var d24=ensureDay("2026-12-24");
+  d24.done="Semrush SEO Essentials certificate done + added to CV. 5/5 applications >\u20b98k: OpalCode, FinPera (assessment due 25 Dec 12:07pm), OST UI/UX + Python (CV to shortlist), QuickHyre. Quantifi DM sent. NMIMS Sem V+VII results declared. Undone tasks pushed to 25 Dec.";
+  d24.habits["Apply / follow up on internships"]=true;
+  var d25=ensureDay("2026-12-25");
+  d25.top=[
+    {t:"FinPera AI: decide + do 10-min video assessment by 12:07pm",d:false},
+    {t:"FileSure: record video, submit project by 26 Dec 11:59pm",d:false},
+    {t:"Manually use FileSure + Voyage, pick out errors and write feedback",d:false},
+    {t:"Voyage: your own Google sign-in + save-a-trip test (carried)",d:false},
+    {t:"Push task (20 min): draft FileSure video outline",d:false},
+    {t:"Manually use the GitHub planner and compare it with Muse's Space version \u2014 tick something in both",d:false}
+  ];
+  var goal=(state.goals||[]).find(function(g){return g.title==="Build an application rhythm I can keep"});
+  if(goal){goal.progress=20;goal.notes="Only >\u20b98k/month. 24 Dec 5/5 (OpalCode, FinPera, OST x2 to shortlist, QuickHyre) + Quantifi DM. FinPera assessment due 25 Dec 12:07pm.";}
+  state.nightlyUpdates["2026-12-24"]=true;
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+}
+applyNightly20261224();
+
+/* Nightly update, 25 Dec 2026 — 7 applications done, undone carried to 26 Dec. */
+function applyNightly20261225(){
+  if(!state.nightlyUpdates||typeof state.nightlyUpdates!=="object")state.nightlyUpdates={};
+  if(state.nightlyUpdates["2026-12-25"])return;
+  if(!state.days||typeof state.days!=="object")state.days={};
+  function ensureDay(date){if(!state.days[date])state.days[date]={top:[],habits:{},done:"",learned:"",grateful:"",energy:0};var d=state.days[date];if(!Array.isArray(d.top))d.top=[];if(!d.habits||typeof d.habits!=="object")d.habits={};if(!d.push||typeof d.push!=="object")d.push={headlines:false,knowledge:false,task:false,question:false,note:""};return d;}
+  var d25=ensureDay("2026-12-25");
+  d25.done="7 applications >\u20b98k WFH: Kidsneuron, DeepThought, NoBroker, CollabAdda, Global Groupware + 2 OpalCode. OBLYTECH shortlisted (your call). Instagram 2026 carousel v2 draft, nothing posted. FinPera deadline passed, completion unknown. Money earned still \u20b90. A heavy, low day \u2014 no plan tonight, at your word.";
+  d25.habits["Apply / follow up on internships"]=true;
+  d25.top=[
+    {t:"Daily applications >\u20b98k \u2014 done 7: Kidsneuron, DeepThought, NoBroker, CollabAdda, Global Groupware + 2 OpalCode",d:true},
+    {t:"FinPera AI: decide + do 10-min video assessment by 12:07pm",d:false},
+    {t:"FileSure: record video, submit project by 26 Dec 11:59pm",d:false},
+    {t:"Manually use FileSure + Voyage, pick out errors and write feedback",d:false}
+  ];
+  var d26=ensureDay("2026-12-26");
+  d26.top=[
+    {t:"NoBroker + CollabAdda one-attempt videos by 12:13 / 12:15pm",d:false},
+    {t:"FileSure: record video, submit project by 26 Dec 11:59pm",d:false},
+    {t:"Manually use FileSure + Voyage, pick out errors and write feedback",d:false},
+    {t:"Voyage: your own Google sign-in + save-a-trip test (carried)",d:false},
+    {t:"Push task (20 min): draft FileSure video outline",d:false},
+    {t:"Push task (15 min): FileSure pre-submit security pass",d:false},
+    {t:"Manually use the GitHub planner and compare it with Muse's Space version \u2014 tick something in both",d:false}
+  ];
+  var goal=(state.goals||[]).find(function(g){return g.title==="Build an application rhythm I can keep"});
+  if(goal){goal.progress=25;goal.notes="Only >\u20b98k/month. 25 Dec 7 (Kidsneuron, DeepThought, NoBroker, CollabAdda, Global Groupware + 2 OpalCode). Videos due 26 Dec 12:13/12:15pm. OBLYTECH shortlisted, your call.";}
+  state.nightlyUpdates["2026-12-25"]=true;
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+}
+applyNightly20261225();
+
 
 var saveTimer=null;
 function save(){
@@ -2268,17 +2325,20 @@ if(state.savedAt) document.getElementById("saved").textContent="Your entries are
 (function(){
 var KEY='heer-open-threads-v1';
 var seed=[
-{id:'voyage',title:'Voyage Trip Planner',status:'open',next:'24 Dec manually use, pick errors, write feedback + sign-in/save test',touched:'2026-12-23'},
+{id:'voyage',title:'Voyage Trip Planner',status:'open',next:'26 Dec if energy: manual use + sign-in/save test. No rush tonight',touched:'2026-12-25'},
 {id:'aura',title:'Aura',status:'parked',next:'Task list saved, do not push yet — review/Q&A, analyzer options, collaborators',touched:'2026-12-21'},
 {id:'cert',title:'Certification — Semrush SEO Essentials done',status:'done',next:'Google GA4 next, when you choose',touched:'2026-12-24'},
-{id:'intern',title:'Internships',status:'doing',next:'24 Dec daily 5 >₹8k; interviews given InstaWeb/ALPHANUMERIQ/Reducate; FileSure project due 26 Dec',touched:'2026-12-23'},
+{id:'intern',title:'Internships',status:'doing',next:'26 Dec NoBroker 12:13pm + CollabAdda 12:15pm videos, then FileSure; OBLYTECH shortlisted, your call; 25 Dec 7 applications done',touched:'2026-12-25'},
 {id:'cv',title:'CV / Portfolio',status:'open',next:'Final CV approved 23 Dec; portfolio case pages ready, push on go-ahead',touched:'2026-12-23'},
 {id:'plannerapp',title:'Planner downloadable app',status:'parked',next:'Saved for later — build only when Heer says go',touched:'2026-12-22'},
 {id:'alcohol',title:'Alcohol recipe app',status:'parked',next:'Separate app, not built yet',touched:'2026-12-21'},
-{id:'filesure',title:'FileSure project',status:'doing',next:'24 Dec manual feedback, record video, submit by 26 Dec 11:59pm',touched:'2026-12-23'},
+{id:'filesure',title:'FileSure project',status:'doing',next:'26 Dec outline, record video, submit by 11:59pm; FileSure confirmed not yet received 25 Dec',touched:'2026-12-25'},
+{id:'nmims',title:'NMIMS results Sem V + VII',status:'open',next:'26 Dec ~16:00 photocopy only if you want revaluation; otherwise let it rest',touched:'2026-12-25'},
+{id:'carousel',title:'Instagram 2026 carousel — draft v2 ready',status:'open',next:'Review v2 when you feel like it; nothing posted, post only on your go',touched:'2026-12-25'},
+{id:'meterline',title:'Meterline — Supabase pause scheduled',status:'parked',next:'Not yet paused; unpause later only if needed. Credex awaiting response',touched:'2026-12-25'},
 {id:'jarvis',title:'JARVIS',status:'parked',next:'Parked — no JARVIS, brain lives in planner',touched:'2026-12-23'}];
 var items;try{items=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){items=seed}
-if(!localStorage.getItem(KEY+'-20261223')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20261223','1')}catch(e){}}
+if(!localStorage.getItem(KEY+'-20261225')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20261225','1')}catch(e){}}
 function save(){localStorage.setItem(KEY,JSON.stringify(items))}
 function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function render(){var el=document.getElementById('openThreads');if(!el)return;
