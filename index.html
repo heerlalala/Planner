@@ -2461,7 +2461,9 @@ function bundle(){
   try{var s=JSON.parse(raw);if(JSON.stringify(s).length>850000&&s.photos&&s.photos.length){photos=s.photos;s.photos=[];raw=JSON.stringify(s)}}catch(e){}
   return{json:raw,threads:threads,photosStripped:!!photos};
 }
-function hash(b){return b.json.length+':'+b.threads.length+':'+b.json.slice(-80)}
+function hash(b){var h=0,str=b.json+'|'+b.threads;for(var i=0;i<str.length;i++){h=((h<<5)-h+str.charCodeAt(i))|0}return str.length+':'+h}
+function baseHash(){try{return localStorage.getItem('heer-planner-sync-base')||''}catch(e){return ''}}
+function setBase(h){try{localStorage.setItem('heer-planner-sync-base',h)}catch(e){}}
 function localUpdated(){try{return Date.parse(JSON.parse(localStorage.getItem(PKEY)||'{}').savedAt)||0}catch(e){return 0}}
 function applyRemote(d){
   if(!d||!d.json)return;
@@ -2471,7 +2473,7 @@ function applyRemote(d){
     if(d.photosStripped&&local.photos)remote.photos=local.photos;
     applying=true;
     try{localStorage.setItem('heer-planner-sync-applied',String(d.updatedAtMs||0))}catch(e){}
-    localStorage.setItem(PKEY,JSON.stringify(remote));
+    localStorage.setItem(PKEY,JSON.stringify(remote));setBase(hash({json:JSON.stringify(remote),threads:d.threads||localStorage.getItem(TKEY)||'[]'}));
     if(d.threads)localStorage.setItem(TKEY,d.threads);
     status('Synced from your other planner \u2713 reloading\u2026');
     setTimeout(function(){location.reload()},400);
@@ -2482,9 +2484,9 @@ function push(){
   if(!user||!db||applying)return;
   clearTimeout(pushTimer);
   pushTimer=setTimeout(function(){
-    var b=bundle(),h=hash(b);if(h===lastHash)return;
+    var b=bundle(),h=hash(b);if(h===lastHash||h===baseHash())return;
     db.doc('users/'+user.uid+'/planner/state').set({json:b.json,threads:b.threads,photosStripped:b.photosStripped,updatedAtMs:Date.now(),updatedBy:user.email},{merge:true})
-    .then(function(){lastHash=h;status('Synced \u2713 '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(b.photosStripped?' (photos stay on this device)':''))})
+    .then(function(){lastHash=h;setBase(h);status('Synced \u2713 '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(b.photosStripped?' (photos stay on this device)':''))})
     .catch(function(e){status('Sync failed ('+e.message+') — saved on this device.')});
   },1200);
 }
@@ -2508,8 +2510,9 @@ function startSync(){
   var ref=db.doc('users/'+user.uid+'/planner/state');
   ref.get().then(function(snap){
     if(snap.exists){
-      var d=snap.data();
-      if((d.updatedAtMs||0)>localUpdated()+2000&&(d.updatedAtMs||0)>+(localStorage.getItem('heer-planner-sync-applied')||0)){applyRemote(d);return}
+      var d=snap.data(),b=bundle(),clean=!baseHash()||hash(b)===baseHash();
+      if(d.json!==b.json&&(clean||(d.updatedAtMs||0)>localUpdated()+2000)&&(d.updatedAtMs||0)>+(localStorage.getItem('heer-planner-sync-applied')||0)){applyRemote(d);return}
+      if(hash(b)===baseHash()){status('Sync on \u2713 up to date');return}
     }
     lastHash='';push();
   }).catch(function(e){status('Sync check failed ('+e.message+') — local only.')});
@@ -2517,7 +2520,7 @@ function startSync(){
   unsub=ref.onSnapshot(function(snap){
     if(!snap.exists||applying)return;
     var d=snap.data(),b=bundle();
-    if(d.json!==b.json&&(d.updatedAtMs||0)>localUpdated()+2000&&(d.updatedAtMs||0)>+(localStorage.getItem('heer-planner-sync-applied')||0))applyRemote(d);
+    var clean=!baseHash()||hash(b)===baseHash();if(d.json!==b.json&&(clean||(d.updatedAtMs||0)>localUpdated()+2000)&&(d.updatedAtMs||0)>+(localStorage.getItem('heer-planner-sync-applied')||0))applyRemote(d);
   },function(){});
 }
 function renderBtn(){
@@ -2533,8 +2536,8 @@ function inject(){
     ensureSdk().then(function(){
       if(user)return auth.signOut();
       status('Opening Google sign-in\u2026');
-      return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
-    }).catch(function(e){status('Sign-in failed: '+e.message+' — local planner still works.')});
+      var prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});return auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function(){return auth.signInWithPopup(prov)});
+    }).catch(function(e){status('Sign-in failed ('+(e.code||e.message)+') on '+location.hostname+' — local planner still works.')});
   });
   /* restore session silently if already signed in */
   ensureSdk().catch(function(){status('Sync unavailable offline — local planner works.')});
