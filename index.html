@@ -528,6 +528,16 @@ input::placeholder,textarea::placeholder{color:#B9AAD2}
 @media(prefers-color-scheme:dark){.threads-card{background:transparent}.thread{background:linear-gradient(135deg,#7D7FA3,#8B84A8);color:#fff}}
 @media(prefers-color-scheme:light){body{background:linear-gradient(180deg,#4B4066,#463C5E 45%,#40365A);color:var(--ink)}}
 
+
+/* 26 Dec mobile fix: pie centered, no sticking, real touch targets */
+*{touch-action:manipulation}
+button,input,label.check,.check{min-height:44px}
+input[type=checkbox]{width:28px!important;height:28px!important;flex:0 0 auto;cursor:pointer}
+.pie-card{overflow:hidden}
+.pie-wrap{justify-content:center!important;align-items:center}
+.pie{margin:0 auto}
+.pie-legend{width:100%}
+@media(max-width:640px){.pie-wrap{flex-direction:column;gap:14px}.pie{width:180px;height:180px}.pie-legend{min-width:0;width:100%}.pie-nav{justify-content:center}.pie-nav input[type=date]{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -1304,7 +1314,7 @@ function applyNightly20261225(){
   ];
   var d26=ensureDay("2026-12-26");
   d26.top=[
-    {t:"NoBroker + CollabAdda one-attempt videos by 12:13 / 12:15pm",d:false},
+    {t:"NoBroker + CollabAdda videos — given early 26 Dec, awaiting outcomes",d:true},
     {t:"FileSure: record video, submit project by 26 Dec 11:59pm",d:false},
     {t:"Manually use FileSure + Voyage, pick out errors and write feedback",d:false},
     {t:"Voyage: your own Google sign-in + save-a-trip test (carried)",d:false},
