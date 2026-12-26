@@ -548,6 +548,7 @@ input[type=date]{color-scheme:dark;color:var(--ink);-webkit-text-fill-color:var(
 input[type=date]::-webkit-date-and-time-value{color:var(--ink);-webkit-text-fill-color:var(--ink);text-align:left;min-height:24px}
 .pie-nav button{min-height:48px;min-width:44px;padding:10px 18px;touch-action:manipulation;cursor:pointer}
 .pie-date{font-weight:600;color:var(--ink)}
+.pie-legend details{border-top:1px solid var(--line);padding:8px 0}.pie-legend summary{cursor:pointer;display:flex;gap:8px;align-items:center;min-height:44px}.pie-legend summary b{margin-left:auto}.pie-items{margin:4px 0 8px 22px;font-size:13px;color:var(--muted)}.weekly{display:flex;gap:6px;justify-content:space-between;margin-top:14px}.weekly button{flex:1;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:6px 2px;border-radius:14px}.weekly button.on{background:#8A7A5C}.weekly .ring{width:52px;height:52px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:12px}.weekly .ring i{background:var(--card);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal}.hand{font-family:"Segoe Script","Bradley Hand",cursive}
 </style>
 </head>
 <body>
@@ -587,7 +588,7 @@ input[type=date]::-webkit-date-and-time-value{color:var(--ink);-webkit-text-fill
 <div class="pie" id="dayPie" role="img" aria-label="Daily completion pie chart"><div class="pie-hole"><div><b id="piePct">0%</b><span>done</span></div></div></div>
 <div class="pie-legend" id="pieLegend"></div>
 </div>
-<p class="small" id="pieNote" style="margin:12px 0 0"></p>
+<p class="small" id="pieNote" style="margin:12px 0 0"></p><p class="small" style="margin-top:16px">The 7 days up to this date — tap a day to see its pie</p><div class="weekly" id="weeklyPie"></div><p class="small">Top 3, tasks, habits, daily push + brief for this date. A part you didn't set doesn't count against you.</p>
 </div>
 
 <button class="dasha-card" data-goto="future" data-future="chart" aria-label="Open your Mahadasha chart">
@@ -643,6 +644,7 @@ input[type=date]::-webkit-date-and-time-value{color:var(--ink);-webkit-text-fill
 <p class="muted">Small and finished beats big and someday.</p>
 <div id="top3"></div>
 </div>
+<div class="card"><h3 style="font-size:18px">Tasks</h3><div id="taskList"></div></div>
 <div class="card">
 <h3 style="font-size:18px">Habits</h3>
 <div id="habits"></div>
@@ -665,15 +667,17 @@ input[type=date]::-webkit-date-and-time-value{color:var(--ink);-webkit-text-fill
 <section class="tab" id="tab-future">
 <header class="page-hero"><h1>Future, <em>mapped</em></h1><p>Chart, career, study abroad · one clear line</p></header>
 <div class="subnav" role="tablist" aria-label="Future sections">
-<button data-futuretab="chart" class="on" role="tab" aria-selected="true">Chart</button>
-<button data-futuretab="career" role="tab" aria-selected="false">Career</button>
+<button data-futuretab="route" class="on" role="tab" aria-selected="true">Route</button>
+<button data-futuretab="chart" role="tab" aria-selected="false">Chart</button>
+<button data-futuretab="career" role="tab" aria-selected="false">Career map</button>
 <button data-futuretab="study" role="tab" aria-selected="false">Study abroad</button>
 <button data-futuretab="decisions" role="tab" aria-selected="false">Decisions</button>
 <button data-futuretab="skills" role="tab" aria-selected="false">Skills</button>
 <button data-futuretab="top" role="tab" aria-selected="false">Top 1–2%</button>
 <button data-futuretab="home" role="tab" aria-selected="false">My Home</button>
 </div>
-<div class="future-panel on" id="future-chart">
+<div class="future-panel on" id="future-route"><p class="mono">2027 — 2032 · in sequence</p><h2>The route</h2><p class="line">Each step funds the next. Proof of work beats timeline anxiety.</p><p class="muted">Earn by Feb 2027, graduate at 23, house at 26 — in sequence, so each step funds the next.</p><div class="phase">Roadmap</div><div id="futureRouteList"></div></div>
+<div class="future-panel" id="future-chart">
 <h2>Your chart, your timing</h2>
 <p class="muted" style="max-width:62ch">Virgo rising, Ketu in the 1st house, Rahu in Pisces in the 7th, Moon in Cancer in Punarvasu. A lens for timing — what each period traditionally asks for — not fate. The plan stays yours; the chart says which gear you're in.</p>
 
@@ -1043,7 +1047,7 @@ input[type=date]::-webkit-date-and-time-value{color:var(--ink);-webkit-text-fill
 <button class="vision-tile text" style="background:#EFE3F2" data-goto="future" data-future="career"><span class="vision-title">Something of my own</span><span class="vision-cap">Good-money job in 2029, then my business — funded by salary</span></button>
 <button class="vision-tile text" style="background:#DCE8D8" data-goto="plan" data-openblock="block-life"><span class="vision-title">Little joys, kept close</span><span class="vision-cap">Trips, weddings, cleared exams — saved as they happen</span></button>
 <button class="vision-tile text" style="background:#F5DEE4" data-goto="goals"><span class="vision-title">The convertible</span><span class="vision-cap">After the house fund is secure — the joy purchase, guilt-free</span></button>
-</div>
+<button class="vision-tile text" data-goto="goals"><span class="vision-title hand">An internship I'm excited about</span><span class="vision-cap">Mumbai or remote, real work, real learning</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">A portfolio I'm proud to share</span><span class="vision-cap">Finished projects, clean READMEs</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">Strong, rested, healthy</span><span class="vision-cap">Daily movement, good sleep</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">3rd year, started strong</span><span class="vision-cap">July 2027 at NMIMS</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">People I love, time together</span><span class="vision-cap">Not just messages — actual time</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">First stipend, saved with intention</span><span class="vision-cap">A small fund that grows</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">My own house by 2032</span><span class="vision-cap">Keys, sunlight, a place that is fully mine</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">A convertible, guilt-free</span><span class="vision-cap">After comfort is secure — pure joy</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">The world, one trip at a time</span><span class="vision-cap">New cities, funded by my travel fund</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">Something of my own</span><span class="vision-cap">My studio, my clients, my rules</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">A semester abroad on exchange</span><span class="vision-cap">Studying in a new country, 2028–29</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">A home I designed myself</span><span class="vision-cap">Designed by 2031 · move in 2032</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">Poetry, published</span><span class="vision-cap">My words, in a book of my own</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">Five languages, one world</span><span class="vision-cap">English · Hindi · Telugu · Gujarati · Kutchi</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">Top-university masters</span><span class="vision-cap">Funded, anywhere in the world</span></button><button class="vision-tile text" data-goto="goals"><span class="vision-title hand">Design my own home</span><span class="vision-cap">Every room, my colours, my corner</span></button></div>
 </section>
 
 <footer>
@@ -1059,7 +1063,7 @@ function uid(){return Math.random().toString(36).slice(2,9)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function inr(n){return "₹"+Number(Math.round(n||0)).toLocaleString("en-IN")}
 
-var HABITS=[["Apply / follow up on internships","5× a week"],["Code for 1 hour","6× a week"],["Walk or workout","5× a week"],["Read for 20 minutes","5× a week"],["Journal for 5 minutes","daily"],["Tidy my desk & plan tomorrow","daily"]];
+var HABITS=[["Apply / follow up on internships","5× a week"],["Code for 1 hour","6× a week"],["Walk or workout","5× a week"],["Read for 20 minutes","5× a week"],["Journal for 5 minutes","daily"],["Tidy my desk & plan tomorrow","daily"],["Daily push: headlines + knowledge + task + question","daily"]];
 
 function defaultHome(){return {
  vision:"",where:"",kind:"",style:"",palette:"",
@@ -1526,15 +1530,24 @@ function pushStatusText(d){
 }
 
 function shiftDateStr(base,delta){var p=base.split("-").map(Number);var d=new Date(p[0],p[1]-1,p[2]+delta);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+
+var CANON_GOALS=[{"id": "g1", "title": "Land a technical internship", "area": "Career", "target": "Jan–Jun 2027 · Mumbai / remote", "progress": 15, "notes": "Free full-time until July 2027. FileSure submitted 26 Dec. NoBroker/CollabAdda videos given, awaiting outcomes. AGVS + Predikt tech applied 26 Dec. No digital/social marketing internships. Awaiting InstaWeb/ALPHANUMERIQ/Reducate/Credex — no offer yet, money earned still ₹0."}, {"id": "g2", "title": "Build an application rhythm I can keep", "area": "Career", "target": "5 applications a day", "progress": 25, "notes": "Only >₹8k/month. 22 Dec 5/5; 23 Dec ExtraCompass + 5; 24 Dec 5/5 + Quantifi DM; 25 Dec 7 (Kidsneuron, DeepThought, NoBroker, CollabAdda, Global Groupware + 2 OpalCode). NoBroker + CollabAdda one-attempt videos due 26 Dec 12:13/12:15pm. OBLYTECH shortlisted, your call. Ladli/JP IT skipped."}, {"id": "g3", "title": "Ship portfolio projects I'm proud of", "area": "Creative Work", "target": "Aura · Trip Planner · Meterline", "progress": 20, "notes": "Push updates, polish READMEs, and keep the portfolio current."}, {"id": "g4", "title": "Go deeper in full-stack development", "area": "Learning", "target": "React / Next.js + APIs", "progress": 15, "notes": "Build in public with small, finished projects."}, {"id": "g5", "title": "Start 3rd year at NMIMS strong", "area": "Learning", "target": "July 2027", "progress": 0, "notes": "Arrive rested, organised, and ahead on fundamentals."}, {"id": "g6", "title": "Move daily and sleep well", "area": "Health & Energy", "target": "Every day", "progress": 0, "notes": "Walks, workouts, and a wind-down that protects sleep."}, {"id": "g7", "title": "Start a first-stipend savings fund", "area": "Money", "target": "2027", "progress": 0, "notes": "Save a share of any stipend before spending it."}, {"id": "g8", "title": "Make real time for people I love", "area": "Relationships", "target": "Weekly", "progress": 0, "notes": "Family and friends, not just messages."}, {"id": "g9", "title": "Earn my first money", "area": "Money", "target": "By Feb 2027", "progress": 0, "notes": "Internship stipend or a first freelance client — whichever lands first, ideally around my 21st birthday on 10 Feb 2027. Small and real beats big and someday."}, {"id": "g10", "title": "Buy my own house", "area": "Money", "target": "By 2032", "progress": 0, "notes": "The long game: grow income, save a share every month, and let the house fund build quietly."}, {"id": "g11", "title": "Own a convertible", "area": "Money", "target": "Once the house fund is on track", "progress": 0, "notes": "A joy goal, sequenced after comfort — so it feels like a reward, not a stretch."}, {"id": "g12", "title": "Build a very comfortable life", "area": "Money", "target": "Step by step to 2032", "progress": 0, "notes": "Financial comfort means choices: an emergency fund, no money panic, room to breathe and travel."}, {"id": "g13", "title": "Improve my grades in 3rd year", "area": "Learning", "target": "Jul 2027 – 2029 · NMIMS", "progress": 0, "notes": "A fresh chapter from July 2027. Systems over pressure: attend, revise weekly, ask early."}, {"id": "g14", "title": "Build something of my own", "area": "Creative Work", "target": "Start small in 2027", "progress": 0, "notes": "Freelance studio first, product later. One client, one finished thing at a time."}, {"id": "g15", "title": "Explore international relations & civil services", "area": "Career", "target": "Decide with evidence in 2027", "progress": 0, "notes": "Read, talk to people in both worlds, try small tests — then choose a lane, no rush today."}, {"id": "g16", "title": "Travel the world", "area": "Mindset", "target": "One funded trip at a time", "progress": 0, "notes": "Start near, save a travel fund, and widen the map year by year."}, {"id": "g17", "title": "Go on an exchange semester", "area": "Learning", "target": "2027–29 · 3rd/4th year, one term abroad", "progress": 0, "notes": "Through NMIMS partner universities or a funded programme. Check partners and eligibility with the International Linkages office early — applications usually close 6–12 months before the term."}, {"id": "g18", "title": "Masters at a top university", "area": "Learning", "target": "Applications 2028 · 2029 intake, anywhere", "progress": 0, "notes": "Top university or not at all — and funded, or for international relations. Grades from 3rd year, proof of interest, IELTS/GRE in 2028, applications in 2028."}, {"id": "g19", "title": "Reach top 1–2% income — then keep it with assets", "area": "Money", "target": "2030–32 · ₹1.5–3L/month own-engine income", "progress": 0, "notes": "Top 10% household income in India is roughly ₹3–4L/year (planning estimate, ranges move) — the life you actually want (very comfortable Mumbai, house 2032, convertible, travel) is top 1–2%: roughly ₹15–25L/year and growing. Formula: scarce skill × paid proof × equity/product × invested gap × years without resetting. Daily push ~9:30am; log it in Future → Top 1–2%."}, {"id": "g20", "title": "Design my own home", "area": "Creative Work", "target": "Design by 2031 · move in 2032", "progress": 0, "notes": "Not just buy a house — design it: how it feels, the colours, every room. The board lives in Future → My Home; the money lives in the House fund. Collect ideas slowly from 2027, decide properly in 2030–31."}];
+(function parity20261226(){ if(state.parity20261226) return; state.goals=JSON.parse(JSON.stringify(CANON_GOALS));
+ var d26=state.days&&state.days["2026-12-26"]; if(d26){ (d26.top||[]).forEach(function(x){if(x&&/FileSure: record video/.test(x.t||""))x.d=true}); d26.done="FileSure submitted. Marketing videos skipped — no digital/social marketing internships."; }
+ state.parity20261226=true; try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){} })();
+function dayParts(ds){ var d=(state.days&&state.days[ds])||{top:[],habits:{},push:{}}; var tops=(d.top||[]).filter(function(x){return x&&x.t&&x.t.trim()});
+ var pushSet=!!(d.push&&(PUSH_ITEMS.some(function(p){return d.push[p[0]]})||(d.push.note&&d.push.note.trim())));
+ var parts=[["Top 3",tops.slice(0,3).filter(function(x){return x.d}).length,Math.min(3,tops.length),"#F2A7C3",tops.slice(0,3)],
+ ["Tasks",tops.slice(3).filter(function(x){return x.d}).length,Math.max(0,tops.length-3),"#A9C7F2",tops.slice(3)],
+ ["Habits",HABITS.filter(function(h){return d.habits&&d.habits[h[0]]}).length,HABITS.length,"#9FD8C0",HABITS.map(function(h){return {t:h[0],d:!!(d.habits&&d.habits[h[0]])}})]];
+ if(pushSet)parts.push(["Daily push",PUSH_ITEMS.filter(function(p){return d.push[p[0]]}).length,PUSH_ITEMS.length,"#F2D492",PUSH_ITEMS.map(function(p){return {t:p[1],d:!!d.push[p[0]]}})]);
+ parts.push(["Daily brief",d.brief?1:0,d.briefSet?1:0,"#C4B5E8",[]]);
+ return parts; }
+function dayPct(ds){var p=dayParts(ds),done=p.reduce(function(a,x){return a+x[1]},0),tot=p.reduce(function(a,x){return a+x[2]},0);return {done:done,total:tot,pct:tot?Math.round(done/tot*100):0,parts:p};}
 function renderPie(){
   var d=day();
   var tops=(d.top||[]).filter(function(x){return x&&x.t&&x.t.trim()});
-  var pushSet=!!(d.push&&(PUSH_ITEMS.some(function(p){return d.push[p[0]]})||(d.push.note&&d.push.note.trim())));
-  var parts=[
-    ["Top tasks",tops.filter(function(x){return x.d}).length,tops.length,"#F2A7C3"],
-    ["Habits",HABITS.filter(function(h){return d.habits&&d.habits[h[0]]}).length,HABITS.length,"#9FD8C0"]
-  ];
-  if(pushSet)parts.push(["Daily push",PUSH_ITEMS.filter(function(p){return d.push&&d.push[p[0]]}).length,PUSH_ITEMS.length,"#A9C7F2"]);
+  var parts=dayParts(curDate);
   var done=parts.reduce(function(a,p){return a+p[1]},0), total=parts.reduce(function(a,p){return a+p[2]},0);
   var pct=total?Math.round(done/total*100):0, acc=0, stops=[];
   parts.forEach(function(p){var share=total?p[1]/total*360:0; if(share>0){stops.push(p[3]+" "+acc+"deg "+(acc+share)+"deg");acc+=share;}});
@@ -1544,8 +1557,11 @@ function renderPie(){
   pie.setAttribute("aria-label","Daily completion "+pct+" percent, "+done+" of "+total+" done");
   document.getElementById("piePct").textContent=pct+"%";
   document.getElementById("pieLegend").innerHTML=parts.map(function(p){
-    return '<div><i style="background:'+p[3]+'"></i><span>'+p[0]+'</span><b>'+p[1]+' / '+p[2]+'</b></div>';
-  }).join("")+'<div><i style="background:#6F6488"></i><span>Still to go</span><b>'+(total-done)+' / '+total+'</b></div>';
+    var items=(p[4]||[]).map(function(x){return '<div>'+(x.d?'✓':'○')+' '+esc(x.t)+'</div>'}).join("")||'<div>'+(p[2]?'':'brief not logged for this date')+'</div>';
+    return '<details><summary><i style="background:'+p[3]+'"></i><span>'+p[0]+'</span><b>'+p[1]+' / '+p[2]+' ⌄</b></summary><div class="pie-items">'+items+'</div></details>';
+  }).join("");
+  document.getElementById("weeklyPie").innerHTML=[6,5,4,3,2,1,0].map(function(off){var ds=shiftDateStr(curDate,-off),r=dayPct(ds),dt=new Date(ds+"T12:00:00");
+    return '<button type="button" data-weekday="'+ds+'" class="'+(ds===curDate?'on':'')+'"><span class="ring" style="background:conic-gradient(#F2A7C3 '+r.pct+'%,#6F6488 0)"><i>'+r.pct+'%</i></span>'+dt.toLocaleDateString([],{weekday:'narrow'})+' '+dt.getDate()+'</button>';}).join("");
   var label=new Date(curDate+"T12:00:00").toLocaleDateString([], {weekday:"long",day:"numeric",month:"long",year:"numeric"});
   var rel=curDate===todayStr()?"Today · ":curDate===shiftDateStr(todayStr(),-1)?"Yesterday · ":curDate===shiftDateStr(todayStr(),1)?"Tomorrow · ":"";
   document.getElementById("pieDateLabel").textContent=rel+label;
@@ -1555,7 +1571,8 @@ function renderPie(){
 }
 document.getElementById("pieCard").addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return;
-  if(b.dataset.pieday!==undefined) curDate=shiftDateStr(curDate,+b.dataset.pieday);
+  if(b.dataset.weekday) curDate=b.dataset.weekday;
+  else if(b.dataset.pieday!==undefined) curDate=shiftDateStr(curDate,+b.dataset.pieday);
   else if(b.hasAttribute("data-pietoday")) curDate=todayStr();
   else return;
   dateInput.value=curDate; renderDay();
@@ -1569,9 +1586,10 @@ function renderDay(){
   }).join("");
   document.getElementById("pushNote").value=d.push.note||"";
   document.getElementById("pushStatus").textContent=pushStatusText(d);
-  document.getElementById("top3").innerHTML=d.top.map(function(x,i){
+  document.getElementById("top3").innerHTML=d.top.slice(0,3).map(function(x,i){
     return '<div class="top3"><span class="num">0'+(i+1)+'</span><input type="checkbox" data-topdone="'+i+'" '+(x.d?"checked":"")+' aria-label="Top '+(i+1)+' done"><input type="text" data-top="'+i+'" class="'+(x.d?"done":"")+'" value="'+esc(x.t)+'" placeholder="Priority '+(i+1)+'"></div>';
   }).join("");
+  document.getElementById("taskList").innerHTML=d.top.slice(3).map(function(x,j){var i=j+3;return '<label class="check '+(x.d?"done":"")+'"><input type="checkbox" data-topdone="'+i+'" '+(x.d?"checked":"")+'><span><span class="t">'+esc(x.t)+'</span></span></label>'}).join("")||'<p class="muted">No extra tasks.</p>';
   document.getElementById("habits").innerHTML=HABITS.map(function(h){
     var on=!!d.habits[h[0]];
     return '<label class="check '+(on?"done":"")+'"><input type="checkbox" data-habit="'+esc(h[0])+'" '+(on?"checked":"")+'><span><span class="t">'+esc(h[0])+'</span><br><span class="d">'+esc(h[1])+'</span></span></label>';
@@ -1784,7 +1802,7 @@ function renderRoute(){
     });
     html+='</div>';
   });
-  document.getElementById("routeList").innerHTML=html;
+  document.getElementById("routeList").innerHTML=html; var fr=document.getElementById("futureRouteList"); if(fr)fr.innerHTML=html;
   renderRouteCount();
 }
 document.getElementById("routeList").addEventListener("change",function(e){
@@ -2533,7 +2551,7 @@ function startSync(){
 }
 function renderBtn(){
   var b=el('syncBtn');if(!b)return;
-  b.textContent=user?('Sync on \u00b7 '+(user.email||'signed in')+' — tap to sign out'):'Sign in with Google to auto-sync both planners';
+  b.textContent=user?('Sync on \u00b7 '+(user.email||'signed in')+' — tap to sign out'):'Sign in with Google — My 2027 Planner sync';
 }
 function inject(){
   var pie=el('pieCard');if(!pie||el('syncCard'))return;
