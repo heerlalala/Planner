@@ -1022,7 +1022,7 @@ input[type=date]::-webkit-date-and-time-value{color:var(--ink);-webkit-text-fill
 <p class="small" id="monthTotals"></p>
 <div class="phase">Your data</div>
 <details><summary>Backup, export &amp; reset</summary>
-<p style="margin-top:0">Everything you type saves automatically in this browser on this device. It does <strong>not</strong> sync between devices — export a backup now and then, import it wherever you open the planner next. On iPhone: Safari → <strong>Share</strong> → <strong>Add to Home Screen</strong> for one-tap mornings.</p>
+<p style="margin-top:0">Everything you type saves automatically in this browser on this device. Signed in with Google (the sync button under the pie), ticks and data auto-sync with your private planner; signed out, this copy only. Export a backup now and then either way. On iPhone: Safari → <strong>Share</strong> → <strong>Add to Home Screen</strong> for one-tap mornings.</p>
 <p class="muted" id="lastSaved"></p>
 <div class="row">
 <button class="btn" id="exportBtn">Export backup (JSON)</button>
@@ -1178,6 +1178,26 @@ if(!state || typeof state!=="object" || Array.isArray(state)) state = seed();
   });
   state.goals=state.goals.filter(function(g){return g && typeof g==="object"});
   state.milestones=state.milestones.filter(function(m){return m && typeof m==="object"});
+  /* Sync parity shape (28 Dec 2026): the private planner exports each day
+     as top3 + tasks, with top duplicating tasks (or top3 when no tasks).
+     This planner's top is Top 3 + tasks combined. Rebuild it once at load
+     so a private-side Top 3 is never hidden / tasks never shown as Top 3,
+     and persist so the sync bundle pushes the combined shape back. */
+  var parityChanged=false;
+  Object.keys(state.days).forEach(function(ds){
+    var d=state.days[ds]; if(!d||typeof d!=="object")return;
+    if(!Array.isArray(d.top3)||!Array.isArray(d.tasks))return;
+    var top=Array.isArray(d.top)?d.top:[];
+    var privateShape=JSON.stringify(top)===JSON.stringify(d.tasks)
+      || JSON.stringify(top)===JSON.stringify(d.top3) && d.tasks.length>0
+      || top.length===0;
+    if(!privateShape)return;
+    var head=d.top3.slice(0,3).map(function(x){return{t:(x&&x.t)||"",d:!!(x&&x.d)}});
+    while(head.length<3)head.push({t:"",d:false});
+    d.top=head.concat(d.tasks.map(function(x){return{t:(x&&x.t)||"",d:!!(x&&x.d)}}));
+    parityChanged=true;
+  });
+  if(parityChanged){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 })();
 function ensurePhotos(){
   if(!Array.isArray(state.photos)) state.photos=[];
@@ -1491,7 +1511,16 @@ function applyNightly20261227(){
 safeMigration(applyNightly20261227);
 
 var saveTimer=null;
+function deriveParityFields(){
+  Object.keys(state.days||{}).forEach(function(ds){
+    var d=state.days[ds]; if(!d||typeof d!=="object"||!Array.isArray(d.top))return;
+    var named=function(x){return x&&x.t&&String(x.t).trim()};
+    d.top3=d.top.slice(0,3).filter(named).map(function(x){return{t:String(x.t),d:!!x.d}});
+    d.tasks=d.top.slice(3).filter(named).map(function(x){return{t:String(x.t),d:!!x.d}});
+  });
+}
 function save(){
+  deriveParityFields();
   state.savedAt = new Date().toISOString();
   var ok=true, stripped=false;
   try{ localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -1579,8 +1608,19 @@ document.querySelector(".subnav").addEventListener("click",function(e){
 
 /* ---- today ---- */
 function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
-var curDate=todayStr();
+var curDate=todayStr(), loadedToday=curDate;
 document.getElementById("todayLabel").textContent=new Date().toLocaleDateString([], {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+/* Left open past midnight (28 Dec 2026): roll to the new day instead of
+   quietly ticking into yesterday. Only if she was viewing "today" —
+   a deliberately browsed past/future date stays put. */
+function rolloverDay(){
+  var now=todayStr(); if(now===loadedToday)return;
+  var wasToday=curDate===loadedToday; loadedToday=now;
+  document.getElementById("todayLabel").textContent=new Date().toLocaleDateString([], {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  if(wasToday){curDate=now;var di=document.getElementById("dayDate");if(di)di.value=curDate;renderDay();}
+}
+setInterval(rolloverDay,30000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)rolloverDay()});
 var dateInput=document.getElementById("dayDate"); dateInput.value=curDate;
 dateInput.addEventListener("change",function(){ if(dateInput.value){curDate=dateInput.value; renderDay();} });
 var PUSH_ITEMS=[
@@ -1622,13 +1662,21 @@ var CANON_GOALS=[{"id": "g1", "title": "Land a technical internship", "area": "C
 safeMigration(function parity20261226(){ if(state.parity20261226) return; state.goals=JSON.parse(JSON.stringify(CANON_GOALS));
  var d26=state.days&&state.days["2026-12-26"]; if(d26){ (d26.top||[]).forEach(function(x){if(x&&/FileSure: record video/.test(x.t||""))x.d=true}); d26.done="FileSure submitted. Marketing videos skipped — no digital/social marketing internships."; }
  state.parity20261226=true; try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){} });
-function dayParts(ds){ var d=(state.days&&state.days[ds])||{top:[],habits:{},push:{}}; var tops=(d.top||[]).filter(function(x){return x&&x.t&&x.t.trim()});
+function dayParts(ds){ var d=(state.days&&state.days[ds])||{top:[],habits:{},push:{}};
+ var named=function(x){return x&&x.t&&x.t.trim()};
+ var top3Items=(d.top||[]).slice(0,3).filter(named), taskItems=(d.top||[]).slice(3).filter(named);
  var pushSet=!!(d.push&&(PUSH_ITEMS.some(function(p){return d.push[p[0]]})||(d.push.note&&d.push.note.trim())));
- var parts=[["Top 3",tops.slice(0,3).filter(function(x){return x.d}).length,Math.min(3,tops.length),"#F2A7C3",tops.slice(0,3)],
- ["Tasks",tops.slice(3).filter(function(x){return x.d}).length,Math.max(0,tops.length-3),"#A9C7F2",tops.slice(3)],
+ var parts=[["Top 3",top3Items.filter(function(x){return x.d}).length,top3Items.length,"#F2A7C3",top3Items],
+ ["Tasks",taskItems.filter(function(x){return x.d}).length,taskItems.length,"#A9C7F2",taskItems],
  ["Habits",HABITS.filter(function(h){return d.habits&&d.habits[h[0]]}).length,HABITS.length,"#9FD8C0",HABITS.map(function(h){return {t:h[0],d:!!(d.habits&&d.habits[h[0]])}})]];
  if(pushSet)parts.push(["Daily push",PUSH_ITEMS.filter(function(p){return d.push[p[0]]}).length,PUSH_ITEMS.length,"#F2D492",PUSH_ITEMS.map(function(p){return {t:p[1],d:!!d.push[p[0]]}})]);
- parts.push(["Daily brief",d.brief?1:0,d.briefSet?1:0,"#C4B5E8",[]]);
+ /* Brief matches the private pie: markets / tech / world, 3 items.
+    (Before: counted 1 done over a 0 denominator when synced in.) */
+ if(d.brief&&typeof d.brief==="object"){
+   var briefItems=[["Markets",!!d.brief.markets],["Tech",!!d.brief.tech],["World",!!d.brief.world]]
+     .map(function(x){return{t:x[0],d:x[1]}});
+   parts.push(["Daily brief",briefItems.filter(function(x){return x.d}).length,3,"#C4B5E8",briefItems]);
+ }else parts.push(["Daily brief",0,0,"#C4B5E8",[]]);
  return parts; }
 function dayPct(ds){var p=dayParts(ds),done=p.reduce(function(a,x){return a+x[1]},0),tot=p.reduce(function(a,x){return a+x[2]},0);return {done:done,total:tot,pct:tot?Math.round(done/tot*100):0,parts:p};}
 function renderPie(){
@@ -2567,8 +2615,8 @@ function render(){var el=document.getElementById('openThreads');if(!el)return;
 var order={doing:0,open:1,parked:2,done:3,dropped:4};
 items.sort(function(a,b){return (order[a.status]-order[b.status])||String(b.touched).localeCompare(String(a.touched))});
 el.innerHTML=items.map(function(t){return '<div class="thread '+esc(t.status)+'"><h3>'+esc(t.title)+' <span class="pill-status">'+esc(t.status)+'</span></h3><div class="meta">Last touched: '+esc(t.touched)+'</div><p class="next"><b>Next:</b> '+esc(t.next||'—')+'</p><button data-act="doing" data-id="'+esc(t.id)+'">Doing</button><button data-act="carry" data-id="'+esc(t.id)+'">Carry</button><button data-act="parked" data-id="'+esc(t.id)+'">Park</button><button data-act="done" data-id="'+esc(t.id)+'">Done</button><button data-act="dropped" data-id="'+esc(t.id)+'">Drop</button></div>'}).join('')||'<p>Nothing still put up. Clear head.</p>';save()}
-document.addEventListener('click',function(e){var b=e.target.closest('#openThreads button[data-act]');if(b){var t=items.find(function(x){return x.id===b.dataset.id});if(t){t.status=b.dataset.act==='carry'?'open':b.dataset.act;t.touched=new Date().toISOString().slice(0,10);render()}return}
-if(e.target.id==='threadAdd'){var v=document.getElementById('threadNew').value.trim();if(!v)return;items.unshift({id:'t'+Date.now(),title:v,status:'open',next:document.getElementById('threadNext').value.trim(),touched:new Date().toISOString().slice(0,10)});document.getElementById('threadNew').value='';document.getElementById('threadNext').value='';render()}});
+document.addEventListener('click',function(e){var b=e.target.closest('#openThreads button[data-act]');if(b){var t=items.find(function(x){return x.id===b.dataset.id});if(t){t.status=b.dataset.act==='carry'?'open':b.dataset.act;t.touched=(function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(new Date());render()}return}
+if(e.target.id==='threadAdd'){var v=document.getElementById('threadNew').value.trim();if(!v)return;items.unshift({id:'t'+Date.now(),title:v,status:'open',next:document.getElementById('threadNext').value.trim(),touched:(function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(new Date())});document.getElementById('threadNew').value='';document.getElementById('threadNext').value='';render()}});
 render();
 })();
 </script>
@@ -2586,7 +2634,16 @@ function status(m){var e=el('syncStatus');if(e)e.textContent=m}
 function bundle(){
   var raw=localStorage.getItem(PKEY)||'{}',threads=localStorage.getItem(TKEY)||'[]',photos=null;
   var strippedLocal=false;
-  try{var s=JSON.parse(raw);strippedLocal=!!s.photosStrippedLocal;if(JSON.stringify(s).length>850000&&s.photos&&s.photos.length){photos=s.photos;s.photos=[];raw=JSON.stringify(s)}}catch(e){}
+  try{var s=JSON.parse(raw);strippedLocal=!!s.photosStrippedLocal;
+    /* Always push explicit top3/tasks derived from combined top, even if
+       a nightly migration wrote localStorage directly (28 Dec 2026). */
+    if(s.days&&typeof s.days==="object")Object.keys(s.days).forEach(function(ds){var d=s.days[ds];
+      if(!d||typeof d!=="object"||!Array.isArray(d.top))return;
+      var named=function(x){return x&&x.t&&String(x.t).trim()};
+      d.top3=d.top.slice(0,3).filter(named).map(function(x){return{t:String(x.t),d:!!x.d}});
+      d.tasks=d.top.slice(3).filter(named).map(function(x){return{t:String(x.t),d:!!x.d}});});
+    raw=JSON.stringify(s);
+    if(raw.length>850000&&s.photos&&s.photos.length){photos=s.photos;s.photos=[];raw=JSON.stringify(s)}}catch(e){}
   return{json:raw,threads:threads,photosStripped:!!photos||strippedLocal};
 }
 function hash(b){var h=0,str=b.json+'|'+b.threads;for(var i=0;i<str.length;i++){h=((h<<5)-h+str.charCodeAt(i))|0}return str.length+':'+h}
@@ -2618,19 +2675,23 @@ function applyRemote(d){
   }catch(e){status('Sync apply failed — local data kept.')}
 }
 var pushTimer=null;
-function push(){
+function push(immediate){
   if(!user||!db||applying)return;
   clearTimeout(pushTimer);
-  pushTimer=setTimeout(function(){
+  /* immediate (app hidden/closing): start the write now — a 1.2s debounce
+     timer may never fire once iOS freezes the page (28 Dec 2026). */
+  var run=function(){
     var b=bundle(),h=hash(b);if(h===lastHash||h===baseHash())return;
     db.doc('users/'+user.uid+'/planner/state').set({json:b.json,threads:b.threads,photosStripped:b.photosStripped,updatedAtMs:Date.now(),updatedBy:user.email},{merge:true})
     .then(function(){lastHash=h;setBase(h);status('Synced \u2713 '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(b.photosStripped?' (photos stay on this device)':''))})
     .catch(function(e){status('Sync failed ('+e.message+') — saved on this device.')});
-  },1200);
+  };
+  if(immediate)run();else pushTimer=setTimeout(run,1200);
 }
 window.__plannerSyncPush=push;
 setInterval(push,6000);
-document.addEventListener('visibilitychange',function(){if(document.hidden)push()});
+document.addEventListener('visibilitychange',function(){if(document.hidden)push(true)});
+window.addEventListener('pagehide',function(){push(true)});
 function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 var sdk=null;
 function ensureSdk(){
