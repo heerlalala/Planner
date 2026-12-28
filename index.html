@@ -1510,6 +1510,36 @@ function applyNightly20261227(){
 }
 safeMigration(applyNightly20261227);
 
+/* Nightly 28 Dec 2026: FraudLens built, CollabAdda form, FileSure declined, noon apps unconfirmed. */
+function applyNightly20261228(){
+  if(!state.nightlyUpdates||typeof state.nightlyUpdates!=="object")state.nightlyUpdates={};
+  if(state.nightlyUpdates["2026-12-28-nightly"])return;
+  var d=ensureDay("2026-12-28");
+  var add=[
+    {t:"FraudLens built locally + CollabAdda form submitted",d:true},
+    {t:"DevTrack: #5385 taken, no clean issue \u2014 draft email ready, decide send/skip by 31 Dec",d:true},
+    {t:"DeepThought assignment opened \u2014 skipped, sales-heavy role",d:true}
+  ];
+  add.forEach(function(c){var f=d.top.find(function(x){return x&&x.t===c.t});if(f)f.d=true;else d.top.push(c)});
+  d.top.forEach(function(x){if(x&&x.t&&x.t.indexOf("DevTrack: decide claim")===0)x.d=true});
+  if(!d.habits||typeof d.habits!=="object")d.habits={};
+  d.habits["Apply / follow up on internships"]=true;
+  d.done="FraudLens built locally (synthetic data) \u2014 no repo/live link yet. CollabAdda form submitted. DevTrack #5385 taken, draft email ready. DeepThought skipped (sales-heavy). FileSure declined. Ketto already under review. Noon 5 applications unconfirmed \u2014 0 confirmed, not counted. Money \u20b90.";
+  var d29=ensureDay("2026-12-29");
+  var carry=[
+    {t:"Check both planners on phone \u2014 tick/edit, pie, sync match",d:false},
+    {t:"Voyage: your own Google sign-in + save-a-trip test",d:false},
+    {t:"Decide: send DevTrack draft email or skip (deadline 31 Dec)",d:false},
+    {t:"Check both planners on phone \u2014 tick/edit, pie, sync match (carried)",d:false},
+    {t:"Voyage: your own Google sign-in + save-a-trip test (carried)",d:false},
+    {t:"Manually use Voyage, pick out errors and write feedback (carried)",d:false}
+  ];
+  carry.forEach(function(c){if(!d29.top.find(function(x){return x&&x.t===c.t}))d29.top.push(c)});
+  state.nightlyUpdates["2026-12-28-nightly"]=true;
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+}
+safeMigration(applyNightly20261228);
+
 var saveTimer=null;
 function deriveParityFields(){
   Object.keys(state.days||{}).forEach(function(ds){
@@ -2593,22 +2623,23 @@ if(state.savedAt) document.getElementById("saved").textContent="Your entries are
 (function(){
 var KEY='heer-open-threads-v1';
 var seed=[
-{id:'voyage',title:'Voyage Trip Planner',status:'open',next:'28 Dec if energy: manual use + sign-in/save test (carried). No rush',touched:'2026-12-27'},
+{id:'voyage',title:'Voyage Trip Planner',status:'open',next:'Tested/fixed 28 Dec (b0bfd949); your sign-in/save + manual feedback still carried. No rush',touched:'2026-12-28'},
 {id:'aura',title:'Aura',status:'parked',next:'Task list saved, do not push yet — review/Q&A, analyzer options, collaborators',touched:'2026-12-21'},
 {id:'cert',title:'Certification — Semrush SEO Essentials done',status:'done',next:'Google GA4 next, when you choose',touched:'2026-12-24'},
-{id:'intern',title:'Internships',status:'doing',next:'27 Dec 5/5 remote >₹8k (Leading Bird, Save8 Design, Techwondoe, Betatest, Auroscale); no new replies; DevTrack #5385 decide 28 Dec, deadline 31 Dec; awaiting FileSure/Credex/interviews',touched:'2026-12-27'},
+{id:'intern',title:'Internships',status:'doing',next:'28 Dec noon apps unconfirmed (0 counted); CollabAdda form in; FileSure declined; DeepThought skipped; DevTrack draft email decide by 31 Dec',touched:'2026-12-28'},
 {id:'cv',title:'CV / Portfolio',status:'open',next:'Final CV approved 23 Dec; portfolio case pages ready, push on go-ahead',touched:'2026-12-23'},
 {id:'plannerapp',title:'Planner downloadable app',status:'parked',next:'Saved for later — build only when Heer says go',touched:'2026-12-22'},
 {id:'alcohol',title:'Alcohol recipe app',status:'parked',next:'Separate app, not built yet',touched:'2026-12-21'},
-{id:'filesure',title:'FileSure — submitted 26 Dec',status:'done',next:'Submitted with video + full AI-chat .md exports. Nothing to chase — wait for outcome',touched:'2026-12-26'},
+{id:'filesure',title:'FileSure — declined 28 Dec',status:'done',next:'Closed unless you reply asking re-check. Rests until you say',touched:'2026-12-28'},
+{id:'fraudlens',title:'FraudLens — built locally, not published',status:'open',next:'Synthetic-data demo built 28 Dec; publish route when you say',touched:'2026-12-28'},
 {id:'nmims',title:'NMIMS results Sem V + VII',status:'open',next:'Photocopy window passed 26 Dec; only if you want, check revaluation. Otherwise let it rest',touched:'2026-12-26'},
 {id:'carousel',title:'Instagram 2026 carousel — draft v2 ready',status:'open',next:'Review v2 when you feel like it; nothing posted, post only on your go',touched:'2026-12-25'},
 {id:'meterline',title:'Meterline — Supabase paused, live page loads',status:'parked',next:'Live page + form load fine 27 Dec; calculate/save untested. Unpause only if saved reports needed. Credex awaiting',touched:'2026-12-27'},
 {id:'jarvis',title:'JARVIS',status:'parked',next:'Parked — no JARVIS, brain lives in planner',touched:'2026-12-23'},
-{id:'plannerparity',title:'2027 Planner — parity + tick/edit fixed',status:'open',next:'Phone check still pending 27 Dec, carried 28 Dec: hard refresh, tick one item in both, tell Muse if pie/sync match',touched:'2026-12-27'}];
+{id:'plannerparity',title:'2027 Planner — parity + tick/edit fixed',status:'open',next:'Sync fix pushed c312fd7 28 Dec; phone check still pending: hard refresh, tick one item in both, tell Muse if pie/sync match',touched:'2026-12-28'}];
 var items;try{items=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){items=seed}
 if(!Array.isArray(items))items=seed;items=items.filter(function(t){return t&&typeof t==='object'&&t.id});
-if(!localStorage.getItem(KEY+'-20261227-nightly')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20261227-nightly','1')}catch(e){}}
+if(!localStorage.getItem(KEY+'-20261228-nightly')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20261228-nightly','1')}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
 function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function render(){var el=document.getElementById('openThreads');if(!el)return;
