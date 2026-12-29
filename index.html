@@ -85,6 +85,18 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin
 .horoscope-card .horo-box{background:rgba(255,246,236,.10);border:1px solid rgba(255,246,236,.22);border-radius:14px;padding:10px 12px;font-size:13.5px}
 .horoscope-card .horo-box b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F2D492;margin-bottom:3px}
 .horoscope-card .horo-signs{margin-top:12px;font-size:12px;color:#E9C9E4}
+.horoscope-card .horo-nav{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.horoscope-card .horo-nav button{background:rgba(255,246,236,.12);border:1px solid rgba(255,246,236,.3);color:#FFF6EC;border-radius:999px;min-width:38px;min-height:38px;font:inherit;font-size:16px;cursor:pointer;padding:4px 10px}
+.horoscope-card .horo-nav button:active{transform:scale(.96)}
+.horoscope-card .horo-dots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}
+@media(max-width:520px){.horoscope-card .horo-dots{grid-template-columns:1fr 1fr}}
+.horoscope-card .horo-dotbox{background:rgba(255,246,236,.10);border:1px solid rgba(255,246,236,.22);border-radius:14px;padding:10px 12px;font-size:13.5px;text-align:center}
+.horoscope-card .horo-dotbox b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F2D492;margin-bottom:4px}
+.horoscope-card .horo-dotbox .dots{letter-spacing:3px;color:#F2D492;font-size:14px}
+.horoscope-card .horo-dotbox .dots .off{color:rgba(255,246,236,.35)}
+.horoscope-card .horo-why{margin-top:12px;font-size:12.5px;color:#E9C9E4}
+.horoscope-card .horo-why summary{cursor:pointer;color:#F2D492;font-weight:600;padding:6px 0}
+.horoscope-card .horo-why ul{margin:6px 0 0;padding-left:18px;line-height:1.55}
 /* daily pie */
 .pie-card{background:linear-gradient(135deg,#FFF7F0,#FDF0F5 55%,#EEF6FF);border-color:#F3D9E4}
 .pie-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
@@ -605,14 +617,16 @@ input[type=date]::-webkit-date-and-time-value{color:var(--ink);-webkit-text-fill
 
 
 <div class="card horoscope-card" id="dailyHoroscope" aria-label="Daily horoscope">
-<div class="row"><h2 style="flex:1;font-size:21px">Daily <em>horoscope</em></h2><span class="pill shrink horo-date" id="horoDate"></span></div>
+<div class="row"><h2 style="flex:1;font-size:21px">Daily <em>horoscope</em></h2><span class="horo-nav"><button type="button" id="horoPrev" aria-label="Previous day horoscope">&#8249;</button><span class="pill shrink horo-date" id="horoDate"></span><button type="button" id="horoNext" aria-label="Next day horoscope">&#8250;</button></span></div>
 <p class="horo-head" id="horoHeadline"></p>
 <p class="horo-read" id="horoReading"></p>
+<div class="horo-dots" id="horoDots"></div>
 <div class="horo-grid">
-<div class="horo-box"><b>Focus</b><span id="horoFocus"></span></div>
-<div class="horo-box"><b>Gently avoid</b><span id="horoAvoid"></span></div>
+<div class="horo-box"><b>One small move</b><span id="horoMove"></span></div>
+<div class="horo-box"><b>Lucky today</b><span id="horoLucky"></span></div>
 </div>
-<p class="horo-signs">Virgo rising · Moon in Cancer · Aquarius sun · Shani × Guru until 20 Apr 2028 — a reflective lens, not a promise.</p>
+<details class="horo-why" id="horoWhy"><summary>Why this reading?</summary><ul id="horoWhyList"></ul></details>
+<p class="horo-signs">Virgo rising &middot; Ketu 1st &middot; Rahu Pisces 7th &middot; Moon Cancer/Punarvasu &middot; Budh in Aquarius &middot; Aquarius sun &middot; Shani &times; Guru &times; Ketu &mdash; a reflective lens, not a promise.</p>
 </div>
 
 <button class="dasha-card" data-goto="future" data-future="chart" aria-label="Open your Mahadasha chart">
@@ -2810,25 +2824,141 @@ setTimeout(fixDates,600);
 </script>
 
 <script>
-/* Daily horoscope — deterministic by IST date, same all day. Reflective only. */
+/* Daily horoscope — computed each day (noon IST) from Moon sign/nakshatra, tithi and
+   weekday lord, read against Heer's kundli + Aquarius sun. Same method as private
+   planner so both give the same reading. Reflective only. */
 (function(){
-var R = [["Small reps, real proof", "Virgo rising wants order; your Aquarius sun wants the bigger picture. Shani × Guru favours one finished rep over ten plans today.", "Finish one visible thing — an application, a page of calculus, a commit.", "Rewriting the whole plan instead of doing the next step."], ["Moon first, then the list", "Moon in Cancer asks for emotional steadiness before productivity. A calm start makes your Virgo system actually work.", "Eat properly, message someone safe, then open the Top 3.", "Starting the day by comparing yourself with anyone."], ["Build like it will pay you", "Jupiter in your 2nd house links learning to money. Today a skill you practise quietly is tomorrow's stipend logic.", "One hour of building or study that goes on the CV.", "Spending to feel productive."], ["Calculus is a Shani subject", "Shani rewards slow, repeated practice — exactly how calculus is passed. Guru says understand, don't memorise blindly.", "25 minutes of problems, errors written down, no phone.", "Cramming formulas without solving a single question."], ["Space is not distance", "Rahu in the 7th can idealise people; Ketu in the 1st needs room to breathe. Both can be true without a fight.", "Say what you need plainly, early and kindly.", "Testing whether someone chases you."], ["Aquarius ideas, Virgo execution", "Your Aquarius sun sees the future version; Virgo rising builds the staircase. Pick the idea with the shortest first step.", "Write the idea, then do step one today itself.", "Collecting five new ideas and starting none."], ["Money follows proof", "With Jupiter in Libra in the 2nd, value grows through partnership and presentation. Show the work, don't just hold it.", "Share one proof link or update one portfolio line.", "Waiting to feel 'ready enough' to be seen."], ["Rest is also a remedy", "Moon in Cancer plus Shani timing: tiredness is information, not failure. A rested Heer learns faster.", "A walk, water, and a real pause before evening work.", "Pushing through a headache to prove discipline."], ["Poetry counts as work", "Venus in Sagittarius in the 4th keeps creativity close to home. A few honest lines feed the builder in you.", "Ten minutes of writing, unedited, just for you.", "Judging a first draft like a final product."], ["One clear line today", "Too many options is the Rahu-7th fog; your chart's antidote is Mercury-style sorting — piles, then one line.", "Sort today's list into do / later / drop.", "Saying yes to everything that arrives."], ["Learn in public, gently", "Guru Antardasha favours teachers and mentors. Asking one good question can save a week of guessing.", "Ask, apply, or DM one person who knows more.", "Pretending you understood when you didn't."], ["Home energy, world plans", "Venus in the 4th steadies you; Aquarius sun pulls you outward. Both: ground first, then dream big.", "Tidy one corner, then plan one future thing.", "Making big decisions while feeling unsettled."], ["The boring rep wins", "Shani Mahadasha is unglamorous on purpose. Applications, revisions, reps — this is the foundation phase.", "Five applications or one full revision set.", "Skipping the basics for a shiny new tool."], ["Feelings are data", "Moon in Punarvasu returns and renews. If yesterday felt heavy, today can genuinely reset — let it.", "Name the feeling in one line, then choose one task.", "Carrying yesterday's mood as today's verdict."], ["Earn by being useful", "Jupiter in the 2nd: income grows when your skill solves someone's real problem. Think usefulness, not luck.", "Improve one thing a real user would touch.", "Building features nobody asked for."], ["Study like a builder", "Virgo rising learns by systems. Break calculus into types of problems, not one giant subject.", "One problem type, fully, with examples.", "Reading solutions without writing anything."], ["Different worlds attract", "Rahu in Pisces in the 7th draws people from different backgrounds. Curiosity is fine; keep your own centre.", "Listen more than you perform today.", "Losing your routine for someone else's chaos."], ["Aquarius needs air", "Your sun sign needs novelty and ideas. Feed it deliberately so it doesn't hijack the schedule.", "One new article, video or conversation — time-boxed.", "Doom-scrolling and calling it research."], ["Quiet money day", "Venus and Jupiter both favour value over noise today. Small savings and clear numbers calm the mind.", "Check the money picture once, honestly, no drama.", "Avoiding numbers because they feel heavy."], ["Body before brain", "Shani rules the long game; health is its first ledger. Movement today is study insurance.", "Walk or stretch before the longest sitting stretch.", "Sitting all day and calling it focus."], ["Finish, then polish", "Virgo rising can polish forever. Guru says ship the good version and learn from real feedback.", "Send or submit the good-enough version.", "One more redesign instead of one submission."], ["Your voice is an asset", "Budh comes in 2028, but the voice is built now — explaining, writing, presenting your work.", "Explain one project aloud in plain words.", "Hiding behind the work without narrating it."], ["Family and foundations", "Jupiter in the 2nd ties family, values and money together. A small grounded conversation helps.", "One honest, calm conversation at home.", "Money talk when everyone is already tired."], ["Renewal is your pattern", "Punarvasu Moon: you return, you rebuild, you rise again. A setback is a chapter, not the story.", "Restart the one habit that slipped.", "Declaring the whole week ruined."], ["Systems over pressure", "Your 10th lord Mercury sits in Aquarius — career through systems and tech. Build the system once.", "Automate or template one repeated task.", "Relying on motivation alone."], ["Love with breathing room", "Ketu in the 1st: you recharge alone. Needing space doesn't make you cold; communicate it warmly.", "Take your hour, then come back present.", "Disappearing without a word."], ["Learn the money language", "Guru expands what you study. Finance basics now make the first stipend go further later.", "20 minutes on one money concept.", "Investing in anything you can't explain."], ["Creative home, creative work", "Venus in Sagittarius wants beauty with meaning. Your space can quietly support your ambition.", "One small upgrade to your desk or corner.", "Waiting for the perfect setup to start."], ["Proof over potential", "Shani asks: what exists because of today? One artefact beats a day of intentions.", "Create one thing you can point to tonight.", "Planning tomorrow to avoid today."], ["Gentle ambition", "Aquarius sun dreams of the world; Moon in Cancer wants home. The route holds both — sequence, not pressure.", "One step toward the far goal, sized for today.", "Measuring today against the 2032 picture."], ["Ask, don't assume", "Rahu in the 7th can read minds that aren't there. A direct question clears most fog.", "Ask the direct question, kindly.", "Building a story from silence."], ["The foundation is working", "Shani × Guru until Apr 2028: discipline expanded by learning. Slow-looking days are compounding.", "Trust the reps; tick the pie honestly.", "Calling slow progress no progress."]];
-function istParts(){
+var SIGNS=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+var NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+var NAK_LORDS=['Ketu','Shukra','Surya','Chandra','Mangal','Rahu','Guru','Shani','Budh'];
+var TITHI=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi','Purnima'];
+var DAY_LORDS=['Surya','Chandra','Mangal','Budh','Guru','Shukra','Shani']; /* Sun..Sat */
+var LORD_CLAUSE={Surya:'visibility and one clear decision',Chandra:'steadiness first, then the list',Mangal:'action over overthinking — move the body, then the task',Budh:'sorting, writing and explaining — your Mercury strength',Guru:'learning, mentors and asking the good question',Shukra:'beauty, ease and one kind conversation',Shani:'slow reps and finishing what is already open'};
+var LORD_COLOUR={Surya:'marigold',Chandra:'pearl white',Mangal:'deep red',Budh:'emerald green',Guru:'turmeric yellow',Shukra:'rose pink',Shani:'deep plum'};
+/* house from Virgo lagna: [headline, clause, small move, work, money, heart, energy] */
+var HOUSE=[
+['You, reset','Moon over your 1st house and Ketu: body and mood lead today — how you start decides how it goes.','One hour that is only yours, then the Top 3.',4,3,3,4],
+['Value what you have','Moon in your 2nd house with Guru\u2019s money-and-family theme: clear numbers calm the mind.','Check one money number honestly, no drama.',3,4,3,3],
+['Say it plainly','Moon in your 3rd house: short messages, siblings-and-skills energy, courage in small doses.','Send the one message you have been drafting in your head.',4,3,4,4],
+['Home first','Moon in your 4th house near Venus\u2019s comfort zone: ground yourself before reaching outward.','Tidy one corner, eat properly, then work.',3,3,4,3],
+['Create, don\u2019t perform','Moon in your 5th house: play, poetry and learning for its own sake feed the builder in you.','Ten unedited minutes of writing or making.',3,2,4,4],
+['Systems over pressure','Moon in your 6th house with Budh in Aquarius: career through systems — fix the process once.','Template or automate one repeated task.',5,3,2,3],
+['Space is not distance','Moon in your 7th house over Rahu in Pisces: different worlds attract; keep your own centre while you listen.','Ask the direct question, kindly, instead of guessing.',3,3,5,3],
+['Quiet, then clear','Moon in your 8th house: shared money, secrets and deep research — go slow and verify.','Read the fine print once before saying yes.',2,3,2,2],
+['Bigger picture day','Moon in your 9th house: teachers, travel dreams and philosophy — Aquarius sun approves.','One hour of learning that widens the map.',4,3,3,4],
+['Proof over potential','Moon in your 10th house: work is visible today — one artefact beats a day of intentions.','Ship or submit the good-enough version.',5,4,2,4],
+['People who get it','Moon in your 11th house with your natal Moon\u2019s gains theme: friends, networks and wishes move.','Message one person who could open a door.',4,4,4,4],
+['Rest is also a remedy','Moon in your 12th house: retreat, sleep and behind-the-scenes work restore more than pushing.','A real pause before evening work; no guilt.',2,2,3,2]];
+function norm(x){return ((x%360)+360)%360;}
+function rad(d){return d*Math.PI/180;}
+/* Low-precision Sun/Moon longitudes (Meeus), tropical degrees. */
+function longitudes(jd){
+  var T=(jd-2451545)/36525;
+  var Lp=218.3164477+481267.88123421*T, D=297.8501921+445267.1114034*T,
+      M=357.5291092+35900.0502909*T, Mp=134.9633964+477198.8675055*T,
+      F=93.2720950+483202.0175233*T;
+  var moon=Lp+6.289*Math.sin(rad(Mp))+1.274*Math.sin(rad(2*D-Mp))+0.658*Math.sin(rad(2*D))
+           +0.214*Math.sin(rad(2*Mp))-0.186*Math.sin(rad(M))-0.114*Math.sin(rad(2*F));
+  var L0=280.46646+36000.76983*T+0.0003032*T*T, Ms=357.52911+35999.05029*T-0.0001537*T*T;
+  var sun=L0+(1.914602-0.004817*T)*Math.sin(rad(Ms))+(0.019993-0.000101*T)*Math.sin(rad(2*Ms))+0.000289*Math.sin(rad(3*Ms));
+  return {moon:norm(moon),sun:norm(sun)};
+}
+function compute(y,m,d){
+  var noonUTC=Date.UTC(y,m-1,d,6,30); /* noon IST */
+  var jd=noonUTC/86400000+2440587.5;
+  var L=longitudes(jd);
+  var yearFrac=y+(Date.UTC(y,m-1,d)-Date.UTC(y,0,1))/31557600000;
+  var ayanamsa=23.85306+(yearFrac-2000)*0.013969; /* Lahiri, approx */
+  var sid=norm(L.moon-ayanamsa);
+  var signIdx=Math.floor(sid/30), nakIdx=Math.floor(sid/(360/27));
+  var pada=Math.floor((sid%(360/27))/(360/108))+1;
+  var elong=norm(L.moon-L.sun), tithi=Math.floor(elong/12)+1;
+  var paksha=tithi<=15?'Shukla':'Krishna';
+  var tithiName=tithi===30?'Amavasya':TITHI[(tithi-1)%15];
+  var weekday=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+  var lord=DAY_LORDS[weekday];
+  var house=((signIdx-5)%12+12)%12+1; /* from Virgo lagna */
+  var tropIdx=Math.floor(L.moon/30);
+  var westHouse=((tropIdx-10)%12+12)%12+1; /* from Aquarius sun */
+  return {y:y,m:m,d:d,weekday:weekday,lord:lord,sid:sid,sign:SIGNS[signIdx],signIdx:signIdx,
+    degInSign:sid%30,nak:NAK[nakIdx],nakIdx:nakIdx,nakLord:NAK_LORDS[nakIdx%9],pada:pada,
+    tithi:tithi,tithiName:tithiName,paksha:paksha,elong:elong,house:house,
+    tropSign:SIGNS[tropIdx],tropDeg:L.moon%30,westHouse:westHouse,ayanamsa:ayanamsa};
+}
+function ordinal(n){return n+(n===1?'st':n===2?'nd':n===3?'rd':'th');}
+function clampScore(n){return Math.max(1,Math.min(5,n));}
+function reading(c){
+  var h=HOUSE[c.house-1];
+  var special='';
+  if(c.sign==='Virgo')special=', crossing your 1st-house Ketu';
+  else if(c.sign==='Pisces')special=', over Rahu in your 7th';
+  else if(c.sign==='Cancer')special=', over your natal Moon in Cancer/Punarvasu';
+  else if(c.sign==='Aquarius')special=', over Budh in Aquarius';
+  var scores=[h[3],h[4],h[5],h[6]];
+  if(c.lord==='Mangal'||c.lord==='Surya')scores[3]+=1;
+  if(c.lord==='Budh'||c.lord==='Guru')scores[0]+=1;
+  if(c.lord==='Shukra')scores[2]+=1;
+  if(c.lord==='Shani')scores[0]+=1;
+  if(c.paksha==='Krishna')scores[3]-= (c.tithi>=26?1:0);
+  if(c.house===1||c.house===10)scores[0]+=0;
+  scores=scores.map(clampScore);
+  var text='Moon is in '+c.sign+' ('+c.nak+'), your '+ordinal(c.house)+' house from Virgo rising'+special+'. '
+    +h[1]+' '+c.lord+'\u2019s day with '+c.paksha+' '+c.tithiName+' favours '+LORD_CLAUSE[c.lord]+'. '
+    +'Shani \u00d7 Guru \u00d7 Ketu running now keeps the method: slow proof, learn as you go, less noise. '
+    +'Aquarius-sun side: Western Moon in '+c.tropSign+', your '+ordinal(c.westHouse)+' house from the Sun.';
+  return {headline:h[0],text:text,move:h[2],scores:scores,
+    colour:LORD_COLOUR[c.lord],number:((c.tithi+c.nakIdx+c.house)%9)+1};
+}
+function istToday(){
   try{
-    var f=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'});
-    var p=f.format(new Date()).split('-'); return {y:+p[0],m:+p[1],d:+p[2]};
+    var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');
+    return {y:+p[0],m:+p[1],d:+p[2]};
   }catch(e){var n=new Date();return{y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate()};}
 }
-function render(){
-  var t=istParts();
-  var days=Math.floor(Date.UTC(t.y,t.m-1,t.d)/86400000);
-  var r=R[((days%R.length)+R.length)%R.length];
-  var label=new Date(Date.UTC(t.y,t.m-1,t.d)).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-  var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};
-  set('horoDate',label); set('horoHeadline',r[0]); set('horoReading',r[1]);
-  set('horoFocus',r[2]); set('horoAvoid',r[3]);
+var base=istToday();
+try{
+  var q=new URLSearchParams(location.search).get('horo');
+  if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)){var qp=q.split('-');base={y:+qp[0],m:+qp[1],d:+qp[2]};}
+}catch(e){}
+var offset=0;
+function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+function dots(n,label){
+  var out='';
+  for(var i=1;i<=5;i++)out+='<span class="'+(i<=n?'':'off')+'">\u25cf</span>';
+  return '<span class="dots" role="img" aria-label="'+label+' '+n+' of 5">'+out+'</span>';
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
+function render(){
+  var dt=new Date(Date.UTC(base.y,base.m-1,base.d+offset));
+  var c=compute(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate());
+  var r=reading(c);
+  var label=dt.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  set('horoDate',label+(offset===0?' \u00b7 today':''));
+  set('horoHeadline',r.headline);
+  set('horoReading',r.text);
+  set('horoMove',r.move);
+  set('horoLucky',r.colour+' \u00b7 number '+r.number);
+  var labels=['Work','Money','Heart','Energy'], html='';
+  for(var i=0;i<4;i++)html+='<div class="horo-dotbox"><b>'+labels[i]+'</b>'+dots(r.scores[i],labels[i])+'</div>';
+  var dotsEl=document.getElementById('horoDots'); if(dotsEl)dotsEl.innerHTML=html;
+  var why=[
+    'Moon (sidereal, Lahiri): '+c.sign+' '+c.degInSign.toFixed(1)+'\u00b0 \u2014 '+c.nak+' pada '+c.pada+' (nakshatra lord '+c.nakLord+'), your '+ordinal(c.house)+' house from Virgo rising.',
+    'Tithi: '+c.paksha+' '+c.tithiName+' (Moon\u2013Sun elongation '+c.elong.toFixed(1)+'\u00b0 at noon IST).',
+    'Weekday lord: '+c.lord+'. Dasha running: Shani \u00d7 Guru \u00d7 Ketu.',
+    'Western: Moon in '+c.tropSign+' '+c.tropDeg.toFixed(1)+'\u00b0, '+ordinal(c.westHouse)+' house from your Aquarius Sun.',
+    'Computed at noon IST with standard low-precision formulas (ayanamsa ~'+c.ayanamsa.toFixed(2)+'\u00b0); near a sign/nakshatra boundary the change can fall a few hours either side. Reflective only \u2014 not a promise.'
+  ];
+  var ul=document.getElementById('horoWhyList');
+  if(ul)ul.innerHTML=why.map(function(w){return '<li>'+w+'</li>';}).join('');
+  window.__horoLast={compute:c,reading:r};
+}
+window.__horoCompute=compute;
+function wire(){
+  var prev=document.getElementById('horoPrev'), next=document.getElementById('horoNext');
+  if(prev)prev.addEventListener('click',function(){offset-=1;render();});
+  if(next)next.addEventListener('click',function(){offset+=1;render();});
+  render();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
 })();
 </script>
 </body>
