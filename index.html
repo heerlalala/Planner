@@ -1610,6 +1610,34 @@ function applyNightly20261229(){
 }
 safeMigration(applyNightly20261229);
 
+/* Nightly 30 Dec 2026: 3/5 apps, Save8 invite, ISP/KPMG skipped. */
+function applyNightly20261230(){
+  if(!state.nightlyUpdates||typeof state.nightlyUpdates!=="object")state.nightlyUpdates={};
+  if(state.nightlyUpdates["2026-12-30-nightly"])return;
+  var d=ensureDay("2026-12-30");
+  var add=[{t:"3/5 clean applications submitted (AKS Tech, OpalCode, Intelgrader)",d:true}];
+  add.forEach(function(c){var f=d.top.find(function(x){return x&&x.t===c.t});if(f)f.d=true;else d.top.push(c)});
+  if(!d.habits||typeof d.habits!=="object")d.habits={};
+  d.habits["Apply / follow up on internships"]=true;
+  d.done="3/5 clean applications (AKS Tech, OpalCode, Intelgrader), shortfall not padded; Techwondoe sent uncounted. Save8 Design interview invite arrived, decision pending (best by 1 Jan 5:21pm). Internshala Student Partner skipped; KPMG post assessed skip. Freelance-sites post saved: Peerlist + Contra later. Money \u20b90.";
+  var d31=ensureDay("2026-12-31");
+  var carry=[
+    {t:"OST dashboard: review it, say like it or changes (due 3 Jan)",d:false},
+    {t:"Save8 Design interview: decide take or skip (best by 1 Jan 5:21pm)",d:false},
+    {t:"Calculus 28 Jan: send syllabus/topics for study plan (top priority)",d:false},
+    {t:"Uniqlo Tokyo: rough essay points in your own words (carried)",d:false},
+    {t:"Voyage: your own Google sign-in + save-a-trip test (carried)",d:false},
+    {t:"Confirm private planner opens on phone + both match (carried)",d:false},
+    {t:"Manually use Voyage, pick out errors and write feedback (carried)",d:false}
+  ];
+  carry.forEach(function(c){if(!d31.top.find(function(x){return x&&x.t===c.t}))d31.top.push(c)});
+  var goal=(state.goals||[]).find(function(g){return g.title==="Build an application rhythm I can keep"});
+  if(goal){goal.progress=40;goal.notes="Only >\u20b98k/month, tech only. 30 Dec 3/5 clean (AKS Tech, OpalCode, Intelgrader), shortfall not padded, rhythm stays 40%. Save8 interview decision pending. OST due 3 Jan. Money \u20b90.";}
+  state.nightlyUpdates["2026-12-30-nightly"]=true;
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+}
+safeMigration(applyNightly20261230);
+
 var saveTimer=null;
 function deriveParityFields(){
   Object.keys(state.days||{}).forEach(function(ds){
@@ -2693,10 +2721,10 @@ if(state.savedAt) document.getElementById("saved").textContent="Your entries are
 (function(){
 var KEY='heer-open-threads-v1';
 var seed=[
-{id:'voyage',title:'Voyage Trip Planner',status:'open',next:'30 Dec if energy: your sign-in + save-a-trip test; manual feedback carried. No rush',touched:'2026-12-29'},
+{id:'voyage',title:'Voyage Trip Planner',status:'open',next:'When energy: your sign-in + save-a-trip test; manual feedback carried. No rush',touched:'2026-12-30'},
 {id:'aura',title:'Aura',status:'parked',next:'Task list saved, do not push yet — review/Q&A, analyzer options, collaborators',touched:'2026-12-21'},
 {id:'cert',title:'Certification — Semrush SEO Essentials done',status:'done',next:'Google GA4 next, when you choose',touched:'2026-12-24'},
-{id:'intern',title:'Internships',status:'doing',next:'29 Dec 5/5 tech remote >₹8k; OST review + Uniqlo points 30 Dec; Prodigal talent role decision pending',touched:'2026-12-29'},
+{id:'intern',title:'Internships',status:'doing',next:'30 Dec 3/5 clean; Save8 interview decide by 1 Jan 5:21pm; OST review 31 Dec; Prodigal decision pending',touched:'2026-12-30'},
 {id:'cv',title:'CV / Portfolio',status:'open',next:'Final CV approved 23 Dec; portfolio case pages ready, push on go-ahead',touched:'2026-12-23'},
 {id:'plannerapp',title:'Planner downloadable app',status:'parked',next:'Saved for later — build only when Heer says go',touched:'2026-12-22'},
 {id:'alcohol',title:'Alcohol recipe app',status:'parked',next:'Separate app, not built yet',touched:'2026-12-21'},
@@ -2711,7 +2739,7 @@ var seed=[
 {id:'ost',title:'OST dashboard assignment — due 3 Jan 2027',status:'open',next:'Review dashboard; say like it or changes, then live link + email Gauri (FileSure private-window check first)',touched:'2026-12-29'}];
 var items;try{items=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){items=seed}
 if(!Array.isArray(items))items=seed;items=items.filter(function(t){return t&&typeof t==='object'&&t.id});
-if(!localStorage.getItem(KEY+'-20261229-nightly')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20261229-nightly','1')}catch(e){}}
+if(!localStorage.getItem(KEY+'-20261230-nightly')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20261230-nightly','1')}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
 function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function render(){var el=document.getElementById('openThreads');if(!el)return;
