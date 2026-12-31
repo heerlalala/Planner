@@ -1638,6 +1638,38 @@ function applyNightly20261230(){
 }
 safeMigration(applyNightly20261230);
 
+/* Nightly 31 Dec 2026: 1/5 apps, Naismith shortlist form, Save8 taking 1 Jan. */
+function applyNightly20261231(){
+  if(!state.nightlyUpdates||typeof state.nightlyUpdates!=="object")state.nightlyUpdates={};
+  if(state.nightlyUpdates["2026-12-31-nightly"])return;
+  var d=ensureDay("2026-12-31");
+  var add=[
+    {t:"1/5 application confirmed (Naismith) + Naismith shortlist form filled",d:true},
+    {t:"Neoskillz + Suvidha 'selected' emails background-checked \u2014 closed, nothing joined",d:true}
+  ];
+  add.forEach(function(c){var f=d.top.find(function(x){return x&&x.t===c.t});if(f)f.d=true;else d.top.push(c)});
+  d.top.forEach(function(x){if(x&&x.t&&x.t.indexOf("Save8 Design interview: decide")===0)x.d=true});
+  if(!d.habits||typeof d.habits!=="object")d.habits={};
+  d.habits["Apply / follow up on internships"]=true;
+  d.done="1/5 applications confirmed (Naismith Full Stack WFH \u20b915\u201320k/mo), shortfall not padded \u2014 Internshala site error blocked 3 others. Naismith Data Analytics shortlisted, pre-qualified form filled by Heer. Save8 background-checked, taking interview 1 Jan. Neoskillz + Suvidha 'selected' emails checked and closed. Flipkart site 503, not submitted. Founder-table headlines daily from 1 Jan. Money \u20b90.";
+  var d1=ensureDay("2027-01-01");
+  var carry=[
+    {t:"Save8 Design interview: practice run, then real 30 min before 5:21pm",d:false},
+    {t:"OST dashboard: review it, say like it or changes (due 3 Jan)",d:false},
+    {t:"Calculus 28 Jan: send syllabus/topics for study plan (top priority)",d:false},
+    {t:"Uniqlo Tokyo: rough essay points in your own words (carried)",d:false},
+    {t:"Voyage: your own Google sign-in + save-a-trip test (carried)",d:false},
+    {t:"Manually use Voyage, pick out errors and write feedback (carried)",d:false},
+    {t:"Confirm private planner opens on phone + both match (carried)",d:false}
+  ];
+  carry.forEach(function(c){if(!d1.top.find(function(x){return x&&x.t===c.t}))d1.top.push(c)});
+  var goal=(state.goals||[]).find(function(g){return g.title==="Build an application rhythm I can keep"});
+  if(goal){goal.progress=40;goal.notes="Only >\u20b98k/month, tech only \u2014 no digital/social marketing. 29 Dec 5/5; 30 Dec 3/5 clean; 31 Dec 1/5 confirmed (Naismith), Internshala site error blocked others, shortfall not padded, rhythm stays 40%. Naismith shortlisted + form filled. Save8 interview 1 Jan. OST due 3 Jan. Money \u20b90.";}
+  state.nightlyUpdates["2026-12-31-nightly"]=true;
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+}
+safeMigration(applyNightly20261231);
+
 var saveTimer=null;
 function deriveParityFields(){
   Object.keys(state.days||{}).forEach(function(ds){
@@ -2724,7 +2756,7 @@ var seed=[
 {id:'voyage',title:'Voyage Trip Planner',status:'open',next:'When energy: your sign-in + save-a-trip test; manual feedback carried. No rush',touched:'2026-12-30'},
 {id:'aura',title:'Aura',status:'parked',next:'Task list saved, do not push yet — review/Q&A, analyzer options, collaborators',touched:'2026-12-21'},
 {id:'cert',title:'Certification — Semrush SEO Essentials done',status:'done',next:'Google GA4 next, when you choose',touched:'2026-12-24'},
-{id:'intern',title:'Internships',status:'doing',next:'30 Dec 3/5 clean; Save8 interview decide by 1 Jan 5:21pm; OST review 31 Dec; Prodigal decision pending',touched:'2026-12-30'},
+{id:'intern',title:'Internships',status:'doing',next:'31 Dec 1/5 (Naismith) + shortlist form filled; Save8 interview 1 Jan before 5:21pm (practice first); OST due 3 Jan; calculus syllabus',touched:'2026-12-31'},
 {id:'cv',title:'CV / Portfolio',status:'open',next:'Final CV approved 23 Dec; portfolio case pages ready, push on go-ahead',touched:'2026-12-23'},
 {id:'plannerapp',title:'Planner downloadable app',status:'parked',next:'Saved for later — build only when Heer says go',touched:'2026-12-22'},
 {id:'alcohol',title:'Alcohol recipe app',status:'parked',next:'Separate app, not built yet',touched:'2026-12-21'},
@@ -2739,7 +2771,7 @@ var seed=[
 {id:'ost',title:'OST dashboard assignment — due 3 Jan 2027',status:'open',next:'Review dashboard; say like it or changes, then live link + email Gauri (FileSure private-window check first)',touched:'2026-12-29'}];
 var items;try{items=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){items=seed}
 if(!Array.isArray(items))items=seed;items=items.filter(function(t){return t&&typeof t==='object'&&t.id});
-if(!localStorage.getItem(KEY+'-20261230-nightly')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20261230-nightly','1')}catch(e){}}
+if(!localStorage.getItem(KEY+'-20261231-nightly')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20261231-nightly','1')}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
 function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function render(){var el=document.getElementById('openThreads');if(!el)return;
