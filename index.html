@@ -1669,6 +1669,34 @@ function applyNightly20261231(){
   try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
 }
 safeMigration(applyNightly20261231);
+function applyNightly20270101(){
+  if(!state.nightlyUpdates||typeof state.nightlyUpdates!=="object")state.nightlyUpdates={};
+  if(state.nightlyUpdates["2027-01-01-nightly"])return;
+  var d=ensureDay("2027-01-01");
+  var add=[
+    {t:"5/5 applications confirmed WFH >\u20b98k (Nexaora, INFINEXA Python/Data/Cyber, EvoNexis)",d:true},
+    {t:"Save8 interview complete \u2014 confirmed under review, outcome awaited",d:true}
+  ];
+  add.forEach(function(c){var f=d.top.find(function(x){return x&&x.t===c.t});if(f)f.d=true;else d.top.push(c)});
+  if(!d.habits||typeof d.habits!=="object")d.habits={};
+  d.habits["Apply / follow up on internships"]=true;
+  d.done="5/5 applications confirmed WFH >\u20b98k (Nexaora, INFINEXA x3 roles, EvoNexis \u2014 31 Dec retries through). Save8 interview complete, under review. Calculus planner made from Drive folder (5 units, tutorial sheets 1/day); outfits styled; Goldman Coursera + roadmap.sh + skill-gap list parked for after calculus. Neoskillz repeat email skipped. Money \u20b90.";
+  var d2=ensureDay("2027-01-02");
+  var carry=[
+    {t:"Calculus Unit 1 tutorial sheet \u2014 Day 1 carried (exam 28 Jan)",d:false},
+    {t:"OST dashboard: approve, change, or skip (due 3 Jan)",d:false},
+    {t:"Uniqlo Tokyo: rough essay points in your own words",d:false},
+    {t:"Voyage: your own Google sign-in + save-a-trip test (carried)",d:false},
+    {t:"Confirm private planner opens on phone + both match (carried)",d:false}
+  ];
+  carry.forEach(function(c){if(!d2.top.find(function(x){return x&&x.t===c.t}))d2.top.push(c)});
+  var goal=(state.goals||[]).find(function(g){return g.title==="Build an application rhythm I can keep"});
+  if(goal){goal.progress=45;goal.notes="Only >\u20b98k/month, tech only \u2014 no digital/social marketing. 29 Dec 5/5; 30 Dec 3/5; 31 Dec 1/5; 1 Jan 5/5 confirmed WFH (Nexaora, INFINEXA x3, EvoNexis), rhythm 45%. Save8 under review, Naismith awaiting. OST due 3 Jan, calculus daily. Money \u20b90.";}
+  state.nightlyUpdates["2027-01-01-nightly"]=true;
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+}
+safeMigration(applyNightly20270101);
+
 
 var saveTimer=null;
 function deriveParityFields(){
@@ -2756,7 +2784,7 @@ var seed=[
 {id:'voyage',title:'Voyage Trip Planner',status:'open',next:'When energy: your sign-in + save-a-trip test; manual feedback carried. No rush',touched:'2026-12-30'},
 {id:'aura',title:'Aura',status:'parked',next:'Task list saved, do not push yet — review/Q&A, analyzer options, collaborators',touched:'2026-12-21'},
 {id:'cert',title:'Certification — Semrush SEO Essentials done',status:'done',next:'Google GA4 next, when you choose',touched:'2026-12-24'},
-{id:'intern',title:'Internships',status:'doing',next:'31 Dec 1/5 (Naismith) + shortlist form filled; Save8 interview 1 Jan before 5:21pm (practice first); OST due 3 Jan; calculus syllabus',touched:'2026-12-31'},
+{id:'intern',title:'Internships',status:'doing',next:'1 Jan 5/5 WFH >\u20b98k; Save8 under review, Naismith awaiting; 2 Jan OST review + calculus Unit 1 + Uniqlo points; Max Planck 12 Jan / NUS 15 Jan decide',touched:'2027-01-01'},
 {id:'cv',title:'CV / Portfolio',status:'open',next:'Final CV approved 23 Dec; portfolio case pages ready, push on go-ahead',touched:'2026-12-23'},
 {id:'plannerapp',title:'Planner downloadable app',status:'parked',next:'Saved for later — build only when Heer says go',touched:'2026-12-22'},
 {id:'alcohol',title:'Alcohol recipe app',status:'parked',next:'Separate app, not built yet',touched:'2026-12-21'},
@@ -2767,11 +2795,12 @@ var seed=[
 {id:'meterline',title:'Meterline — Supabase paused, live page loads',status:'parked',next:'Live page + form load fine 27 Dec; calculate/save untested. Unpause only if saved reports needed. Credex awaiting',touched:'2026-12-27'},
 {id:'jarvis',title:'JARVIS',status:'parked',next:'Parked — no JARVIS, brain lives in planner',touched:'2026-12-23'},
 {id:'plannerparity',title:'2027 Planner — horoscope added, phone check pending',status:'open',next:'Private load fixed + horoscope both 29 Dec; open private once on phone, hard refresh link, tell Muse if both match',touched:'2026-12-29'},
-{id:'calculus',title:'Calculus exam — 28 Jan 2027, top priority',status:'open',next:'Send syllabus/topics; Muse makes study plan. Pass anyhow',touched:'2026-12-29'},
-{id:'ost',title:'OST dashboard assignment — due 3 Jan 2027',status:'open',next:'Review dashboard; say like it or changes, then live link + email Gauri (FileSure private-window check first)',touched:'2026-12-29'}];
+{id:'calculus',title:'Calculus exam — 28 Jan 2027, top priority',status:'open',next:'Planner made 1 Jan (5 units, tutorial sheet 1/day); 2 Jan Unit 1 Day 1 carried. Calculus daily. Pass anyhow',touched:'2027-01-01'},
+{id:'ost',title:'OST dashboard assignment — due 3 Jan 2027',status:'open',next:'Pack checked 1 Jan; approve/change/skip, then live link verified privately + final email before sending to Gauri',touched:'2027-01-01'},
+{id:'travelagency',title:'Idea — US travel-agency websites/AI agents (parked)',status:'parked',next:'Post shared 1 Jan, claims unverified, nothing contacted. Talk first; calculus + internships first',touched:'2027-01-01'}];
 var items;try{items=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){items=seed}
 if(!Array.isArray(items))items=seed;items=items.filter(function(t){return t&&typeof t==='object'&&t.id});
-if(!localStorage.getItem(KEY+'-20261231-nightly')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20261231-nightly','1')}catch(e){}}
+if(!localStorage.getItem(KEY+'-20270101-nightly')){seed.forEach(function(sd){var ex=items.find(function(x){return x.id===sd.id});if(ex){ex.title=sd.title;ex.next=sd.next;ex.touched=sd.touched;if(sd.id!=='jarvis')ex.status=sd.status}else items.push(sd)});try{localStorage.setItem(KEY+'-20270101-nightly','1')}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
 function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function render(){var el=document.getElementById('openThreads');if(!el)return;
